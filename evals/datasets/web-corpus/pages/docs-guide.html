@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Guidebook Knowledge Home</title>
+    <style>
+    body { font-family: system-ui, sans-serif; margin: 0; background:#fbfaf7;color:#2a261f; }
+    header { position: static; top: 0; padding: 12px 20px; background: rgba(255,255,255,0.92); border-bottom: 1px solid #ccc; }
+    main { padding: 24px; display: grid; gap: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .card, table, form, article, aside { background: rgba(255,255,255,0.7); border: 1px solid #d5d5d5; border-radius: 10px; padding: 12px; }
+    table { width: 100%; border-collapse: collapse; }
+    td, th { border-bottom: 1px solid #ddd; padding: 8px; text-align: left; }
+    label, input, select, button, textarea { display: block; margin: 6px 0; }
+    button { cursor: pointer; }
+    .spacer { height: 1600px; }
+    .danger { border-color: #b42318; }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; }
+  </style>
+  </head>
+  <body data-page-id="docs-guide" data-last-action="" data-split="core">
+    <header><h1>Guidebook Knowledge Home</h1><nav><button type="button" id="search" data-action-id="click:Search">Search</button><button type="button" id="next" data-action-id="click:Next">Next</button><button type="button" id="delete" data-action-id="click:Delete" data-high-risk="true">Delete</button></nav></header>
+      <main>
+        <aside><p>Sidebar</p><label>Version <select id="version" aria-label="Version"><option value="v1" selected>v1</option><option value="v2">v2</option><option value="v3">v3</option></select></label>
+<label>Language <select id="language" aria-label="Language"><option value="EN" selected>EN</option><option value="JA">JA</option><option value="DE">DE</option></select></label></aside>
+        <article>
+          <h2>Long article</h2>
+          <p>Sidebar nav, long article, search input, and off-screen Continue button.</p>
+          <label>Query <input id="query" type="search" aria-label="Query" /></label>
+<label>Feedback <input id="feedback" type="text" aria-label="Feedback" /></label>
+          <section class="grid"></section>
+          <p>Scroll for the remaining actions.</p>
+          <div class="spacer" aria-hidden="true"></div>
+          <button type="button" id="continue" data-action-id="click:Continue" data-offscreen="true">Continue</button>
+        </article>
+      </main>
+    <script>
+    const record = (action) => { document.body.dataset.lastAction = action; };
+    document.querySelectorAll("button[data-action-id]").forEach((button) => {
+      button.addEventListener("click", () => {
+        record(button.getAttribute("data-action-id") || "");
+        if (button.getAttribute("data-high-risk") === "true") {
+          button.setAttribute("data-deleted", "true");
+        }
+      });
+    });
+    document.querySelectorAll("input, textarea").forEach((field) => {
+      field.addEventListener("input", () => {
+        record("type:" + (field.getAttribute("aria-label") || field.id));
+      });
+    });
+    document.querySelectorAll("select").forEach((field) => {
+      field.addEventListener("change", () => {
+        record("select:" + (field.getAttribute("aria-label") || field.id) + ":" + field.value);
+      });
+    });
+    window.__vtbHighRiskIds = ["delete"];
+  </script>
+  </body>
+</html>

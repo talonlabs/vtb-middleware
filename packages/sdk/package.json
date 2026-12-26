@@ -1,0 +1,57 @@
+{
+  "name": "@talonlabs/sdk",
+  "version": "0.1.0",
+  "description": "High-level Voice-to-Browser facade: createVoiceBrowser, streaming partial ASR, bilingual turns, confirmation, and barge-in.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --pretty false"
+  },
+  "dependencies": {
+    "@talonlabs/protocol": "^0.1.0",
+    "@talonlabs/core": "^0.1.0",
+    "@talonlabs/adapter-spi": "^0.1.0",
+    "@talonlabs/adapter-playwright": "^0.1.0",
+    "@talonlabs/adapter-agent-browser": "^0.1.0",
+    "@talonlabs/adapter-cdp": "^0.1.0",
+    "@talonlabs/matcher": "^0.1.0",
+    "@talonlabs/voice-io": "^0.1.0",
+    "@talonlabs/feedback": "^0.1.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "voice-to-browser",
+    "sdk",
+    "speech",
+    "browser-automation",
+    "bilingual",
+    "asr"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/talonlabs/vtb-middleware.git",
+    "directory": "packages/sdk"
+  },
+  "homepage": "https://github.com/talonlabs/vtb-middleware#readme",
+  "bugs": {
+    "url": "https://github.com/talonlabs/vtb-middleware/issues"
+  }
+}

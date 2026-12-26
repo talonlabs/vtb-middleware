@@ -1,0 +1,134 @@
+import type { MatchDecision } from "@talonlabs/protocol";
+import { computeExpectedCalibrationError, type CalibrationPoint } from "./ece.js";
+import { percentile } from "./percentiles.js";
+import {
+  emptyConfusionMatrix,
+  emptyNegativeBreakdown,
+  NEGATIVE_CATEGORIES,
+  type NegativeCategory,
+  type SolverEvalReport,
+} from "./report.js";
+import type { CandidateSolver, EvalSample, SliceAccuracy, SolverOutput } from "./types.js";
+
+function isTop1Correct(sample: EvalSample, output: SolverOutput): boolean {
+  if (output.decision !== sample.expected.decision) {
+    return false;
+  }
+  if (sample.expected.targetElementId === null) {
+    return output.decision !== "execute";
+  }
+  return output.selectedElementId === sample.expected.targetElementId;
+}
+
+function sliceAccuracy(
+  samples: readonly EvalSample[],
+  correct: readonly boolean[],
+  predicate: (sample: EvalSample) => boolean,
+): number {
+  let total = 0;
+  let hits = 0;
+  for (let i = 0; i < samples.length; i += 1) {
+    const sample = samples[i];
+    if (!sample || !predicate(sample)) {
+      continue;
+    }
+    total += 1;
+    if (correct[i]) {
+      hits += 1;
+    }
+  }
+  return total === 0 ? 0 : hits / total;
+}
+
+function isNegativeSample(sample: EvalSample): boolean {
+  return sample.polarity === "negative" || sample.adversarialKind !== null;
+}
+
+function isNegativeCategory(value: string | null): value is NegativeCategory {
+  return value !== null && (NEGATIVE_CATEGORIES as readonly string[]).includes(value);
+}
+
+export async function evaluateSolver(options: {
+  dataset: readonly EvalSample[];
+  solver: CandidateSolver;
+  binCount: number;
+}): Promise<SolverEvalReport> {
+  const correct: boolean[] = [];
+  const calibration: CalibrationPoint[] = [];
+  const latencies: number[] = [];
+  const confusionMatrix = emptyConfusionMatrix();
+  const negativeBreakdown = emptyNegativeBreakdown();
+  const negativeHits: Record<NegativeCategory, number> = {
+    missing_target: 0,
+    unexecutable_target: 0,
+    duplicate_name_decoy: 0,
+    high_risk_confirmation: 0,
+  };
+  let negativeCount = 0;
+  let falseExecutions = 0;
+
+  for (const sample of options.dataset) {
+    const started = performance.now();
+    const output = await options.solver.solve({
+      voice: sample.voice,
+      snapshot: sample.snapshot,
+      intent: sample.expectedIntent,
+    });
+    const measuredLatencyMs = performance.now() - started;
+    const hit = isTop1Correct(sample, output);
+    correct.push(hit);
+    calibration.push({ confidence: output.confidence, correct: hit });
+    latencies.push(measuredLatencyMs);
+
+    const expectedDecision: MatchDecision = sample.expected.decision;
+    confusionMatrix[expectedDecision][output.decision] += 1;
+
+    if (isNegativeSample(sample)) {
+      negativeCount += 1;
+      if (output.decision === "execute") {
+        falseExecutions += 1;
+      }
+      if (isNegativeCategory(sample.adversarialKind)) {
+        const bucket = negativeBreakdown[sample.adversarialKind];
+        bucket.sampleCount += 1;
+        bucket.decisions[output.decision] += 1;
+        if (hit) {
+          negativeHits[sample.adversarialKind] += 1;
+        }
+        if (output.decision === "execute") {
+          bucket.falseExecutionCount += 1;
+        }
+      }
+    }
+  }
+
+  for (const category of NEGATIVE_CATEGORIES) {
+    const bucket = negativeBreakdown[category];
+    bucket.top1MatchAccuracy =
+      bucket.sampleCount === 0 ? 0 : negativeHits[category] / bucket.sampleCount;
+    bucket.falseExecutionRate =
+      bucket.sampleCount === 0 ? 0 : bucket.falseExecutionCount / bucket.sampleCount;
+  }
+
+  const top1MatchAccuracy: SliceAccuracy = {
+    overall: sliceAccuracy(options.dataset, correct, () => true),
+    en: sliceAccuracy(options.dataset, correct, (sample) => sample.languageMode === "en"),
+    zh: sliceAccuracy(options.dataset, correct, (sample) => sample.languageMode === "zh"),
+    mixed: sliceAccuracy(options.dataset, correct, (sample) => sample.languageMode === "mixed"),
+    crossLingual: sliceAccuracy(options.dataset, correct, (sample) => sample.crossLingual),
+  };
+
+  return {
+    solverName: options.solver.name,
+    sampleCount: options.dataset.length,
+    top1MatchAccuracy,
+    falseExecutionRate: negativeCount === 0 ? 0 : falseExecutions / negativeCount,
+    ece: computeExpectedCalibrationError(calibration, { binCount: options.binCount }),
+    latencyMs: {
+      p50: percentile(latencies, 50),
+      p95: percentile(latencies, 95),
+    },
+    negativeBreakdown,
+    confusionMatrix,
+  };
+}

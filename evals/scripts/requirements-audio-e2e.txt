@@ -1,0 +1,7 @@
+# Optional local dependencies for npm run eval:audio-e2e
+# Install with: python3 -m pip install -r evals/scripts/requirements-audio-e2e.txt
+faster-whisper==1.2.1
+flask==3.1.2
+edge-tts==7.4.2
+# PyAV 14+ breaks faster-whisper WAV open() with metadata_errors kwarg.
+av>=12,<14

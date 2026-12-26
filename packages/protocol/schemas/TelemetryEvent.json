@@ -1,0 +1,138 @@
+{
+  "$id": "https://voice-to-browser.local/schemas/1.0.0/TelemetryEvent.json",
+  "title": "TelemetryEvent",
+  "schemaVersion": "1.0.0",
+  "$ref": "#/definitions/TelemetryEvent",
+  "definitions": {
+    "TelemetryEvent": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "type": "string",
+          "const": "1.0.0"
+        },
+        "eventId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sessionId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "timestamp": {
+          "type": "string",
+          "minLength": 1
+        },
+        "signal": {
+          "type": "string",
+          "enum": [
+            "correction",
+            "retry",
+            "cancel",
+            "confirm",
+            "execute",
+            "reject"
+          ]
+        },
+        "intentId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "decision": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "execute",
+                "confirm",
+                "reject"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "failClosedReason": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "AMBIGUOUS_DUPLICATE_NAME",
+                "LOW_CONFIDENCE",
+                "HIGH_RISK_CONFIRMATION_REQUIRED",
+                "NO_CANDIDATE",
+                "STALE_SNAPSHOT",
+                "UNSUPPORTED_ACTION",
+                "SAFETY_POLICY_BLOCK"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "locale": {
+          "type": "string",
+          "enum": [
+            "en",
+            "zh",
+            "mixed"
+          ]
+        },
+        "redactedUtterance": {
+          "type": "string"
+        },
+        "piiRedaction": {
+          "type": "object",
+          "properties": {
+            "applied": {
+              "type": "boolean",
+              "const": true
+            },
+            "categoriesRedacted": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "password",
+                  "token",
+                  "card_number",
+                  "email",
+                  "phone"
+                ]
+              }
+            }
+          },
+          "required": [
+            "applied",
+            "categoriesRedacted"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "eventId",
+        "sessionId",
+        "timestamp",
+        "signal",
+        "intentId",
+        "decision",
+        "failClosedReason",
+        "locale",
+        "redactedUtterance",
+        "piiRedaction"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

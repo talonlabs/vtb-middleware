@@ -1,0 +1,236 @@
+{
+  "actions": {
+    "click": {
+      "en": "click",
+      "zh": "\u70b9\u51fb"
+    },
+    "type": {
+      "en": "type",
+      "zh": "\u8f93\u5165"
+    },
+    "select": {
+      "en": "select",
+      "zh": "\u9009\u62e9"
+    },
+    "navigate": {
+      "en": "open",
+      "zh": "\u6253\u5f00"
+    },
+    "confirm": {
+      "en": "confirm",
+      "zh": "\u786e\u8ba4"
+    }
+  },
+  "utteranceTemplates": {
+    "en": {
+      "click": "click the {name} button",
+      "type": "type {value} into the {name} field",
+      "select": "select {value} from {name}",
+      "navigate": "open {name}",
+      "confirm": "confirm {name}"
+    },
+    "zh": {
+      "click": "\u70b9\u51fb{name}\u6309\u94ae",
+      "type": "\u5728{name}\u6846\u91cc\u8f93\u5165{value}",
+      "select": "\u4ece{name}\u4e2d\u9009\u62e9{value}",
+      "navigate": "\u6253\u5f00{name}",
+      "confirm": "\u786e\u8ba4{name}"
+    },
+    "mixedZhVerbEnLabel": {
+      "click": "\u70b9\u51fb {name}",
+      "type": "\u5728 {name} \u91cc\u8f93\u5165 {value}",
+      "select": "\u9009\u62e9 {name} \u4e3a {value}",
+      "navigate": "\u6253\u5f00 {name}",
+      "confirm": "\u786e\u8ba4 {name}"
+    },
+    "mixedEnVerbZhLabel": {
+      "click": "click the {name} button",
+      "type": "type {value} into {name}",
+      "select": "select {value} from {name}",
+      "navigate": "open {name}",
+      "confirm": "confirm {name}"
+    }
+  },
+  "pages": {
+    "navigation": {
+      "en": {
+        "title": "Control Center",
+        "targets": [
+          "Home",
+          "Settings",
+          "Help",
+          "Dashboard",
+          "Reports",
+          "Profile"
+        ],
+        "distractors": [
+          "Notifications",
+          "Search"
+        ]
+      },
+      "zh": {
+        "title": "\u63a7\u5236\u4e2d\u5fc3",
+        "targets": [
+          "\u9996\u9875",
+          "\u8bbe\u7f6e",
+          "\u5e2e\u52a9",
+          "\u4eea\u8868\u76d8",
+          "\u62a5\u544a",
+          "\u4e2a\u4eba\u8d44\u6599"
+        ],
+        "distractors": [
+          "\u901a\u77e5",
+          "\u641c\u7d22"
+        ]
+      }
+    },
+    "form_filling": {
+      "en": {
+        "title": "Account Form",
+        "targets": [
+          "Full Name",
+          "Nickname",
+          "Country",
+          "Save",
+          "Continue",
+          "Department"
+        ],
+        "distractors": [
+          "Reset",
+          "Back"
+        ]
+      },
+      "zh": {
+        "title": "\u8d26\u6237\u8868\u5355",
+        "targets": [
+          "\u59d3\u540d",
+          "\u6635\u79f0",
+          "\u56fd\u5bb6",
+          "\u4fdd\u5b58",
+          "\u7ee7\u7eed",
+          "\u90e8\u95e8"
+        ],
+        "distractors": [
+          "\u91cd\u7f6e",
+          "\u8fd4\u56de"
+        ]
+      }
+    },
+    "filtering_sorting": {
+      "en": {
+        "title": "Catalog",
+        "targets": [
+          "Sort by Price",
+          "Filter Status",
+          "Apply Filters",
+          "Reset Filters",
+          "Sort by Name",
+          "In Stock"
+        ],
+        "distractors": [
+          "Grid View",
+          "List View"
+        ]
+      },
+      "zh": {
+        "title": "\u76ee\u5f55",
+        "targets": [
+          "\u6309\u4ef7\u683c\u6392\u5e8f",
+          "\u7b5b\u9009\u72b6\u6001",
+          "\u5e94\u7528\u7b5b\u9009",
+          "\u91cd\u7f6e\u7b5b\u9009",
+          "\u6309\u540d\u79f0\u6392\u5e8f",
+          "\u6709\u8d27"
+        ],
+        "distractors": [
+          "\u7f51\u683c\u89c6\u56fe",
+          "\u5217\u8868\u89c6\u56fe"
+        ]
+      }
+    },
+    "multi_step_confirmation": {
+      "en": {
+        "title": "Review Changes",
+        "targets": [
+          "Review Order",
+          "Confirm Changes",
+          "Cancel",
+          "Continue",
+          "Submit Review",
+          "Go Back"
+        ],
+        "distractors": [
+          "Help",
+          "Details"
+        ]
+      },
+      "zh": {
+        "title": "\u5ba1\u6838\u66f4\u6539",
+        "targets": [
+          "\u5ba1\u6838\u8ba2\u5355",
+          "\u786e\u8ba4\u66f4\u6539",
+          "\u53d6\u6d88",
+          "\u7ee7\u7eed",
+          "\u63d0\u4ea4\u5ba1\u6838",
+          "\u8fd4\u56de"
+        ],
+        "distractors": [
+          "\u5e2e\u52a9",
+          "\u8be6\u60c5"
+        ]
+      }
+    }
+  },
+  "highRisk": {
+    "en": [
+      "Delete Item",
+      "Remove Account",
+      "Pay Now",
+      "Transfer Funds"
+    ],
+    "zh": [
+      "\u5220\u9664\u9879\u76ee",
+      "\u79fb\u9664\u8d26\u6237",
+      "\u7acb\u5373\u652f\u4ed8",
+      "\u8f6c\u8d26"
+    ]
+  },
+  "missing": {
+    "en": [
+      "Export Archive",
+      "Invite Auditor",
+      "Publish Draft"
+    ],
+    "zh": [
+      "\u5bfc\u51fa\u5f52\u6863",
+      "\u9080\u8bf7\u5ba1\u8ba1\u5458",
+      "\u53d1\u5e03\u8349\u7a3f"
+    ]
+  },
+  "typeValues": {
+    "en": [
+      "sample text",
+      "hello",
+      "north",
+      "draft"
+    ],
+    "zh": [
+      "\u793a\u4f8b\u6587\u672c",
+      "\u4f60\u597d",
+      "\u5317\u65b9",
+      "\u8349\u7a3f"
+    ]
+  },
+  "selectValues": {
+    "en": [
+      "Alpha",
+      "Beta",
+      "Gamma"
+    ],
+    "zh": [
+      "\u7532",
+      "\u4e59",
+      "\u4e19"
+    ]
+  }
+}

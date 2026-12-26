@@ -1,0 +1,285 @@
+{
+  "$id": "https://voice-to-browser.local/schemas/1.0.0/ConfidenceEnvelope.json",
+  "title": "ConfidenceEnvelope",
+  "schemaVersion": "1.0.0",
+  "$ref": "#/definitions/ConfidenceEnvelope",
+  "definitions": {
+    "ConfidenceEnvelope": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "type": "string",
+          "const": "1.0.0"
+        },
+        "intentId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "snapshotId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "calibratedScore": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "decision": {
+          "type": "string",
+          "enum": [
+            "execute",
+            "confirm",
+            "reject"
+          ]
+        },
+        "failClosedReason": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "AMBIGUOUS_DUPLICATE_NAME",
+                "LOW_CONFIDENCE",
+                "HIGH_RISK_CONFIRMATION_REQUIRED",
+                "NO_CANDIDATE",
+                "STALE_SNAPSHOT",
+                "UNSUPPORTED_ACTION",
+                "SAFETY_POLICY_BLOCK"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "selectedCandidate": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "schemaVersion": {
+                  "type": "string",
+                  "const": "1.0.0"
+                },
+                "elementId": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "fingerprint": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "score": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "rank": {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                "reasons": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "crossLingual": {
+                  "type": "object",
+                  "properties": {
+                    "queryLocale": {
+                      "type": "string",
+                      "enum": [
+                        "en",
+                        "zh",
+                        "mixed"
+                      ]
+                    },
+                    "elementLocale": {
+                      "type": "string",
+                      "enum": [
+                        "en",
+                        "zh",
+                        "mixed",
+                        "unknown"
+                      ]
+                    },
+                    "strategy": {
+                      "type": "string",
+                      "enum": [
+                        "exact",
+                        "normalized",
+                        "transliteration",
+                        "translation",
+                        "semantic",
+                        "none"
+                      ]
+                    },
+                    "queryText": {
+                      "type": "string"
+                    },
+                    "matchedText": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "queryLocale",
+                    "elementLocale",
+                    "strategy",
+                    "queryText",
+                    "matchedText"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "schemaVersion",
+                "elementId",
+                "fingerprint",
+                "score",
+                "rank",
+                "reasons",
+                "crossLingual"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "candidates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "schemaVersion": {
+                "type": "string",
+                "const": "1.0.0"
+              },
+              "elementId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "fingerprint": {
+                "type": "string",
+                "minLength": 1
+              },
+              "score": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "rank": {
+                "type": "integer",
+                "exclusiveMinimum": 0
+              },
+              "reasons": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "crossLingual": {
+                "type": "object",
+                "properties": {
+                  "queryLocale": {
+                    "type": "string",
+                    "enum": [
+                      "en",
+                      "zh",
+                      "mixed"
+                    ]
+                  },
+                  "elementLocale": {
+                    "type": "string",
+                    "enum": [
+                      "en",
+                      "zh",
+                      "mixed",
+                      "unknown"
+                    ]
+                  },
+                  "strategy": {
+                    "type": "string",
+                    "enum": [
+                      "exact",
+                      "normalized",
+                      "transliteration",
+                      "translation",
+                      "semantic",
+                      "none"
+                    ]
+                  },
+                  "queryText": {
+                    "type": "string"
+                  },
+                  "matchedText": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "queryLocale",
+                  "elementLocale",
+                  "strategy",
+                  "queryText",
+                  "matchedText"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "schemaVersion",
+              "elementId",
+              "fingerprint",
+              "score",
+              "rank",
+              "reasons",
+              "crossLingual"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "thresholds": {
+          "type": "object",
+          "properties": {
+            "executeMin": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "confirmMin": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "required": [
+            "executeMin",
+            "confirmMin"
+          ],
+          "additionalProperties": false
+        },
+        "policyNotes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "intentId",
+        "snapshotId",
+        "calibratedScore",
+        "decision",
+        "failClosedReason",
+        "selectedCandidate",
+        "candidates",
+        "thresholds",
+        "policyNotes"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

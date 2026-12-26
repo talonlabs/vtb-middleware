@@ -1,0 +1,16 @@
+{
+  "name": "@talonlabs/dom-extractor",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Deterministic DOM and accessibility-tree snapshot extraction with stable fingerprints and duplicate-name hints.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --pretty false"
+  },
+  "dependencies": {
+    "@talonlabs/protocol": "^0.1.0"
+  }
+}

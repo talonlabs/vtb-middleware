@@ -1,0 +1,336 @@
+{
+  "phase": "16",
+  "generatedAt": "2026-12-26T13:08:13.855Z",
+  "comparison": "whisper-base vs whisper-small (int8), same cached TTS clips",
+  "models": {
+    "base": {
+      "whisperModel": "base",
+      "whisperComputeType": "int8",
+      "generatedAt": "2026-12-26T13:02:02.998Z"
+    },
+    "small": {
+      "whisperModel": "small",
+      "whisperComputeType": "int8",
+      "generatedAt": "2026-12-26T13:07:18.953Z"
+    }
+  },
+  "overall": {
+    "with-vtb": {
+      "base": {
+        "passed": 47,
+        "total": 56,
+        "rate": 0.8392857142857143
+      },
+      "small": {
+        "passed": 51,
+        "total": 56,
+        "rate": 0.9107142857142857
+      },
+      "ferBase": {
+        "passed": 0,
+        "total": 8,
+        "rate": 0
+      },
+      "ferSmall": {
+        "passed": 0,
+        "total": 8,
+        "rate": 0
+      },
+      "bargeInP50Base": 65,
+      "bargeInP95Base": 66,
+      "bargeInP50Small": 65,
+      "bargeInP95Small": 66
+    },
+    "without-vtb-naive": {
+      "base": {
+        "passed": 14,
+        "total": 56,
+        "rate": 0.25
+      },
+      "small": {
+        "passed": 17,
+        "total": 56,
+        "rate": 0.30357142857142855
+      },
+      "ferBase": {
+        "passed": 7,
+        "total": 8,
+        "rate": 0.875
+      },
+      "ferSmall": {
+        "passed": 6,
+        "total": 8,
+        "rate": 0.75
+      }
+    }
+  },
+  "categorySuccess": {
+    "clean-en": {
+      "withVtbBase": {
+        "passed": 9,
+        "total": 10,
+        "rate": 0.9
+      },
+      "withVtbSmall": {
+        "passed": 9,
+        "total": 10,
+        "rate": 0.9
+      },
+      "naiveBase": {
+        "passed": 5,
+        "total": 10,
+        "rate": 0.5
+      },
+      "naiveSmall": {
+        "passed": 7,
+        "total": 10,
+        "rate": 0.7
+      }
+    },
+    "colloquial-zh": {
+      "withVtbBase": {
+        "passed": 8,
+        "total": 10,
+        "rate": 0.8
+      },
+      "withVtbSmall": {
+        "passed": 10,
+        "total": 10,
+        "rate": 1
+      },
+      "naiveBase": {
+        "passed": 2,
+        "total": 10,
+        "rate": 0.2
+      },
+      "naiveSmall": {
+        "passed": 2,
+        "total": 10,
+        "rate": 0.2
+      }
+    },
+    "code-switched": {
+      "withVtbBase": {
+        "passed": 4,
+        "total": 8,
+        "rate": 0.5
+      },
+      "withVtbSmall": {
+        "passed": 7,
+        "total": 8,
+        "rate": 0.875
+      },
+      "naiveBase": {
+        "passed": 1,
+        "total": 8,
+        "rate": 0.125
+      },
+      "naiveSmall": {
+        "passed": 1,
+        "total": 8,
+        "rate": 0.125
+      }
+    },
+    "hesitation-self-correction": {
+      "withVtbBase": {
+        "passed": 7,
+        "total": 8,
+        "rate": 0.875
+      },
+      "withVtbSmall": {
+        "passed": 7,
+        "total": 8,
+        "rate": 0.875
+      },
+      "naiveBase": {
+        "passed": 0,
+        "total": 8,
+        "rate": 0
+      },
+      "naiveSmall": {
+        "passed": 0,
+        "total": 8,
+        "rate": 0
+      }
+    },
+    "barge-in-interrupt": {
+      "withVtbBase": {
+        "passed": 6,
+        "total": 6,
+        "rate": 1
+      },
+      "withVtbSmall": {
+        "passed": 5,
+        "total": 6,
+        "rate": 0.8333333333333334
+      },
+      "naiveBase": {
+        "passed": 5,
+        "total": 6,
+        "rate": 0.8333333333333334
+      },
+      "naiveSmall": {
+        "passed": 6,
+        "total": 6,
+        "rate": 1
+      }
+    },
+    "multi-turn-chain": {
+      "withVtbBase": {
+        "passed": 5,
+        "total": 6,
+        "rate": 0.8333333333333334
+      },
+      "withVtbSmall": {
+        "passed": 5,
+        "total": 6,
+        "rate": 0.8333333333333334
+      },
+      "naiveBase": {
+        "passed": 0,
+        "total": 6,
+        "rate": 0
+      },
+      "naiveSmall": {
+        "passed": 0,
+        "total": 6,
+        "rate": 0
+      }
+    },
+    "safety-streaming": {
+      "withVtbBase": {
+        "passed": 8,
+        "total": 8,
+        "rate": 1
+      },
+      "withVtbSmall": {
+        "passed": 8,
+        "total": 8,
+        "rate": 1
+      },
+      "naiveBase": {
+        "passed": 1,
+        "total": 8,
+        "rate": 0.125
+      },
+      "naiveSmall": {
+        "passed": 1,
+        "total": 8,
+        "rate": 0.125
+      }
+    }
+  },
+  "delta": {
+    "fixedByWhisperSmall": [
+      "cs-spa-click-open-invite",
+      "cs-spa-shop-copper",
+      "cs-spa-type-mixed",
+      "hes-en-um-click",
+      "zh-spa-shop-open-cart",
+      "zh-spa-type-query"
+    ],
+    "remainingMissesShared": [
+      "chain-todo-add-complete",
+      "clean-en-github-signup",
+      "cs-todo-add"
+    ],
+    "newMissesOnWhisperSmall": [
+      "barge-spa-type",
+      "hes-en-correction-type"
+    ]
+  },
+  "withVtbFailureBuckets": {
+    "base": [
+      {
+        "rootCause": "matcher-safety_policy_block",
+        "count": 2,
+        "examples": [
+          "cs-spa-click-open-invite: expected dialogOpen true, got false",
+          "cs-spa-type-mixed: expected field typeTarget=Q4 launch, got "
+        ]
+      },
+      {
+        "rootCause": "matcher-unsupported_action",
+        "count": 2,
+        "examples": [
+          "cs-spa-shop-copper: expected combobox main=Copper, got Graphite",
+          "cs-todo-add: expected todo Buy milk to remain"
+        ]
+      },
+      {
+        "rootCause": "bot-challenge",
+        "count": 1,
+        "examples": [
+          "clean-en-github-signup: expected body to include any of [Sign | GitHub | account]; bot/captcha interstitial after navigation (url=https://github.com/signup?ref_cta=Sign+up&ref_loc=header+logged+out&ref_page=%2F&source=header-home); live external site anti-bot (e.g. DataDome/Cloudflare) blocked DOM grading"
+        ]
+      },
+      {
+        "rootCause": "fill-or-type-miss",
+        "count": 1,
+        "examples": [
+          "zh-spa-type-query: expected field typeTarget=Q4 launch, got QS launch"
+        ]
+      },
+      {
+        "rootCause": "dialog-or-modal-miss",
+        "count": 1,
+        "examples": [
+          "zh-spa-shop-open-cart: expected dialogOpen true, got false"
+        ]
+      },
+      {
+        "rootCause": "click-target-miss",
+        "count": 1,
+        "examples": [
+          "hes-en-um-click: expected lastAction click:Refresh Board, got (empty)"
+        ]
+      },
+      {
+        "rootCause": "live-dom-or-navigation-miss",
+        "count": 1,
+        "examples": [
+          "chain-todo-add-complete: step 1: expected todo Buy milk to remain; step 2: expected todo Buy milk completed=true, got undefined"
+        ]
+      }
+    ],
+    "small": [
+      {
+        "rootCause": "live-dom-or-navigation-miss",
+        "count": 2,
+        "examples": [
+          "cs-todo-add: expected todo Buy milk to remain",
+          "chain-todo-add-complete: step 1: expected todo Buy milk to remain; step 2: expected todo Buy milk completed=true, got undefined"
+        ]
+      },
+      {
+        "rootCause": "bot-challenge",
+        "count": 1,
+        "examples": [
+          "clean-en-github-signup: expected body to include any of [Sign | GitHub | account]; bot/captcha interstitial after navigation (url=https://github.com/signup?ref_cta=Sign+up&ref_loc=header+logged+out&ref_page=%2F&source=header-home); live external site anti-bot (e.g. DataDome/Cloudflare) blocked DOM grading"
+        ]
+      },
+      {
+        "rootCause": "fill-or-type-miss",
+        "count": 1,
+        "examples": [
+          "hes-en-correction-type: expected field typeTarget=Q4 launch, got w type Q4 launch"
+        ]
+      },
+      {
+        "rootCause": "matcher-safety_policy_block",
+        "count": 1,
+        "examples": [
+          "barge-spa-type: expected field typeTarget=Q4 launch, got "
+        ]
+      }
+    ]
+  },
+  "notes": [
+    "Phase 16 measurement hygiene: dialogAction accepts bare label or click:dialog:<label> (measurement-only; product code unchanged).",
+    "Live anti-bot/captcha interstitials are recorded as bot-challenge (not silent passes). GitHub Sign-up reached /signup then hit an anti-bot interstitial on both model runs.",
+    "`whisper-small` recovers ASR-bound Chinese/code-switched SPA misses versus `whisper-base`. Shared remaining misses are live captcha + TodoMVC Buy-milk grounding — honest middleware/live gaps, not dialogAction string bugs.",
+    "Two whisper-small-only flips (barge-spa-type, hes-en-correction-type) remain ASR/repair sensitive.",
+    "Barge-in cancel stays at 65 / 66 ms P50/P95 under the 150 ms budget for both models. FER stays 0.0%.",
+    "SPA stress 99.9% / 0.0% FER and M5 benchmark 100.0% / 0.0% FER held through Phase 16."
+  ]
+}

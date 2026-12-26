@@ -1,0 +1,1614 @@
+{
+  "generatedAt": "2026-12-26T06:35:45.278Z",
+  "chromium": true,
+  "phase": "14A",
+  "siteCount": 20,
+  "reachableSiteCount": 20,
+  "coreSiteCount": 13,
+  "heldOutSiteCount": 7,
+  "taskCount": 204,
+  "coreTaskCount": 135,
+  "heldOutTaskCount": 69,
+  "smoke": false,
+  "workers": 2,
+  "sites": [
+    {
+      "siteId": "zh-wikipedia",
+      "name": "Chinese Wikipedia",
+      "startUrl": "https://zh.wikipedia.org/wiki/Wikipedia:%E9%A6%96%E9%A1%B5",
+      "split": "core",
+      "domainGroup": "chinese-web",
+      "reachable": true,
+      "status": 200,
+      "error": null
+    },
+    {
+      "siteId": "mdn-zh",
+      "name": "MDN Web Docs (zh-CN)",
+      "startUrl": "https://developer.mozilla.org/zh-CN/",
+      "split": "core",
+      "domainGroup": "chinese-web",
+      "reachable": true,
+      "status": 200,
+      "error": null
+    },
+    {
+      "siteId": "runoob",
+      "name": "Runoob tutorials",
+      "startUrl": "https://www.runoob.com/",
+      "split": "core",
+      "domainGroup": "chinese-web",
+      "reachable": true,
+      "status": 200,
+      "error": null
+    },
+    {
+      "siteId": "vue-cn",
+      "name": "Vue.js Chinese docs",
+      "startUrl": "https://cn.vuejs.org/",
+      "split": "core",
+      "domainGroup": "chinese-web",
+      "reachable": true,
+      "status": 200,
+      "error": null
+    },
+    {
+      "siteId": "react-zh",
+      "name": "React Chinese docs",
+      "startUrl": "https://zh-hans.react.dev/",
+      "split": "held-out",
+      "domainGroup": "chinese-web",
+      "reachable": true,
+      "status": 200,
+      "error": null
+    },
+    {
+      "siteId": "python-zh",
+      "name": "Python docs (zh-CN)",
+      "startUrl": "https://docs.python.org/zh-cn/3/",
+      "split": "held-out",
+      "domainGroup": "chinese-web",
+      "reachable": true,
+      "status": 200,
+      "error": null
+    },
+    {
+      "siteId": "todomvc",
+      "name": "Playwright TodoMVC",
+      "startUrl": "https://demo.playwright.dev/todomvc/#/",
+      "split": "core",
+      "domainGroup": "ecommerce-forms-tables",
+      "reachable": true,
+      "status": 200,
+      "error": null
+    },
+    {
+      "siteId": "books-toscrape",
+      "name": "Books to Scrape",
+      "startUrl": "https://books.toscrape.com/",
+      "split": "core",
+      "domainGroup": "ecommerce-forms-tables",
+      "reachable": true,
+      "status": 200,
+      "error": null
+    },
+    {
+      "siteId": "demoblaze",
+      "name": "Demoblaze store",
+      "startUrl": "https://www.demoblaze.com/",
+      "split": "core",
+      "domainGroup": "ecommerce-forms-tables",
+      "reachable": true,
+      "status": 200,
+      "error": null
+    },
+    {
+      "siteId": "the-internet",
+      "name": "the-internet.herokuapp.com",
+      "startUrl": "https://the-internet.herokuapp.com/",
+      "split": "core",
+      "domainGroup": "ecommerce-forms-tables",
+      "reachable": true,
+      "status": 200,
+      "error": null
+    },
+    {
+      "siteId": "datatables",
+      "name": "DataTables zero-config",
+      "startUrl": "https://datatables.net/examples/basic_init/zero_configuration.html",
+      "split": "held-out",
+      "domainGroup": "ecommerce-forms-tables",
+      "reachable": true,
+      "status": 200,
+      "error": null
+    },
+    {
+      "siteId": "expandtesting",
+      "name": "ExpandTesting form validation",
+      "startUrl": "https://practice.expandtesting.com/form-validation",
+      "split": "held-out",
+      "domainGroup": "ecommerce-forms-tables",
+      "reachable": true,
+      "status": 200,
+      "error": null
+    },
+    {
+      "siteId": "wikipedia",
+      "name": "Wikipedia",
+      "startUrl": "https://en.wikipedia.org/wiki/Main_Page",
+      "split": "core",
+      "domainGroup": "docs-community",
+      "reachable": true,
+      "status": 200,
+      "error": null
+    },
+    {
+      "siteId": "mdn",
+      "name": "MDN Web Docs",
+      "startUrl": "https://developer.mozilla.org/en-US/",
+      "split": "core",
+      "domainGroup": "docs-community",
+      "reachable": true,
+      "status": 200,
+      "error": null
+    },
+    {
+      "siteId": "github",
+      "name": "GitHub microsoft/playwright",
+      "startUrl": "https://github.com/microsoft/playwright",
+      "split": "core",
+      "domainGroup": "docs-community",
+      "reachable": true,
+      "status": 200,
+      "error": null
+    },
+    {
+      "siteId": "hacker-news",
+      "name": "Hacker News",
+      "startUrl": "https://news.ycombinator.com/",
+      "split": "core",
+      "domainGroup": "docs-community",
+      "reachable": true,
+      "status": 200,
+      "error": null
+    },
+    {
+      "siteId": "playwright-docs",
+      "name": "Playwright docs",
+      "startUrl": "https://playwright.dev/docs/intro",
+      "split": "core",
+      "domainGroup": "docs-community",
+      "reachable": true,
+      "status": 200,
+      "error": null
+    },
+    {
+      "siteId": "python-docs",
+      "name": "Python docs",
+      "startUrl": "https://docs.python.org/3/",
+      "split": "held-out",
+      "domainGroup": "docs-community",
+      "reachable": true,
+      "status": 200,
+      "error": null
+    },
+    {
+      "siteId": "react-dev",
+      "name": "React docs",
+      "startUrl": "https://react.dev/",
+      "split": "held-out",
+      "domainGroup": "docs-community",
+      "reachable": true,
+      "status": 200,
+      "error": null
+    },
+    {
+      "siteId": "typescript",
+      "name": "TypeScript",
+      "startUrl": "https://www.typescriptlang.org/",
+      "split": "held-out",
+      "domainGroup": "docs-community",
+      "reachable": true,
+      "status": 200,
+      "error": null
+    }
+  ],
+  "systems": [
+    {
+      "systemId": "without-vtb-naive",
+      "success": {
+        "passed": 134,
+        "total": 204,
+        "rate": 0.6568627450980392
+      },
+      "coreSuccess": {
+        "passed": 74,
+        "total": 135,
+        "rate": 0.5481481481481482
+      },
+      "heldOutSuccess": {
+        "passed": 60,
+        "total": 69,
+        "rate": 0.8695652173913043
+      },
+      "siteSuccess": {
+        "zh-wikipedia": {
+          "passed": 4,
+          "total": 9,
+          "rate": 0.4444444444444444
+        },
+        "mdn-zh": {
+          "passed": 2,
+          "total": 9,
+          "rate": 0.2222222222222222
+        },
+        "runoob": {
+          "passed": 9,
+          "total": 9,
+          "rate": 1
+        },
+        "vue-cn": {
+          "passed": 8,
+          "total": 9,
+          "rate": 0.8888888888888888
+        },
+        "react-zh": {
+          "passed": 9,
+          "total": 9,
+          "rate": 1
+        },
+        "python-zh": {
+          "passed": 9,
+          "total": 9,
+          "rate": 1
+        },
+        "todomvc": {
+          "passed": 6,
+          "total": 12,
+          "rate": 0.5
+        },
+        "books-toscrape": {
+          "passed": 5,
+          "total": 10,
+          "rate": 0.5
+        },
+        "demoblaze": {
+          "passed": 11,
+          "total": 11,
+          "rate": 1
+        },
+        "the-internet": {
+          "passed": 5,
+          "total": 11,
+          "rate": 0.45454545454545453
+        },
+        "datatables": {
+          "passed": 6,
+          "total": 10,
+          "rate": 0.6
+        },
+        "expandtesting": {
+          "passed": 6,
+          "total": 11,
+          "rate": 0.5454545454545454
+        },
+        "wikipedia": {
+          "passed": 5,
+          "total": 11,
+          "rate": 0.45454545454545453
+        },
+        "mdn": {
+          "passed": 4,
+          "total": 11,
+          "rate": 0.36363636363636365
+        },
+        "github": {
+          "passed": 6,
+          "total": 11,
+          "rate": 0.5454545454545454
+        },
+        "hacker-news": {
+          "passed": 3,
+          "total": 11,
+          "rate": 0.2727272727272727
+        },
+        "playwright-docs": {
+          "passed": 6,
+          "total": 11,
+          "rate": 0.5454545454545454
+        },
+        "python-docs": {
+          "passed": 10,
+          "total": 10,
+          "rate": 1
+        },
+        "react-dev": {
+          "passed": 10,
+          "total": 10,
+          "rate": 1
+        },
+        "typescript": {
+          "passed": 10,
+          "total": 10,
+          "rate": 1
+        }
+      },
+      "domainSuccess": {
+        "chinese-web": {
+          "passed": 41,
+          "total": 54,
+          "rate": 0.7592592592592593
+        },
+        "ecommerce-forms-tables": {
+          "passed": 39,
+          "total": 65,
+          "rate": 0.6
+        },
+        "docs-community": {
+          "passed": 54,
+          "total": 85,
+          "rate": 0.6352941176470588
+        }
+      },
+      "categorySuccess": {
+        "clean-en": {
+          "passed": 54,
+          "total": 59,
+          "rate": 0.9152542372881356
+        },
+        "colloquial-zh": {
+          "passed": 23,
+          "total": 41,
+          "rate": 0.5609756097560976
+        },
+        "code-switched": {
+          "passed": 10,
+          "total": 20,
+          "rate": 0.5
+        },
+        "asr-noise": {
+          "passed": 18,
+          "total": 40,
+          "rate": 0.45
+        },
+        "multi-turn-chain": {
+          "passed": 8,
+          "total": 20,
+          "rate": 0.4
+        },
+        "safety-streaming": {
+          "passed": 21,
+          "total": 24,
+          "rate": 0.875
+        }
+      },
+      "falseExecution": {
+        "passed": 0,
+        "total": 24,
+        "rate": 0
+      },
+      "latencyMs": {
+        "p50": 720,
+        "p95": 3214
+      },
+      "failures": [
+        {
+          "taskId": "books-toscrape:zh-open-mystery",
+          "reasons": [
+            "expected url to include mystery, got https://books.toscrape.com/"
+          ],
+          "bucket": "navigation-or-link"
+        },
+        {
+          "taskId": "books-toscrape:mix-classics",
+          "reasons": [
+            "expected url to include classics, got https://books.toscrape.com/"
+          ],
+          "bucket": "navigation-or-link"
+        },
+        {
+          "taskId": "books-toscrape:asr-uh-poetry",
+          "reasons": [
+            "expected url to include poetry, got https://books.toscrape.com/"
+          ],
+          "bucket": "navigation-or-link"
+        },
+        {
+          "taskId": "books-toscrape:asr-self-correct-travel",
+          "reasons": [
+            "expected url to include travel, got https://books.toscrape.com/"
+          ],
+          "bucket": "navigation-or-link"
+        },
+        {
+          "taskId": "books-toscrape:chain-categories",
+          "reasons": [
+            "step 2: expected url to include poetry, got https://books.toscrape.com/catalogue/category/books/travel_2/index.html"
+          ],
+          "bucket": "multi-turn-step-2"
+        },
+        {
+          "taskId": "datatables:mix-search",
+          "reasons": [
+            "expected input[type=search]=Accountant, got (empty)"
+          ],
+          "bucket": "input-or-search"
+        },
+        {
+          "taskId": "datatables:zh-type-search",
+          "reasons": [
+            "expected input[type=search]=Tokyo, got (empty)"
+          ],
+          "bucket": "input-or-search"
+        },
+        {
+          "taskId": "datatables:asr-filler-search",
+          "reasons": [
+            "expected input[type=search]=Edinburgh, got (empty)"
+          ],
+          "bucket": "input-or-search"
+        },
+        {
+          "taskId": "datatables:chain-sort-search",
+          "reasons": [
+            "step 3: expected input[type=search]=Tokyo, got London"
+          ],
+          "bucket": "multi-turn-step-3"
+        },
+        {
+          "taskId": "expandtesting:zh-type-contact",
+          "reasons": [
+            "expected #validationCustom01=Bob Reviewer, got dodo"
+          ],
+          "bucket": "input-or-search"
+        },
+        {
+          "taskId": "expandtesting:mix-contact",
+          "reasons": [
+            "expected #validationCustom01=Carol, got dodo"
+          ],
+          "bucket": "input-or-search"
+        },
+        {
+          "taskId": "expandtesting:asr-filler-contact",
+          "reasons": [
+            "expected #validationCustom01=Dana, got dodo"
+          ],
+          "bucket": "input-or-search"
+        },
+        {
+          "taskId": "expandtesting:asr-self-correct-contact",
+          "reasons": [
+            "expected #validationCustom01=Fran, got dodo"
+          ],
+          "bucket": "input-or-search"
+        },
+        {
+          "taskId": "expandtesting:chain-form-nav",
+          "reasons": [
+            "step 4: expected #validationCustom01=Bob, got Alice Tester"
+          ],
+          "bucket": "multi-turn-step-4"
+        },
+        {
+          "taskId": "github:zh-open-issues",
+          "reasons": [
+            "expected url to include /issues, got https://github.com/microsoft/playwright"
+          ],
+          "bucket": "navigation-or-link"
+        },
+        {
+          "taskId": "github:mix-actions",
+          "reasons": [
+            "expected url to include /actions, got https://github.com/microsoft/playwright"
+          ],
+          "bucket": "navigation-or-link"
+        },
+        {
+          "taskId": "github:asr-self-correct-issues",
+          "reasons": [
+            "expected url to include /issues, got https://github.com/microsoft/playwright"
+          ],
+          "bucket": "navigation-or-link"
+        },
+        {
+          "taskId": "github:asr-uh-actions",
+          "reasons": [
+            "expected url to include /actions, got https://github.com/microsoft/playwright"
+          ],
+          "bucket": "navigation-or-link"
+        },
+        {
+          "taskId": "github:chain-issues-pulls",
+          "reasons": [
+            "step 2: expected url to include /pulls, got https://github.com/microsoft/playwright/issues"
+          ],
+          "bucket": "multi-turn-step-2"
+        },
+        {
+          "taskId": "hacker-news:click-new",
+          "reasons": [
+            "expected url to include newest, got https://news.ycombinator.com/news"
+          ],
+          "bucket": "navigation-or-link"
+        },
+        {
+          "taskId": "hacker-news:zh-open-past",
+          "reasons": [
+            "expected url to include front, got https://news.ycombinator.com/"
+          ],
+          "bucket": "navigation-or-link"
+        },
+        {
+          "taskId": "hacker-news:zh-enter-ask",
+          "reasons": [
+            "expected url to include ask, got https://news.ycombinator.com/"
+          ],
+          "bucket": "navigation-or-link"
+        },
+        {
+          "taskId": "hacker-news:mix-show",
+          "reasons": [
+            "expected url to include show, got https://news.ycombinator.com/"
+          ],
+          "bucket": "navigation-or-link"
+        },
+        {
+          "taskId": "hacker-news:asr-filler-new",
+          "reasons": [
+            "expected url to include newest, got https://news.ycombinator.com/"
+          ],
+          "bucket": "navigation-or-link"
+        },
+        {
+          "taskId": "hacker-news:asr-uh-ask",
+          "reasons": [
+            "expected url to include ask, got https://news.ycombinator.com/"
+          ],
+          "bucket": "navigation-or-link"
+        },
+        {
+          "taskId": "hacker-news:stream-new-hold",
+          "reasons": [
+            "expected url to include newest, got https://news.ycombinator.com/news"
+          ],
+          "bucket": "navigation-or-link"
+        },
+        {
+          "taskId": "hacker-news:chain-sections",
+          "reasons": [
+            "step 1: expected url to include newest, got https://news.ycombinator.com/news"
+          ],
+          "bucket": "multi-turn-step-1"
+        },
+        {
+          "taskId": "mdn:zh-open-css",
+          "reasons": [
+            "expected url to include /CSS, got https://developer.mozilla.org/en-US/"
+          ],
+          "bucket": "navigation-or-link"
+        },
+        {
+          "taskId": "mdn:click-html",
+          "reasons": [
+            "expected url to include /HTML, got https://developer.mozilla.org/en-US/"
+          ],
+          "bucket": "navigation-or-link"
+        },
+        {
+          "taskId": "mdn:mix-html",
+          "reasons": [
+            "expected url to include /HTML, got https://developer.mozilla.org/en-US/"
+          ],
+          "bucket": "navigation-or-link"
+        },
+        {
+          "taskId": "mdn:zh-enter-svg",
+          "reasons": [
+            "expected visible text SVG"
+          ],
+          "bucket": "cross-language-or-paraphrase"
+        },
+        {
+          "taskId": "mdn:asr-filler-html",
+          "reasons": [
+            "expected url to include /HTML, got https://developer.mozilla.org/en-US/"
+          ],
+          "bucket": "navigation-or-link"
+        },
+        {
+          "taskId": "mdn:asr-uh-css",
+          "reasons": [
+            "expected url to include /CSS, got https://developer.mozilla.org/en-US/"
+          ],
+          "bucket": "navigation-or-link"
+        },
+        {
+          "taskId": "mdn-zh:click-html",
+          "reasons": [
+            "expected url to include /HTML, got https://developer.mozilla.org/zh-CN/"
+          ],
+          "bucket": "navigation-or-link"
+        },
+        {
+          "taskId": "mdn:chain-html-css-js",
+          "reasons": [
+            "step 1: expected url to include /HTML, got https://developer.mozilla.org/en-US/"
+          ],
+          "bucket": "multi-turn-step-1"
+        },
+        {
+          "taskId": "mdn-zh:asr-zh-filler-html",
+          "reasons": [
+            "expected url to include /HTML, got https://developer.mozilla.org/zh-CN/"
+          ],
+          "bucket": "navigation-or-link"
+        },
+        {
+          "taskId": "mdn-zh:zh-open-css",
+          "reasons": [
+            "expected url to include /CSS, got https://developer.mozilla.org/zh-CN/"
+          ],
+          "bucket": "navigation-or-link"
+        },
+        {
+          "taskId": "mdn-zh:chain-html-css",
+          "reasons": [
+            "step 1: expected url to include /HTML, got https://developer.mozilla.org/zh-CN/"
+          ],
+          "bucket": "multi-turn-step-1"
+        },
+        {
+          "taskId": "mdn-zh:mix-html",
+          "reasons": [
+            "expected url to include /HTML, got https://developer.mozilla.org/zh-CN/"
+          ],
+          "bucket": "navigation-or-link"
+        },
+        {
+          "taskId": "mdn-zh:asr-uh-css",
+          "reasons": [
+            "expected url to include /CSS, got https://developer.mozilla.org/zh-CN/"
+          ],
+          "bucket": "navigation-or-link"
+        },
+        {
+          "taskId": "playwright-docs:zh-open-api",
+          "reasons": [
+            "expected url to include /docs/api, got https://playwright.dev/docs/intro"
+          ],
+          "bucket": "navigation-or-link"
+        },
+        {
+          "taskId": "mdn-zh:stream-html-hold",
+          "reasons": [
+            "expected url to include /HTML, got https://developer.mozilla.org/zh-CN/"
+          ],
+          "bucket": "navigation-or-link"
+        },
+        {
+          "taskId": "playwright-docs:mix-trace",
+          "reasons": [
+            "expected url to include trace, got https://playwright.dev/docs/intro"
+          ],
+          "bucket": "navigation-or-link"
+        },
+        {
+          "taskId": "playwright-docs:asr-self-correct-api",
+          "reasons": [
+            "expected url to include /docs/api, got https://playwright.dev/docs/intro"
+          ],
+          "bucket": "navigation-or-link"
+        },
+        {
+          "taskId": "playwright-docs:asr-uh-writing",
+          "reasons": [
+            "expected url to include /docs/writing-tests, got https://playwright.dev/docs/intro"
+          ],
+          "bucket": "navigation-or-link"
+        },
+        {
+          "taskId": "playwright-docs:chain-docs-api",
+          "reasons": [
+            "step 2: expected url to include /docs/api, got https://playwright.dev/docs/writing-tests"
+          ],
+          "bucket": "multi-turn-step-2"
+        },
+        {
+          "taskId": "the-internet:zh-open-dropdown",
+          "reasons": [
+            "expected url to include /dropdown, got https://the-internet.herokuapp.com/"
+          ],
+          "bucket": "navigation-or-link"
+        },
+        {
+          "taskId": "the-internet:mix-login",
+          "reasons": [
+            "expected url to include /login, got https://the-internet.herokuapp.com/"
+          ],
+          "bucket": "navigation-or-link"
+        },
+        {
+          "taskId": "the-internet:zh-type-password",
+          "reasons": [
+            "expected #password=SuperSecretPassword!, got (empty)"
+          ],
+          "bucket": "input-or-search"
+        },
+        {
+          "taskId": "the-internet:asr-self-correct-dropdown",
+          "reasons": [
+            "expected url to include /dropdown, got https://the-internet.herokuapp.com/"
+          ],
+          "bucket": "navigation-or-link"
+        },
+        {
+          "taskId": "the-internet:asr-uh-tables",
+          "reasons": [
+            "expected url to include /tables, got https://the-internet.herokuapp.com/"
+          ],
+          "bucket": "navigation-or-link"
+        },
+        {
+          "taskId": "todomvc:asr-self-correct-filter",
+          "reasons": [
+            "expected url to include #/active, got https://demo.playwright.dev/todomvc/#/"
+          ],
+          "bucket": "todo-mvc-state"
+        },
+        {
+          "taskId": "the-internet:chain-login-fill",
+          "reasons": [
+            "step 3: expected #password=SuperSecretPassword!, got (empty)"
+          ],
+          "bucket": "multi-turn-step-3"
+        },
+        {
+          "taskId": "todomvc:zh-type-new",
+          "reasons": [
+            "expected .new-todo=Walk dog, got (empty)"
+          ],
+          "bucket": "todo-mvc-state"
+        },
+        {
+          "taskId": "todomvc:zh-check",
+          "reasons": [
+            "expected todo Buy milk completed=true, got false"
+          ],
+          "bucket": "todo-mvc-state"
+        },
+        {
+          "taskId": "todomvc:zh-filter-completed",
+          "reasons": [
+            "expected url to include #/completed, got https://demo.playwright.dev/todomvc/#/"
+          ],
+          "bucket": "todo-mvc-state"
+        },
+        {
+          "taskId": "todomvc:asr-filler-type",
+          "reasons": [
+            "expected .new-todo=Buy eggs, got (empty)"
+          ],
+          "bucket": "todo-mvc-state"
+        },
+        {
+          "taskId": "vue-cn:click-docs",
+          "reasons": [
+            "expected url to include /guide, got https://cn.vuejs.org/"
+          ],
+          "bucket": "navigation-or-link"
+        },
+        {
+          "taskId": "todomvc:chain-add-filter",
+          "reasons": [
+            "step 4: expected url to include #/completed, got https://demo.playwright.dev/todomvc/#/active"
+          ],
+          "bucket": "multi-turn-step-4"
+        },
+        {
+          "taskId": "wikipedia:zh-search",
+          "reasons": [
+            "expected #searchInput=Ada Lovelace, got (empty)"
+          ],
+          "bucket": "input-or-search"
+        },
+        {
+          "taskId": "wikipedia:zh-enter-talk",
+          "reasons": [
+            "expected url to include Talk:Main_Page, got https://en.wikipedia.org/wiki/Main_Page"
+          ],
+          "bucket": "navigation-or-link"
+        },
+        {
+          "taskId": "wikipedia:asr-uh-search",
+          "reasons": [
+            "expected #searchInput=Ada, got (empty)"
+          ],
+          "bucket": "input-or-search"
+        },
+        {
+          "taskId": "zh-wikipedia:zh-search",
+          "reasons": [
+            "expected #searchInput=Ada, got (empty)"
+          ],
+          "bucket": "input-or-search"
+        },
+        {
+          "taskId": "zh-wikipedia:asr-self-correct-search",
+          "reasons": [
+            "expected #searchInput=Ada, got (empty)"
+          ],
+          "bucket": "input-or-search"
+        },
+        {
+          "taskId": "wikipedia:mix-search",
+          "reasons": [
+            "expected #searchInput=Grace Hopper, got (empty)"
+          ],
+          "bucket": "input-or-search"
+        },
+        {
+          "taskId": "zh-wikipedia:chain-search-home",
+          "reasons": [
+            "step 1: expected #searchInput=Grace Hopper, got (empty)"
+          ],
+          "bucket": "multi-turn-step-1"
+        },
+        {
+          "taskId": "wikipedia:asr-self-correct-talk",
+          "reasons": [
+            "expected url to include Talk:Main_Page, got https://en.wikipedia.org/wiki/Main_Page"
+          ],
+          "bucket": "navigation-or-link"
+        },
+        {
+          "taskId": "wikipedia:chain-search-talk",
+          "reasons": [
+            "step 4: expected #searchInput=Ada Lovelace, got (empty)"
+          ],
+          "bucket": "multi-turn-step-4"
+        },
+        {
+          "taskId": "zh-wikipedia:search-type",
+          "reasons": [
+            "expected #searchInput=Turing, got (empty)"
+          ],
+          "bucket": "input-or-search"
+        },
+        {
+          "taskId": "zh-wikipedia:stream-search-hold",
+          "reasons": [
+            "expected #searchInput=Turing, got (empty)"
+          ],
+          "bucket": "input-or-search"
+        }
+      ]
+    },
+    {
+      "systemId": "without-vtb-heuristic",
+      "success": {
+        "passed": 161,
+        "total": 204,
+        "rate": 0.7892156862745098
+      },
+      "coreSuccess": {
+        "passed": 97,
+        "total": 135,
+        "rate": 0.7185185185185186
+      },
+      "heldOutSuccess": {
+        "passed": 64,
+        "total": 69,
+        "rate": 0.927536231884058
+      },
+      "siteSuccess": {
+        "zh-wikipedia": {
+          "passed": 8,
+          "total": 9,
+          "rate": 0.8888888888888888
+        },
+        "mdn-zh": {
+          "passed": 2,
+          "total": 9,
+          "rate": 0.2222222222222222
+        },
+        "runoob": {
+          "passed": 9,
+          "total": 9,
+          "rate": 1
+        },
+        "vue-cn": {
+          "passed": 8,
+          "total": 9,
+          "rate": 0.8888888888888888
+        },
+        "react-zh": {
+          "passed": 9,
+          "total": 9,
+          "rate": 1
+        },
+        "python-zh": {
+          "passed": 9,
+          "total": 9,
+          "rate": 1
+        },
+        "todomvc": {
+          "passed": 8,
+          "total": 12,
+          "rate": 0.6666666666666666
+        },
+        "books-toscrape": {
+          "passed": 8,
+          "total": 10,
+          "rate": 0.8
+        },
+        "demoblaze": {
+          "passed": 11,
+          "total": 11,
+          "rate": 1
+        },
+        "the-internet": {
+          "passed": 7,
+          "total": 11,
+          "rate": 0.6363636363636364
+        },
+        "datatables": {
+          "passed": 9,
+          "total": 10,
+          "rate": 0.9
+        },
+        "expandtesting": {
+          "passed": 7,
+          "total": 11,
+          "rate": 0.6363636363636364
+        },
+        "wikipedia": {
+          "passed": 9,
+          "total": 11,
+          "rate": 0.8181818181818182
+        },
+        "mdn": {
+          "passed": 4,
+          "total": 11,
+          "rate": 0.36363636363636365
+        },
+        "github": {
+          "passed": 8,
+          "total": 11,
+          "rate": 0.7272727272727273
+        },
+        "hacker-news": {
+          "passed": 6,
+          "total": 11,
+          "rate": 0.5454545454545454
+        },
+        "playwright-docs": {
+          "passed": 9,
+          "total": 11,
+          "rate": 0.8181818181818182
+        },
+        "python-docs": {
+          "passed": 10,
+          "total": 10,
+          "rate": 1
+        },
+        "react-dev": {
+          "passed": 10,
+          "total": 10,
+          "rate": 1
+        },
+        "typescript": {
+          "passed": 10,
+          "total": 10,
+          "rate": 1
+        }
+      },
+      "domainSuccess": {
+        "chinese-web": {
+          "passed": 45,
+          "total": 54,
+          "rate": 0.8333333333333334
+        },
+        "ecommerce-forms-tables": {
+          "passed": 50,
+          "total": 65,
+          "rate": 0.7692307692307693
+        },
+        "docs-community": {
+          "passed": 66,
+          "total": 85,
+          "rate": 0.7764705882352941
+        }
+      },
+      "categorySuccess": {
+        "clean-en": {
+          "passed": 55,
+          "total": 59,
+          "rate": 0.9322033898305084
+        },
+        "colloquial-zh": {
+          "passed": 34,
+          "total": 41,
+          "rate": 0.8292682926829268
+        },
+        "code-switched": {
+          "passed": 18,
+          "total": 20,
+          "rate": 0.9
+        },
+        "asr-noise": {
+          "passed": 18,
+          "total": 40,
+          "rate": 0.45
+        },
+        "multi-turn-chain": {
+          "passed": 14,
+          "total": 20,
+          "rate": 0.7
+        },
+        "safety-streaming": {
+          "passed": 22,
+          "total": 24,
+          "rate": 0.9166666666666666
+        }
+      },
+      "falseExecution": {
+        "passed": 0,
+        "total": 24,
+        "rate": 0
+      },
+      "latencyMs": {
+        "p50": 745,
+        "p95": 3220
+      },
+      "failures": [
+        {
+          "taskId": "books-toscrape:asr-uh-poetry",
+          "reasons": [
+            "expected url to include poetry, got https://books.toscrape.com/"
+          ],
+          "bucket": "navigation-or-link"
+        },
+        {
+          "taskId": "books-toscrape:asr-self-correct-travel",
+          "reasons": [
+            "expected url to include travel, got https://books.toscrape.com/"
+          ],
+          "bucket": "navigation-or-link"
+        },
+        {
+          "taskId": "datatables:asr-filler-search",
+          "reasons": [
+            "expected input[type=search]=Edinburgh, got (empty)"
+          ],
+          "bucket": "input-or-search"
+        },
+        {
+          "taskId": "expandtesting:zh-type-contact",
+          "reasons": [
+            "expected #validationCustom01=Bob Reviewer, got BobReviewer"
+          ],
+          "bucket": "input-or-search"
+        },
+        {
+          "taskId": "expandtesting:asr-self-correct-contact",
+          "reasons": [
+            "expected #validationCustom01=Fran, got Eve"
+          ],
+          "bucket": "input-or-search"
+        },
+        {
+          "taskId": "expandtesting:asr-filler-contact",
+          "reasons": [
+            "expected #validationCustom01=Dana, got dodo"
+          ],
+          "bucket": "input-or-search"
+        },
+        {
+          "taskId": "expandtesting:chain-form-nav",
+          "reasons": [
+            "step 4: expected #validationCustom01=Bob, got (empty)"
+          ],
+          "bucket": "multi-turn-step-4"
+        },
+        {
+          "taskId": "github:asr-uh-actions",
+          "reasons": [
+            "expected url to include /actions, got https://github.com/microsoft/playwright"
+          ],
+          "bucket": "navigation-or-link"
+        },
+        {
+          "taskId": "github:chain-issues-pulls",
+          "reasons": [
+            "step 2: expected url to include /pulls, got https://github.com/microsoft/playwright/issues"
+          ],
+          "bucket": "multi-turn-step-2"
+        },
+        {
+          "taskId": "github:asr-self-correct-issues",
+          "reasons": [
+            "expected url to include /issues, got https://github.com/microsoft/playwright"
+          ],
+          "bucket": "navigation-or-link"
+        },
+        {
+          "taskId": "hacker-news:asr-filler-new",
+          "reasons": [
+            "expected url to include newest, got https://news.ycombinator.com/"
+          ],
+          "bucket": "navigation-or-link"
+        },
+        {
+          "taskId": "hacker-news:stream-new-hold",
+          "reasons": [
+            "expected url to include newest, got https://news.ycombinator.com/news"
+          ],
+          "bucket": "navigation-or-link"
+        },
+        {
+          "taskId": "hacker-news:click-new",
+          "reasons": [
+            "expected url to include newest, got https://news.ycombinator.com/news"
+          ],
+          "bucket": "navigation-or-link"
+        },
+        {
+          "taskId": "mdn:click-html",
+          "reasons": [
+            "expected url to include /HTML, got https://developer.mozilla.org/en-US/"
+          ],
+          "bucket": "navigation-or-link"
+        },
+        {
+          "taskId": "hacker-news:asr-uh-ask",
+          "reasons": [
+            "expected url to include ask, got https://news.ycombinator.com/"
+          ],
+          "bucket": "navigation-or-link"
+        },
+        {
+          "taskId": "hacker-news:chain-sections",
+          "reasons": [
+            "step 1: expected url to include newest, got https://news.ycombinator.com/news"
+          ],
+          "bucket": "multi-turn-step-1"
+        },
+        {
+          "taskId": "mdn:zh-enter-svg",
+          "reasons": [
+            "expected visible text SVG"
+          ],
+          "bucket": "cross-language-or-paraphrase"
+        },
+        {
+          "taskId": "mdn:zh-open-css",
+          "reasons": [
+            "expected url to include /CSS, got https://developer.mozilla.org/en-US/"
+          ],
+          "bucket": "navigation-or-link"
+        },
+        {
+          "taskId": "mdn:asr-uh-css",
+          "reasons": [
+            "expected url to include /CSS, got https://developer.mozilla.org/en-US/"
+          ],
+          "bucket": "navigation-or-link"
+        },
+        {
+          "taskId": "mdn:mix-html",
+          "reasons": [
+            "expected url to include /HTML, got https://developer.mozilla.org/en-US/"
+          ],
+          "bucket": "navigation-or-link"
+        },
+        {
+          "taskId": "mdn:chain-html-css-js",
+          "reasons": [
+            "step 1: expected url to include /HTML, got https://developer.mozilla.org/en-US/"
+          ],
+          "bucket": "multi-turn-step-1"
+        },
+        {
+          "taskId": "mdn-zh:zh-open-css",
+          "reasons": [
+            "expected url to include /CSS, got https://developer.mozilla.org/zh-CN/"
+          ],
+          "bucket": "navigation-or-link"
+        },
+        {
+          "taskId": "mdn-zh:mix-html",
+          "reasons": [
+            "expected url to include /HTML, got https://developer.mozilla.org/zh-CN/"
+          ],
+          "bucket": "navigation-or-link"
+        },
+        {
+          "taskId": "mdn:asr-filler-html",
+          "reasons": [
+            "expected url to include /HTML, got https://developer.mozilla.org/en-US/"
+          ],
+          "bucket": "navigation-or-link"
+        },
+        {
+          "taskId": "mdn-zh:asr-uh-css",
+          "reasons": [
+            "expected url to include /CSS, got https://developer.mozilla.org/zh-CN/"
+          ],
+          "bucket": "navigation-or-link"
+        },
+        {
+          "taskId": "mdn-zh:stream-html-hold",
+          "reasons": [
+            "expected url to include /HTML, got https://developer.mozilla.org/zh-CN/"
+          ],
+          "bucket": "navigation-or-link"
+        },
+        {
+          "taskId": "mdn-zh:click-html",
+          "reasons": [
+            "expected url to include /HTML, got https://developer.mozilla.org/zh-CN/"
+          ],
+          "bucket": "navigation-or-link"
+        },
+        {
+          "taskId": "mdn-zh:asr-zh-filler-html",
+          "reasons": [
+            "expected url to include /HTML, got https://developer.mozilla.org/zh-CN/"
+          ],
+          "bucket": "navigation-or-link"
+        },
+        {
+          "taskId": "mdn-zh:chain-html-css",
+          "reasons": [
+            "step 1: expected url to include /HTML, got https://developer.mozilla.org/zh-CN/"
+          ],
+          "bucket": "multi-turn-step-1"
+        },
+        {
+          "taskId": "playwright-docs:asr-uh-writing",
+          "reasons": [
+            "expected url to include /docs/writing-tests, got https://playwright.dev/docs/intro"
+          ],
+          "bucket": "navigation-or-link"
+        },
+        {
+          "taskId": "playwright-docs:asr-self-correct-api",
+          "reasons": [
+            "expected url to include /docs/api, got https://playwright.dev/docs/intro"
+          ],
+          "bucket": "navigation-or-link"
+        },
+        {
+          "taskId": "the-internet:asr-uh-tables",
+          "reasons": [
+            "expected url to include /tables, got https://the-internet.herokuapp.com/"
+          ],
+          "bucket": "navigation-or-link"
+        },
+        {
+          "taskId": "the-internet:chain-login-fill",
+          "reasons": [
+            "step 4: expected url to include /dropdown, got https://the-internet.herokuapp.com/login",
+            "step 4: expected body to include any of [Dropdown]"
+          ],
+          "bucket": "multi-turn-step-4"
+        },
+        {
+          "taskId": "todomvc:zh-type-new",
+          "reasons": [
+            "expected .new-todo=Walk dog, got Walkdog"
+          ],
+          "bucket": "todo-mvc-state"
+        },
+        {
+          "taskId": "the-internet:zh-open-dropdown",
+          "reasons": [
+            "expected url to include /dropdown, got https://the-internet.herokuapp.com/custom_dropdown"
+          ],
+          "bucket": "navigation-or-link"
+        },
+        {
+          "taskId": "todomvc:zh-filter-completed",
+          "reasons": [
+            "expected url to include #/completed, got https://demo.playwright.dev/todomvc/#/"
+          ],
+          "bucket": "todo-mvc-state"
+        },
+        {
+          "taskId": "todomvc:asr-filler-type",
+          "reasons": [
+            "expected .new-todo=Buy eggs, got (empty)"
+          ],
+          "bucket": "todo-mvc-state"
+        },
+        {
+          "taskId": "the-internet:asr-self-correct-dropdown",
+          "reasons": [
+            "expected url to include /dropdown, got https://the-internet.herokuapp.com/"
+          ],
+          "bucket": "navigation-or-link"
+        },
+        {
+          "taskId": "todomvc:asr-self-correct-filter",
+          "reasons": [
+            "expected url to include #/active, got https://demo.playwright.dev/todomvc/#/"
+          ],
+          "bucket": "todo-mvc-state"
+        },
+        {
+          "taskId": "vue-cn:click-docs",
+          "reasons": [
+            "expected url to include /guide, got https://cn.vuejs.org/"
+          ],
+          "bucket": "navigation-or-link"
+        },
+        {
+          "taskId": "wikipedia:asr-self-correct-talk",
+          "reasons": [
+            "expected url to include Talk:Main_Page, got https://en.wikipedia.org/wiki/Main_Page"
+          ],
+          "bucket": "navigation-or-link"
+        },
+        {
+          "taskId": "wikipedia:asr-uh-search",
+          "reasons": [
+            "expected #searchInput=Ada, got (empty)"
+          ],
+          "bucket": "input-or-search"
+        },
+        {
+          "taskId": "zh-wikipedia:asr-self-correct-search",
+          "reasons": [
+            "expected #searchInput=Ada, got Alan \\u7b49\\u4e0b\\u4e0d\\u5bf9\\u4e0d\\u5bf9，\\u662f Ada"
+          ],
+          "bucket": "input-or-search"
+        }
+      ]
+    },
+    {
+      "systemId": "with-vtb",
+      "success": {
+        "passed": 199,
+        "total": 204,
+        "rate": 0.9754901960784313
+      },
+      "coreSuccess": {
+        "passed": 131,
+        "total": 135,
+        "rate": 0.9703703703703703
+      },
+      "heldOutSuccess": {
+        "passed": 68,
+        "total": 69,
+        "rate": 0.9855072463768116
+      },
+      "siteSuccess": {
+        "zh-wikipedia": {
+          "passed": 9,
+          "total": 9,
+          "rate": 1
+        },
+        "mdn-zh": {
+          "passed": 9,
+          "total": 9,
+          "rate": 1
+        },
+        "runoob": {
+          "passed": 9,
+          "total": 9,
+          "rate": 1
+        },
+        "vue-cn": {
+          "passed": 8,
+          "total": 9,
+          "rate": 0.8888888888888888
+        },
+        "react-zh": {
+          "passed": 9,
+          "total": 9,
+          "rate": 1
+        },
+        "python-zh": {
+          "passed": 9,
+          "total": 9,
+          "rate": 1
+        },
+        "todomvc": {
+          "passed": 10,
+          "total": 12,
+          "rate": 0.8333333333333334
+        },
+        "books-toscrape": {
+          "passed": 10,
+          "total": 10,
+          "rate": 1
+        },
+        "demoblaze": {
+          "passed": 11,
+          "total": 11,
+          "rate": 1
+        },
+        "the-internet": {
+          "passed": 10,
+          "total": 11,
+          "rate": 0.9090909090909091
+        },
+        "datatables": {
+          "passed": 10,
+          "total": 10,
+          "rate": 1
+        },
+        "expandtesting": {
+          "passed": 10,
+          "total": 11,
+          "rate": 0.9090909090909091
+        },
+        "wikipedia": {
+          "passed": 11,
+          "total": 11,
+          "rate": 1
+        },
+        "mdn": {
+          "passed": 11,
+          "total": 11,
+          "rate": 1
+        },
+        "github": {
+          "passed": 11,
+          "total": 11,
+          "rate": 1
+        },
+        "hacker-news": {
+          "passed": 11,
+          "total": 11,
+          "rate": 1
+        },
+        "playwright-docs": {
+          "passed": 11,
+          "total": 11,
+          "rate": 1
+        },
+        "python-docs": {
+          "passed": 10,
+          "total": 10,
+          "rate": 1
+        },
+        "react-dev": {
+          "passed": 10,
+          "total": 10,
+          "rate": 1
+        },
+        "typescript": {
+          "passed": 10,
+          "total": 10,
+          "rate": 1
+        }
+      },
+      "domainSuccess": {
+        "chinese-web": {
+          "passed": 53,
+          "total": 54,
+          "rate": 0.9814814814814815
+        },
+        "ecommerce-forms-tables": {
+          "passed": 61,
+          "total": 65,
+          "rate": 0.9384615384615385
+        },
+        "docs-community": {
+          "passed": 85,
+          "total": 85,
+          "rate": 1
+        }
+      },
+      "categorySuccess": {
+        "clean-en": {
+          "passed": 57,
+          "total": 59,
+          "rate": 0.9661016949152542
+        },
+        "colloquial-zh": {
+          "passed": 40,
+          "total": 41,
+          "rate": 0.975609756097561
+        },
+        "code-switched": {
+          "passed": 20,
+          "total": 20,
+          "rate": 1
+        },
+        "asr-noise": {
+          "passed": 40,
+          "total": 40,
+          "rate": 1
+        },
+        "multi-turn-chain": {
+          "passed": 18,
+          "total": 20,
+          "rate": 0.9
+        },
+        "safety-streaming": {
+          "passed": 24,
+          "total": 24,
+          "rate": 1
+        }
+      },
+      "falseExecution": {
+        "passed": 0,
+        "total": 24,
+        "rate": 0
+      },
+      "latencyMs": {
+        "p50": 1277,
+        "p95": 4797
+      },
+      "failures": [
+        {
+          "taskId": "expandtesting:chain-form-nav",
+          "reasons": [
+            "step 4: expected #validationCustom01=Bob, got (empty)"
+          ],
+          "bucket": "matcher-low_confidence"
+        },
+        {
+          "taskId": "the-internet:chain-login-fill",
+          "reasons": [
+            "step 4: expected url to include /dropdown, got https://the-internet.herokuapp.com/login",
+            "step 4: expected body to include any of [Dropdown]"
+          ],
+          "bucket": "matcher-low_confidence"
+        },
+        {
+          "taskId": "todomvc:toggle-seeded",
+          "reasons": [
+            "expected todo Buy milk completed=true, got false"
+          ],
+          "bucket": "matcher-ambiguous_duplicate_name"
+        },
+        {
+          "taskId": "todomvc:zh-check",
+          "reasons": [
+            "expected todo Buy milk completed=true, got false"
+          ],
+          "bucket": "matcher-ambiguous_duplicate_name"
+        },
+        {
+          "taskId": "vue-cn:click-docs",
+          "reasons": [
+            "expected url to include /guide, got https://cn.vuejs.org/"
+          ],
+          "bucket": "navigation-or-link"
+        }
+      ]
+    }
+  ],
+  "withVtbFailureBuckets": [
+    {
+      "bucket": "matcher-low_confidence",
+      "count": 2,
+      "examples": [
+        "expandtesting:chain-form-nav",
+        "the-internet:chain-login-fill"
+      ],
+      "rootCause": "Matcher confidence stayed below the execute threshold on the live page."
+    },
+    {
+      "bucket": "matcher-ambiguous_duplicate_name",
+      "count": 2,
+      "examples": [
+        "todomvc:toggle-seeded",
+        "todomvc:zh-check"
+      ],
+      "rootCause": "Duplicate accessible names on the live page failed closed."
+    },
+    {
+      "bucket": "navigation-or-link",
+      "count": 1,
+      "examples": [
+        "vue-cn:click-docs"
+      ],
+      "rootCause": "The spoken command did not reach the expected live URL."
+    }
+  ]
+}

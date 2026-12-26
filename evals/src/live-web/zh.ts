@@ -1,0 +1,30 @@
+/** Chinese utterance fragments as Unicode escapes (language policy). */
+
+export const ZH = {
+  open: "\u6253\u5f00",
+  enter: "\u8fdb\u5165",
+  click: "\u70b9\u51fb",
+  search: "\u641c\u4e00\u4e0b",
+  switchTo: "\u5207\u5230",
+  check: "\u52fe\u9009",
+  typeIn: "\u5728",
+  inside: "\u91cc\u8f93\u5165",
+  choose: "\u9009\u62e9",
+  swapTo: "\u6362\u6210",
+  home: "\u9996\u9875",
+  docs: "\u6587\u6863",
+  learn: "\u5b66\u4e60",
+  tutorial: "\u6559\u7a0b",
+  reference: "\u53c2\u8003",
+  community: "\u793e\u533a",
+  playground: "\u6f14\u7ec3\u573a",
+  index: "\u7d22\u5f15",
+  module: "\u6a21\u5757",
+  download: "\u4e0b\u8f7d",
+  login: "\u767b\u5f55",
+  register: "\u6ce8\u518c",
+  filler: "\u90a3\u4e2a\u2026\u5443\u2026",
+  waitNo: "\u7b49\u4e0b\u4e0d\u5bf9",
+  selfCorrect: "\u4e0d\u5bf9\uff0c\u662f",
+  searchHomophone: "\u641c\u7d22", // near-homophone/variant of spoken search
+} as const;

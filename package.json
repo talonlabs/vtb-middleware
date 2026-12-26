@@ -1,0 +1,44 @@
+{
+  "name": "voice-to-browser",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Voice-to-browser middleware: voice in, intent normalization, confidence-gated matching, extensible browser adapters, and result feedback.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "workspaces": [
+    "packages/*",
+    "tools/*",
+    "evals",
+    "examples/quickstart",
+    "examples/streaming-voice"
+  ],
+  "scripts": {
+    "build": "tsc -b --pretty false",
+    "typecheck": "tsc -b --pretty false",
+    "pretest": "npm run build",
+    "test": "npm run check:boundary && npm run check:language && vitest run",
+    "check": "npm run typecheck && npm run test",
+    "check:boundary": "tsx scripts/check-boundary.ts",
+    "check:language": "tsx scripts/check-language.ts",
+    "check:pack": "tsx scripts/check-pack.ts",
+    "check:install-smoke": "node scripts/check-install-smoke.mjs",
+    "eval:spa-stress": "npm -w @talonlabs/evals run eval:spa-stress",
+    "eval:benchmark-compare": "npm -w @talonlabs/evals run eval:benchmark-compare",
+    "eval:live-web": "npm -w @talonlabs/evals run eval:live-web --",
+    "eval:audio-e2e": "npm -w @talonlabs/evals run eval:audio-e2e --",
+    "test:e2e:browser": "vitest run tests/e2e/chromium-smoke.test.ts tests/e2e/sdk-chromium.test.ts tests/e2e/shadow-modal-live.test.ts",
+    "export:schemas": "tsx packages/protocol/scripts/export-json-schema.ts",
+    "prequickstart": "npm run build",
+    "quickstart": "tsx examples/quickstart/index.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.7",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.9",
+    "zod": "^3.24.2",
+    "zod-to-json-schema": "^3.24.5"
+  }
+}

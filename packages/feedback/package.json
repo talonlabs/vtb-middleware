@@ -1,0 +1,48 @@
+{
+  "name": "@talonlabs/feedback",
+  "version": "0.1.0",
+  "description": "Bilingual spoken and structured UI feedback after gated browser actions.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --pretty false"
+  },
+  "dependencies": {
+    "@talonlabs/protocol": "^0.1.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "voice-to-browser",
+    "feedback",
+    "tts",
+    "bilingual",
+    "speech"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/talonlabs/vtb-middleware.git",
+    "directory": "packages/feedback"
+  },
+  "homepage": "https://github.com/talonlabs/vtb-middleware#readme",
+  "bugs": {
+    "url": "https://github.com/talonlabs/vtb-middleware/issues"
+  }
+}

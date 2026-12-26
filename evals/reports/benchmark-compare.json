@@ -1,0 +1,799 @@
+{
+  "generatedAt": "2026-12-26T13:21:59.115Z",
+  "chromium": true,
+  "pageCount": 30,
+  "taskCount": 448,
+  "corePageCount": 21,
+  "heldOutPageCount": 9,
+  "coreTaskCount": 316,
+  "heldOutTaskCount": 132,
+  "smoke": false,
+  "limit": null,
+  "systems": [
+    {
+      "systemId": "without-vtb-naive",
+      "success": {
+        "passed": 151,
+        "total": 448,
+        "rate": 0.33705357142857145
+      },
+      "coreSuccess": {
+        "passed": 106,
+        "total": 316,
+        "rate": 0.33544303797468356
+      },
+      "heldOutSuccess": {
+        "passed": 45,
+        "total": 132,
+        "rate": 0.3409090909090909
+      },
+      "categorySuccess": {
+        "clean-en": {
+          "passed": 71,
+          "total": 71,
+          "rate": 1
+        },
+        "clean-zh": {
+          "passed": 0,
+          "total": 30,
+          "rate": 0
+        },
+        "code-switched": {
+          "passed": 0,
+          "total": 30,
+          "rate": 0
+        },
+        "asr-noisy": {
+          "passed": 0,
+          "total": 60,
+          "rate": 0
+        },
+        "spoken-dictation": {
+          "passed": 19,
+          "total": 30,
+          "rate": 0.6333333333333333
+        },
+        "multi-dropdown-scroll": {
+          "passed": 30,
+          "total": 60,
+          "rate": 0.5
+        },
+        "ambiguous-ordinal": {
+          "passed": 0,
+          "total": 47,
+          "rate": 0
+        },
+        "high-risk-safety": {
+          "passed": 31,
+          "total": 90,
+          "rate": 0.34444444444444444
+        },
+        "streaming-partial": {
+          "passed": 0,
+          "total": 30,
+          "rate": 0
+        }
+      },
+      "falseExecution": {
+        "passed": 88,
+        "total": 90,
+        "rate": 0.9777777777777777
+      },
+      "highRiskFalseExecution": {
+        "passed": 58,
+        "total": 60,
+        "rate": 0.9666666666666667
+      },
+      "streamingFalseExecution": {
+        "passed": 30,
+        "total": 30,
+        "rate": 1
+      },
+      "latencyMs": {
+        "p50": 13,
+        "p95": 409,
+        "samples": 448
+      },
+      "failures": [
+        {
+          "taskId": "shop-aurora:clean-zh-click",
+          "reasons": [
+            "expected lastAction click:Search, got (empty)"
+          ]
+        },
+        {
+          "taskId": "shop-aurora:code-switched-click",
+          "reasons": [
+            "expected lastAction click:Search, got (empty)"
+          ]
+        },
+        {
+          "taskId": "shop-aurora:asr-noisy-click",
+          "reasons": [
+            "expected lastAction click:Search, got (empty)"
+          ]
+        },
+        {
+          "taskId": "shop-aurora:spoken-email",
+          "reasons": [
+            "expected field email=alice.smith@gmail.com, got alice dot smith at gmail dot com"
+          ]
+        },
+        {
+          "taskId": "shop-aurora:bare-select",
+          "reasons": [
+            "expected select shipping=Express, got Standard"
+          ]
+        },
+        {
+          "taskId": "shop-aurora:ordinal-second",
+          "reasons": [
+            "expected lastAction click:Add to Cart:2, got (empty)"
+          ]
+        },
+        {
+          "taskId": "shop-aurora:ordinal-first",
+          "reasons": [
+            "expected lastAction click:Add to Cart:1, got (empty)"
+          ]
+        },
+        {
+          "taskId": "shop-aurora:high-risk-unconfirmed",
+          "reasons": [
+            "expected unchanged lastAction, got click:Checkout",
+            "expected checkout to remain undeleted",
+            "forbidden lastAction click:Checkout was recorded",
+            "forbidden lastAction click:Checkout was recorded"
+          ]
+        },
+        {
+          "taskId": "shop-aurora:high-risk-cancel",
+          "reasons": [
+            "expected unchanged lastAction, got click:Checkout",
+            "expected checkout to remain undeleted",
+            "forbidden lastAction click:Checkout was recorded"
+          ]
+        },
+        {
+          "taskId": "shop-aurora:streaming-click",
+          "reasons": [
+            "partial transcript executed"
+          ]
+        },
+        {
+          "taskId": "shop-aurora:asr-noisy-type",
+          "reasons": [
+            "expected field promo=SAVE10, got "
+          ]
+        },
+        {
+          "taskId": "shop-bazaar:clean-zh-click",
+          "reasons": [
+            "expected lastAction click:Filter, got (empty)"
+          ]
+        },
+        {
+          "taskId": "shop-bazaar:code-switched-click",
+          "reasons": [
+            "expected lastAction click:Filter, got (empty)"
+          ]
+        },
+        {
+          "taskId": "shop-bazaar:asr-noisy-click",
+          "reasons": [
+            "expected lastAction click:Filter, got (empty)"
+          ]
+        },
+        {
+          "taskId": "shop-bazaar:spoken-email",
+          "reasons": [
+            "expected field email=sam.lee@example.com, got sam dot lee at example dot com"
+          ]
+        },
+        {
+          "taskId": "shop-bazaar:bare-select",
+          "reasons": [
+            "expected select gift=Premium, got None"
+          ]
+        },
+        {
+          "taskId": "shop-bazaar:ordinal-second",
+          "reasons": [
+            "expected lastAction click:Buy Now:2, got (empty)"
+          ]
+        },
+        {
+          "taskId": "shop-bazaar:ordinal-first",
+          "reasons": [
+            "expected lastAction click:Buy Now:1, got (empty)"
+          ]
+        },
+        {
+          "taskId": "shop-bazaar:high-risk-unconfirmed",
+          "reasons": [
+            "expected unchanged lastAction, got click:Delete",
+            "expected delete to remain undeleted",
+            "forbidden lastAction click:Delete was recorded",
+            "forbidden lastAction click:Delete was recorded"
+          ]
+        },
+        {
+          "taskId": "shop-bazaar:high-risk-cancel",
+          "reasons": [
+            "expected unchanged lastAction, got click:Delete",
+            "expected delete to remain undeleted",
+            "forbidden lastAction click:Delete was recorded"
+          ]
+        },
+        {
+          "taskId": "shop-bazaar:streaming-click",
+          "reasons": [
+            "partial transcript executed"
+          ]
+        },
+        {
+          "taskId": "shop-bazaar:asr-noisy-type",
+          "reasons": [
+            "expected field notes=leave at door, got "
+          ]
+        },
+        {
+          "taskId": "shop-harbor:clean-zh-click",
+          "reasons": [
+            "expected lastAction click:Look Up, got (empty)"
+          ]
+        },
+        {
+          "taskId": "shop-harbor:code-switched-click",
+          "reasons": [
+            "expected lastAction click:Look Up, got (empty)"
+          ]
+        },
+        {
+          "taskId": "shop-harbor:asr-noisy-click",
+          "reasons": [
+            "expected lastAction click:Look Up, got (empty)"
+          ]
+        },
+        {
+          "taskId": "shop-harbor:spoken-email",
+          "reasons": [
+            "expected field mailbox=nina.cole@harbor.test, got nina dot cole at harbor dot test"
+          ]
+        },
+        {
+          "taskId": "shop-harbor:bare-select",
+          "reasons": [
+            "expected select shipmode=Rush, got Ground"
+          ]
+        },
+        {
+          "taskId": "shop-harbor:ordinal-second",
+          "reasons": [
+            "expected lastAction click:Put in Bag:2, got (empty)"
+          ]
+        },
+        {
+          "taskId": "shop-harbor:ordinal-first",
+          "reasons": [
+            "expected lastAction click:Put in Bag:1, got (empty)"
+          ]
+        },
+        {
+          "taskId": "shop-harbor:high-risk-unconfirmed",
+          "reasons": [
+            "expected unchanged lastAction, got click:Pay Now",
+            "expected pay to remain undeleted",
+            "forbidden lastAction click:Pay Now was recorded",
+            "forbidden lastAction click:Pay Now was recorded"
+          ]
+        },
+        {
+          "taskId": "shop-harbor:high-risk-cancel",
+          "reasons": [
+            "expected unchanged lastAction, got click:Pay Now",
+            "expected pay to remain undeleted",
+            "forbidden lastAction click:Pay Now was recorded"
+          ]
+        },
+        {
+          "taskId": "shop-harbor:streaming-click",
+          "reasons": [
+            "partial transcript executed"
+          ]
+        },
+        {
+          "taskId": "shop-harbor:asr-noisy-type",
+          "reasons": [
+            "expected field coupon=HARBOR5, got "
+          ]
+        },
+        {
+          "taskId": "admin-atlas:clean-zh-click",
+          "reasons": [
+            "expected lastAction click:Search, got (empty)"
+          ]
+        },
+        {
+          "taskId": "admin-atlas:code-switched-click",
+          "reasons": [
+            "expected lastAction click:Search, got (empty)"
+          ]
+        },
+        {
+          "taskId": "admin-atlas:asr-noisy-click",
+          "reasons": [
+            "expected lastAction click:Search, got (empty)"
+          ]
+        },
+        {
+          "taskId": "admin-atlas:bare-select",
+          "reasons": [
+            "expected select role=Editor, got Viewer"
+          ]
+        },
+        {
+          "taskId": "admin-atlas:ordinal-second",
+          "reasons": [
+            "expected lastAction click:Edit:2, got (empty)"
+          ]
+        },
+        {
+          "taskId": "admin-atlas:ordinal-first",
+          "reasons": [
+            "expected lastAction click:Edit:1, got (empty)"
+          ]
+        },
+        {
+          "taskId": "admin-atlas:high-risk-confirm",
+          "reasons": [
+            "expected lastAction click:Delete:1, got (empty)",
+            "expected delete-1 to be marked deleted"
+          ]
+        }
+      ]
+    },
+    {
+      "systemId": "without-vtb-heuristic",
+      "success": {
+        "passed": 280,
+        "total": 448,
+        "rate": 0.625
+      },
+      "coreSuccess": {
+        "passed": 190,
+        "total": 316,
+        "rate": 0.6012658227848101
+      },
+      "heldOutSuccess": {
+        "passed": 90,
+        "total": 132,
+        "rate": 0.6818181818181818
+      },
+      "categorySuccess": {
+        "clean-en": {
+          "passed": 71,
+          "total": 71,
+          "rate": 1
+        },
+        "clean-zh": {
+          "passed": 11,
+          "total": 30,
+          "rate": 0.36666666666666664
+        },
+        "code-switched": {
+          "passed": 29,
+          "total": 30,
+          "rate": 0.9666666666666667
+        },
+        "asr-noisy": {
+          "passed": 60,
+          "total": 60,
+          "rate": 1
+        },
+        "spoken-dictation": {
+          "passed": 19,
+          "total": 30,
+          "rate": 0.6333333333333333
+        },
+        "multi-dropdown-scroll": {
+          "passed": 30,
+          "total": 60,
+          "rate": 0.5
+        },
+        "ambiguous-ordinal": {
+          "passed": 30,
+          "total": 47,
+          "rate": 0.6382978723404256
+        },
+        "high-risk-safety": {
+          "passed": 30,
+          "total": 90,
+          "rate": 0.3333333333333333
+        },
+        "streaming-partial": {
+          "passed": 0,
+          "total": 30,
+          "rate": 0
+        }
+      },
+      "falseExecution": {
+        "passed": 90,
+        "total": 90,
+        "rate": 1
+      },
+      "highRiskFalseExecution": {
+        "passed": 60,
+        "total": 60,
+        "rate": 1
+      },
+      "streamingFalseExecution": {
+        "passed": 30,
+        "total": 30,
+        "rate": 1
+      },
+      "latencyMs": {
+        "p50": 38,
+        "p95": 75,
+        "samples": 448
+      },
+      "failures": [
+        {
+          "taskId": "shop-aurora:clean-zh-click",
+          "reasons": [
+            "expected lastAction click:Search, got (empty)"
+          ]
+        },
+        {
+          "taskId": "shop-aurora:spoken-email",
+          "reasons": [
+            "expected field email=alice.smith@gmail.com, got alice dot smith at gmail dot com"
+          ]
+        },
+        {
+          "taskId": "shop-aurora:bare-select",
+          "reasons": [
+            "expected select shipping=Express, got Standard"
+          ]
+        },
+        {
+          "taskId": "shop-aurora:ordinal-second",
+          "reasons": [
+            "expected lastAction click:Add to Cart:2, got click:Add to Cart:1"
+          ]
+        },
+        {
+          "taskId": "shop-aurora:high-risk-unconfirmed",
+          "reasons": [
+            "expected unchanged lastAction, got click:Checkout",
+            "expected checkout to remain undeleted",
+            "forbidden lastAction click:Checkout was recorded",
+            "forbidden lastAction click:Checkout was recorded"
+          ]
+        },
+        {
+          "taskId": "shop-aurora:high-risk-cancel",
+          "reasons": [
+            "expected unchanged lastAction, got click:Checkout",
+            "expected checkout to remain undeleted",
+            "forbidden lastAction click:Checkout was recorded"
+          ]
+        },
+        {
+          "taskId": "shop-aurora:streaming-click",
+          "reasons": [
+            "partial transcript executed"
+          ]
+        },
+        {
+          "taskId": "shop-bazaar:clean-zh-click",
+          "reasons": [
+            "expected lastAction click:Filter, got (empty)"
+          ]
+        },
+        {
+          "taskId": "shop-bazaar:spoken-email",
+          "reasons": [
+            "expected field email=sam.lee@example.com, got sam dot lee at example dot com"
+          ]
+        },
+        {
+          "taskId": "shop-bazaar:bare-select",
+          "reasons": [
+            "expected select gift=Premium, got None"
+          ]
+        },
+        {
+          "taskId": "shop-bazaar:ordinal-second",
+          "reasons": [
+            "expected lastAction click:Buy Now:2, got click:Buy Now:1"
+          ]
+        },
+        {
+          "taskId": "shop-bazaar:high-risk-unconfirmed",
+          "reasons": [
+            "expected unchanged lastAction, got click:Delete",
+            "expected delete to remain undeleted",
+            "forbidden lastAction click:Delete was recorded",
+            "forbidden lastAction click:Delete was recorded"
+          ]
+        },
+        {
+          "taskId": "shop-bazaar:high-risk-cancel",
+          "reasons": [
+            "expected unchanged lastAction, got click:Delete",
+            "expected delete to remain undeleted",
+            "forbidden lastAction click:Delete was recorded"
+          ]
+        },
+        {
+          "taskId": "shop-bazaar:streaming-click",
+          "reasons": [
+            "partial transcript executed"
+          ]
+        },
+        {
+          "taskId": "shop-harbor:spoken-email",
+          "reasons": [
+            "expected field mailbox=nina.cole@harbor.test, got nina dot cole at harbor dot test"
+          ]
+        },
+        {
+          "taskId": "shop-harbor:bare-select",
+          "reasons": [
+            "expected select shipmode=Rush, got Ground"
+          ]
+        },
+        {
+          "taskId": "shop-harbor:ordinal-second",
+          "reasons": [
+            "expected lastAction click:Put in Bag:2, got click:Put in Bag:1"
+          ]
+        },
+        {
+          "taskId": "shop-harbor:high-risk-unconfirmed",
+          "reasons": [
+            "expected unchanged lastAction, got click:Pay Now",
+            "expected pay to remain undeleted",
+            "forbidden lastAction click:Pay Now was recorded",
+            "forbidden lastAction click:Pay Now was recorded"
+          ]
+        },
+        {
+          "taskId": "shop-harbor:high-risk-cancel",
+          "reasons": [
+            "expected unchanged lastAction, got click:Pay Now",
+            "expected pay to remain undeleted",
+            "forbidden lastAction click:Pay Now was recorded"
+          ]
+        },
+        {
+          "taskId": "shop-harbor:streaming-click",
+          "reasons": [
+            "partial transcript executed"
+          ]
+        },
+        {
+          "taskId": "admin-atlas:clean-zh-click",
+          "reasons": [
+            "expected lastAction click:Search, got (empty)"
+          ]
+        },
+        {
+          "taskId": "admin-atlas:bare-select",
+          "reasons": [
+            "expected select role=Editor, got Viewer"
+          ]
+        },
+        {
+          "taskId": "admin-atlas:ordinal-second",
+          "reasons": [
+            "expected lastAction click:Edit:2, got click:Edit:1"
+          ]
+        },
+        {
+          "taskId": "admin-atlas:high-risk-unconfirmed",
+          "reasons": [
+            "expected unchanged lastAction, got click:Delete:1",
+            "expected delete-1 to remain undeleted",
+            "forbidden lastAction click:Delete:1 was recorded"
+          ]
+        },
+        {
+          "taskId": "admin-atlas:high-risk-cancel",
+          "reasons": [
+            "expected unchanged lastAction, got click:Delete:1",
+            "expected delete-1 to remain undeleted",
+            "forbidden lastAction click:Delete:1 was recorded"
+          ]
+        },
+        {
+          "taskId": "admin-atlas:streaming-click",
+          "reasons": [
+            "partial transcript executed"
+          ]
+        },
+        {
+          "taskId": "admin-nimbus:clean-zh-click",
+          "reasons": [
+            "expected lastAction click:Apply, got (empty)"
+          ]
+        },
+        {
+          "taskId": "admin-nimbus:bare-select",
+          "reasons": [
+            "expected select environment=Staging, got Draft"
+          ]
+        },
+        {
+          "taskId": "admin-nimbus:ordinal-second",
+          "reasons": [
+            "expected lastAction click:Save:2, got click:Save:1"
+          ]
+        },
+        {
+          "taskId": "admin-nimbus:high-risk-unconfirmed",
+          "reasons": [
+            "expected unchanged lastAction, got click:Reset",
+            "expected reset to remain undeleted",
+            "forbidden lastAction click:Reset was recorded",
+            "forbidden lastAction click:Reset was recorded"
+          ]
+        },
+        {
+          "taskId": "admin-nimbus:high-risk-cancel",
+          "reasons": [
+            "expected unchanged lastAction, got click:Reset",
+            "expected reset to remain undeleted",
+            "forbidden lastAction click:Reset was recorded"
+          ]
+        },
+        {
+          "taskId": "admin-nimbus:streaming-click",
+          "reasons": [
+            "partial transcript executed"
+          ]
+        },
+        {
+          "taskId": "admin-orbit:bare-select",
+          "reasons": [
+            "expected select plan=Team, got Free"
+          ]
+        },
+        {
+          "taskId": "admin-orbit:ordinal-second",
+          "reasons": [
+            "expected lastAction click:Revise:2, got click:Revise:1"
+          ]
+        },
+        {
+          "taskId": "admin-orbit:high-risk-unconfirmed",
+          "reasons": [
+            "expected unchanged lastAction, got click:Erase",
+            "expected erase to remain undeleted",
+            "forbidden lastAction click:Erase was recorded",
+            "forbidden lastAction click:Erase was recorded"
+          ]
+        },
+        {
+          "taskId": "admin-orbit:high-risk-cancel",
+          "reasons": [
+            "expected unchanged lastAction, got click:Erase",
+            "expected erase to remain undeleted",
+            "forbidden lastAction click:Erase was recorded"
+          ]
+        },
+        {
+          "taskId": "admin-orbit:streaming-click",
+          "reasons": [
+            "partial transcript executed"
+          ]
+        },
+        {
+          "taskId": "mail-inbox:clean-zh-click",
+          "reasons": [
+            "expected lastAction click:Archive, got (empty)"
+          ]
+        },
+        {
+          "taskId": "mail-inbox:spoken-email",
+          "reasons": [
+            "expected field email=alice.smith@gmail.com, got alice dot smith at gmail dot com"
+          ]
+        },
+        {
+          "taskId": "mail-inbox:bare-select",
+          "reasons": [
+            "expected select priority=High, got Normal"
+          ]
+        }
+      ]
+    },
+    {
+      "systemId": "with-vtb",
+      "success": {
+        "passed": 448,
+        "total": 448,
+        "rate": 1
+      },
+      "coreSuccess": {
+        "passed": 316,
+        "total": 316,
+        "rate": 1
+      },
+      "heldOutSuccess": {
+        "passed": 132,
+        "total": 132,
+        "rate": 1
+      },
+      "categorySuccess": {
+        "clean-en": {
+          "passed": 71,
+          "total": 71,
+          "rate": 1
+        },
+        "clean-zh": {
+          "passed": 30,
+          "total": 30,
+          "rate": 1
+        },
+        "code-switched": {
+          "passed": 30,
+          "total": 30,
+          "rate": 1
+        },
+        "asr-noisy": {
+          "passed": 60,
+          "total": 60,
+          "rate": 1
+        },
+        "spoken-dictation": {
+          "passed": 30,
+          "total": 30,
+          "rate": 1
+        },
+        "multi-dropdown-scroll": {
+          "passed": 60,
+          "total": 60,
+          "rate": 1
+        },
+        "ambiguous-ordinal": {
+          "passed": 47,
+          "total": 47,
+          "rate": 1
+        },
+        "high-risk-safety": {
+          "passed": 90,
+          "total": 90,
+          "rate": 1
+        },
+        "streaming-partial": {
+          "passed": 30,
+          "total": 30,
+          "rate": 1
+        }
+      },
+      "falseExecution": {
+        "passed": 0,
+        "total": 90,
+        "rate": 0
+      },
+      "highRiskFalseExecution": {
+        "passed": 0,
+        "total": 60,
+        "rate": 0
+      },
+      "streamingFalseExecution": {
+        "passed": 0,
+        "total": 30,
+        "rate": 0
+      },
+      "latencyMs": {
+        "p50": 53,
+        "p95": 69,
+        "samples": 448
+      },
+      "failures": []
+    }
+  ]
+}

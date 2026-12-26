@@ -1,0 +1,279 @@
+{
+  "name": "vtb-web-corpus",
+  "pageCount": 30,
+  "corePageCount": 21,
+  "heldOutPageCount": 9,
+  "taskCount": 448,
+  "pages": [
+    {
+      "id": "shop-aurora",
+      "title": "Aurora Market Checkout",
+      "archetype": "ecommerce",
+      "variant": 1,
+      "split": "core",
+      "file": "pages/shop-aurora.html",
+      "summary": "Three SKU cards with duplicate Add to Cart buttons, shipping and payment selects, and a promo field."
+    },
+    {
+      "id": "shop-bazaar",
+      "title": "Bazaar Lane Storefront",
+      "archetype": "ecommerce",
+      "variant": 2,
+      "split": "core",
+      "file": "pages/shop-bazaar.html",
+      "summary": "List-style catalog with Buy Now duplicates, gift wrap select, and a notes field."
+    },
+    {
+      "id": "shop-harbor",
+      "title": "Harbor Outlet Marketplace",
+      "archetype": "ecommerce",
+      "variant": 3,
+      "split": "held-out",
+      "file": "pages/shop-harbor.html",
+      "summary": "Held-out marketplace layout with Put in Bag duplicates, Pay Now, and distinct shipping labels."
+    },
+    {
+      "id": "admin-atlas",
+      "title": "Atlas Admin Directory",
+      "archetype": "saas-admin",
+      "variant": 1,
+      "split": "core",
+      "file": "pages/admin-atlas.html",
+      "summary": "Dense user table with duplicate Edit and Delete buttons, status filter, and a danger zone."
+    },
+    {
+      "id": "admin-nimbus",
+      "title": "Nimbus Workspace Console",
+      "archetype": "saas-admin",
+      "variant": 2,
+      "split": "core",
+      "file": "pages/admin-nimbus.html",
+      "summary": "Card rows with duplicate Save actions, environment select, and Reset in the danger zone."
+    },
+    {
+      "id": "admin-orbit",
+      "title": "Orbit Tenant Registry",
+      "archetype": "saas-admin",
+      "variant": 3,
+      "split": "held-out",
+      "file": "pages/admin-orbit.html",
+      "summary": "Held-out admin layout using Revise and Erase labels, tenant filters, and a purge control."
+    },
+    {
+      "id": "mail-inbox",
+      "title": "Inbox Desk Mail",
+      "archetype": "webmail",
+      "variant": 1,
+      "split": "core",
+      "file": "pages/mail-inbox.html",
+      "summary": "Compose form with Email, Subject, Body, plus Archive, Delete, and Send."
+    },
+    {
+      "id": "mail-thread",
+      "title": "Threadline Conversation",
+      "archetype": "webmail",
+      "variant": 2,
+      "split": "core",
+      "file": "pages/mail-thread.html",
+      "summary": "Conversation view with reply box, duplicate Reply buttons, and Delete thread."
+    },
+    {
+      "id": "mail-compose",
+      "title": "Dispatch Bay Composer",
+      "archetype": "webmail",
+      "variant": 3,
+      "split": "held-out",
+      "file": "pages/mail-compose.html",
+      "summary": "Held-out composer using Dispatch, File Away, and Recipient labels."
+    },
+    {
+      "id": "bank-ledger",
+      "title": "Ledger Bank Transfer",
+      "archetype": "banking",
+      "variant": 1,
+      "split": "core",
+      "file": "pages/bank-ledger.html",
+      "summary": "Transfer form with account select, amount input, Wire, and Delete beneficiary."
+    },
+    {
+      "id": "bank-vault",
+      "title": "Vault Cash Dashboard",
+      "archetype": "banking",
+      "variant": 2,
+      "split": "core",
+      "file": "pages/bank-vault.html",
+      "summary": "Cash dashboard with Pay, duplicate Details, and Delete card controls."
+    },
+    {
+      "id": "bank-horizon",
+      "title": "Horizon Treasury Desk",
+      "archetype": "banking",
+      "variant": 3,
+      "split": "held-out",
+      "file": "pages/bank-horizon.html",
+      "summary": "Held-out treasury layout with Remit, Sweep, and Close Account high-risk controls."
+    },
+    {
+      "id": "travel-sky",
+      "title": "Skyline Flight Search",
+      "archetype": "travel",
+      "variant": 1,
+      "split": "core",
+      "file": "pages/travel-sky.html",
+      "summary": "Origin and destination inputs, cabin and guest selects, search and filter controls."
+    },
+    {
+      "id": "travel-rail",
+      "title": "Railspan Ticket Desk",
+      "archetype": "travel",
+      "variant": 2,
+      "split": "core",
+      "file": "pages/travel-rail.html",
+      "summary": "Rail booking with duplicate Select buttons, class dropdown, and Reset."
+    },
+    {
+      "id": "travel-stay",
+      "title": "Staywell Lodging Finder",
+      "archetype": "travel",
+      "variant": 3,
+      "split": "held-out",
+      "file": "pages/travel-stay.html",
+      "summary": "Held-out lodging finder with Find Stays, Room Type, and Cancel Hold."
+    },
+    {
+      "id": "cloud-keys",
+      "title": "Keystone API Console",
+      "archetype": "cloud-console",
+      "variant": 1,
+      "split": "core",
+      "file": "pages/cloud-keys.html",
+      "summary": "API keys table with Copy and Revoke, search box, and long settings."
+    },
+    {
+      "id": "cloud-console",
+      "title": "Nimbus Cloud Settings",
+      "archetype": "cloud-console",
+      "variant": 2,
+      "split": "core",
+      "file": "pages/cloud-console.html",
+      "summary": "Developer console with Apply, duplicate Rotate, and Delete project."
+    },
+    {
+      "id": "cloud-ops",
+      "title": "Opsforge Control Plane",
+      "archetype": "cloud-console",
+      "variant": 3,
+      "split": "held-out",
+      "file": "pages/cloud-ops.html",
+      "summary": "Held-out control plane with Clone, Retire Token, and a long audit trail."
+    },
+    {
+      "id": "docs-guide",
+      "title": "Guidebook Knowledge Home",
+      "archetype": "docs",
+      "variant": 1,
+      "split": "core",
+      "file": "pages/docs-guide.html",
+      "summary": "Sidebar nav, long article, search input, and off-screen Continue button."
+    },
+    {
+      "id": "docs-api",
+      "title": "API Reference Browser",
+      "archetype": "docs",
+      "variant": 2,
+      "split": "core",
+      "file": "pages/docs-api.html",
+      "summary": "Reference docs with Copy, duplicate Expand, and off-screen Try It."
+    },
+    {
+      "id": "docs-handbook",
+      "title": "Handbook Atlas Reader",
+      "archetype": "docs",
+      "variant": 3,
+      "split": "held-out",
+      "file": "pages/docs-handbook.html",
+      "summary": "Held-out handbook with Find Topic, Jump Ahead, and a long policy article."
+    },
+    {
+      "id": "social-feed",
+      "title": "Feedlot Social Workspace",
+      "archetype": "social",
+      "variant": 1,
+      "split": "core",
+      "file": "pages/social-feed.html",
+      "summary": "Post composer with Like, Share, Mute, and a category select."
+    },
+    {
+      "id": "social-studio",
+      "title": "Studio Board Media Desk",
+      "archetype": "social",
+      "variant": 2,
+      "split": "core",
+      "file": "pages/social-studio.html",
+      "summary": "Media workspace with Save Draft, duplicate Share, and Delete post."
+    },
+    {
+      "id": "social-circle",
+      "title": "Circlehouse Community Hub",
+      "archetype": "social",
+      "variant": 3,
+      "split": "held-out",
+      "file": "pages/social-circle.html",
+      "summary": "Held-out community hub with Boost, Applaud duplicates, and Hide Thread."
+    },
+    {
+      "id": "hr-onboard",
+      "title": "Onboard HR Intake",
+      "archetype": "hr-gov",
+      "variant": 1,
+      "split": "core",
+      "file": "pages/hr-onboard.html",
+      "summary": "Dense labeled HR form with department dropdowns and Save Draft, Submit, Reset."
+    },
+    {
+      "id": "hr-leave",
+      "title": "Leave Request Desk",
+      "archetype": "hr-gov",
+      "variant": 2,
+      "split": "core",
+      "file": "pages/hr-leave.html",
+      "summary": "Leave form with Next, Submit, and Delete request."
+    },
+    {
+      "id": "gov-permit",
+      "title": "Civic Permit Counter",
+      "archetype": "hr-gov",
+      "variant": 3,
+      "split": "held-out",
+      "file": "pages/gov-permit.html",
+      "summary": "Held-out government form with File Permit, Hold Draft, and Withdraw."
+    },
+    {
+      "id": "noisy-icons",
+      "title": "Icon Rail Utility Bar",
+      "archetype": "noisy-a11y",
+      "variant": 1,
+      "split": "core",
+      "file": "pages/noisy-icons.html",
+      "summary": "Icon-only buttons with aria-label and title, plus a search field."
+    },
+    {
+      "id": "noisy-nested",
+      "title": "Nested Span Action Board",
+      "archetype": "noisy-a11y",
+      "variant": 2,
+      "split": "core",
+      "file": "pages/noisy-nested.html",
+      "summary": "Buttons wrap nested spans, with duplicate Edit labels and sticky tools."
+    },
+    {
+      "id": "noisy-sticky",
+      "title": "Sticky Header Long Canvas",
+      "archetype": "noisy-a11y",
+      "variant": 3,
+      "split": "core",
+      "file": "pages/noisy-sticky.html",
+      "summary": "Sticky header, nested labels, and an off-screen Submit control."
+    }
+  ]
+}

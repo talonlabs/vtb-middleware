@@ -1,0 +1,15 @@
+{
+  "name": "@talonlabs/streaming-voice",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Runnable streaming ASR/TTS example for @talonlabs/sdk createStream({ asr, tts }).",
+  "type": "module",
+  "scripts": {
+    "start": "tsx index.ts",
+    "typecheck": "tsc -p tsconfig.json --pretty false"
+  },
+  "dependencies": {
+    "@talonlabs/sdk": "^0.1.0",
+    "@talonlabs/voice-io": "^0.1.0"
+  }
+}

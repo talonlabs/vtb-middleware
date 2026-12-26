@@ -1,0 +1,113 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Check open/closed import boundary
+        run: npm run check:boundary
+
+      - name: Check English-only language
+        run: npm run check:language
+
+      - name: Check public package pack readiness
+        run: npm run check:pack
+
+      - name: Check isolated tarball consumer install
+        run: npm run check:install-smoke
+
+      - name: Run unit tests
+        run: npm test
+
+      - name: Run cold-start eval gates
+        run: npm -w @talonlabs/evals run eval:cold-start
+
+      - name: Run complex-DOM eval gates
+        run: npm -w @talonlabs/evals run eval:complex-dom
+
+      - name: Run ASR stress eval gates
+        run: npm -w @talonlabs/evals run eval:asr-stress
+
+      - name: Run multi-turn E2E runtime smoothness gates
+        run: npm -w @talonlabs/evals run eval:e2e-runtime
+
+  browser-e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build public packages
+        run: npm run build
+
+      # Playwright is an optional runtime import, not a repo dependency.
+      # The Chromium smoke tests skip unless this package can launch Chromium.
+      - name: Install Playwright
+        run: npm install --no-save --package-lock=false playwright@1.66.1
+
+      - name: Cache Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-${{ runner.os }}-1.66.1
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Point CDP adapter at a Chromium executable
+        run: |
+          chrome_path="$(node --input-type=module -e '
+            import { chromium } from "playwright";
+            process.stdout.write(chromium.executablePath());
+          ')"
+          echo "VTB_CHROME_PATH=${chrome_path}" >> "$GITHUB_ENV"
+          echo "Using Chromium at ${chrome_path}"
+
+      - name: Run real headless Chromium E2E tests
+        run: |
+          npx vitest run tests/e2e/chromium-smoke.test.ts tests/e2e/sdk-chromium.test.ts --reporter=verbose --reporter=json --outputFile=chromium-smoke.json
+          node --input-type=module -e '
+            import { readFileSync } from "node:fs";
+            const report = JSON.parse(readFileSync("chromium-smoke.json", "utf8"));
+            const skipped = (report.numPendingTests ?? 0) + (report.numTodoTests ?? 0);
+            if (!report.success || report.numFailedTests) {
+              console.error(`Chromium E2E tests failed: ${report.numFailedTests ?? "unknown"}`);
+              process.exit(1);
+            }
+            if (skipped > 0) {
+              console.error(`Chromium E2E tests skipped: ${skipped}. Playwright and CDP Chromium must launch in this job.`);
+              process.exit(1);
+            }
+            if ((report.numPassedTests ?? 0) < 12) {
+              console.error(`Expected 12 passing Chromium E2E tests, got ${report.numPassedTests ?? 0}`);
+              process.exit(1);
+            }
+          '
+
+      - name: Run real-Chromium benchmark smoke gate
+        run: npm -w @talonlabs/evals run eval:benchmark-compare -- --smoke

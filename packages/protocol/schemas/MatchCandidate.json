@@ -1,0 +1,98 @@
+{
+  "$id": "https://voice-to-browser.local/schemas/1.0.0/MatchCandidate.json",
+  "title": "MatchCandidate",
+  "schemaVersion": "1.0.0",
+  "$ref": "#/definitions/MatchCandidate",
+  "definitions": {
+    "MatchCandidate": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "type": "string",
+          "const": "1.0.0"
+        },
+        "elementId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fingerprint": {
+          "type": "string",
+          "minLength": 1
+        },
+        "score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "rank": {
+          "type": "integer",
+          "exclusiveMinimum": 0
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "crossLingual": {
+          "type": "object",
+          "properties": {
+            "queryLocale": {
+              "type": "string",
+              "enum": [
+                "en",
+                "zh",
+                "mixed"
+              ]
+            },
+            "elementLocale": {
+              "type": "string",
+              "enum": [
+                "en",
+                "zh",
+                "mixed",
+                "unknown"
+              ]
+            },
+            "strategy": {
+              "type": "string",
+              "enum": [
+                "exact",
+                "normalized",
+                "transliteration",
+                "translation",
+                "semantic",
+                "none"
+              ]
+            },
+            "queryText": {
+              "type": "string"
+            },
+            "matchedText": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "queryLocale",
+            "elementLocale",
+            "strategy",
+            "queryText",
+            "matchedText"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "elementId",
+        "fingerprint",
+        "score",
+        "rank",
+        "reasons",
+        "crossLingual"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

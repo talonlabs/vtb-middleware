@@ -1,0 +1,28 @@
+{
+  "name": "@talonlabs/evals",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Black-box evaluation of matching accuracy, fail-closed rates, latency, and bilingual coverage.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --pretty false",
+    "eval:cold-start": "tsx src/cli.ts --seed 42 --samples 720 --format markdown --check-gates",
+    "eval:complex-dom": "tsx src/complex-dom-cli.ts --seed 42 --samples 600 --format markdown --check-gates",
+    "eval:asr-stress": "tsx src/asr-stress-cli.ts --seed 42 --samples 1000 --format markdown --check-gates",
+    "eval:e2e-runtime": "tsx --import ./src/e2e-runtime-preload.ts src/e2e-runtime-cli.ts --seed 42 --format markdown --check-gates",
+    "eval:benchmark-compare": "tsx src/benchmark-compare-cli.ts",
+    "eval:write-corpus": "tsx src/benchmark/write-corpus-cli.ts",
+    "eval:spa-stress": "tsx src/spa-stress-cli.ts",
+    "eval:write-spa-stress": "tsx src/spa-stress/write-corpus-cli.ts",
+    "eval:live-web": "tsx src/live-web-cli.ts",
+    "eval:audio-e2e": "tsx src/audio-e2e-cli.ts",
+    "eval:audio-e2e-model-compare": "tsx src/audio-e2e/build-model-compare.ts"
+  },
+  "dependencies": {
+    "@talonlabs/protocol": "^0.1.0",
+    "@talonlabs/sdk": "^0.1.0"
+  }
+}

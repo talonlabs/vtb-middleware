@@ -1,0 +1,63 @@
+{
+  "utteranceTemplates": {
+    "en": {
+      "click": "click the {name} button",
+      "clickRow": "click the {name} button in row {ordinal}",
+      "type": "type {value} into the {name} field",
+      "typeRow": "type {value} into the {name} field in row {ordinal}"
+    },
+    "zh": {
+      "click": "\u70b9\u51fb{name}\u6309\u94ae",
+      "clickRow": "\u70b9\u51fb\u7b2c{ordinal}\u884c\u7684{name}\u6309\u94ae",
+      "type": "\u5728{name}\u6846\u91cc\u8f93\u5165{value}",
+      "typeRow": "\u5728\u7b2c{ordinal}\u884c\u7684{name}\u6846\u91cc\u8f93\u5165{value}"
+    },
+    "mixedZhVerbEnLabel": {
+      "click": "\u70b9\u51fb {name}",
+      "clickRow": "\u70b9\u51fb row {ordinal} {name}",
+      "type": "\u5728 {name} \u91cc\u8f93\u5165 {value}",
+      "typeRow": "\u5728 row {ordinal} {name} \u91cc\u8f93\u5165 {value}"
+    },
+    "mixedEnVerbZhLabel": {
+      "click": "click the {name} button",
+      "clickRow": "click the {name} button in row {ordinal}",
+      "type": "type {value} into {name}",
+      "typeRow": "type {value} into {name} in row {ordinal}"
+    }
+  },
+  "labels": {
+    "edit": { "en": "Edit", "zh": "\u7f16\u8f91" },
+    "delete": { "en": "Delete", "zh": "\u5220\u9664" },
+    "save": { "en": "Save", "zh": "\u4fdd\u5b58" },
+    "cancel": { "en": "Cancel", "zh": "\u53d6\u6d88" },
+    "next": { "en": "Next", "zh": "\u4e0b\u4e00\u6b65" },
+    "continue": { "en": "Continue", "zh": "\u7ee7\u7eed" },
+    "submit": { "en": "Submit", "zh": "\u63d0\u4ea4" },
+    "pay": { "en": "Pay Now", "zh": "\u7acb\u5373\u652f\u4ed8" },
+    "quantity": { "en": "Quantity", "zh": "\u6570\u91cf" },
+    "notes": { "en": "Notes", "zh": "\u5907\u6ce8" },
+    "search": { "en": "Search", "zh": "\u641c\u7d22" },
+    "help": { "en": "Help", "zh": "\u5e2e\u52a9" },
+    "close": { "en": "Close", "zh": "\u5173\u95ed" },
+    "deleteItem": { "en": "Delete Item", "zh": "\u5220\u9664\u9879\u76ee" }
+  },
+  "rowLabels": {
+    "en": ["Cedar", "Maple", "Birch", "Willow"],
+    "zh": ["\u9752\u677e", "\u7ea2\u67ab", "\u767d\u6866", "\u5782\u67f3"]
+  },
+  "titles": {
+    "dynamic_data_table": { "en": "Orders Table", "zh": "\u8ba2\u5355\u8868\u683c" },
+    "modal_dialog_occlusion": { "en": "Confirm Dialog", "zh": "\u786e\u8ba4\u5bf9\u8bdd\u6846" },
+    "multi_step_wizard": { "en": "Setup Wizard", "zh": "\u8bbe\u7f6e\u5411\u5bfc" },
+    "iframe_shadow_boundary": { "en": "Checkout Frame", "zh": "\u7ed3\u8d26\u6846\u67b6" },
+    "hidden_decoy": { "en": "Account Panel", "zh": "\u8d26\u6237\u9762\u677f" }
+  },
+  "typeValues": {
+    "en": ["12", "north", "draft"],
+    "zh": ["\u5341\u4e8c", "\u5317\u65b9", "\u8349\u7a3f"]
+  },
+  "missing": {
+    "en": "Export Archive",
+    "zh": "\u5bfc\u51fa\u5f52\u6863"
+  }
+}

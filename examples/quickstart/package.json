@@ -1,0 +1,14 @@
+{
+  "name": "@talonlabs/quickstart",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Runnable @talonlabs/sdk quickstart using the mock adapter by default.",
+  "type": "module",
+  "scripts": {
+    "start": "tsx index.ts",
+    "typecheck": "tsc -p tsconfig.json --pretty false"
+  },
+  "dependencies": {
+    "@talonlabs/sdk": "^0.1.0"
+  }
+}

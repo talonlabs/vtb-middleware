@@ -1,0 +1,17 @@
+{
+  "name": "@talonlabs/synth-gen",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Deterministic bilingual synthetic cold-start dataset generator for Voice-to-Browser.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --pretty false",
+    "generate": "tsx src/cli.ts"
+  },
+  "dependencies": {
+    "@talonlabs/protocol": "^0.1.0"
+  }
+}

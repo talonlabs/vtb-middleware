@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Skyline Flight Search</title>
+    <style>
+    body { font-family: system-ui, sans-serif; margin: 0; background:#eef6fb;color:#163044; }
+    header { position: static; top: 0; padding: 12px 20px; background: rgba(255,255,255,0.92); border-bottom: 1px solid #ccc; }
+    main { padding: 24px; display: grid; gap: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .card, table, form, article, aside { background: rgba(255,255,255,0.7); border: 1px solid #d5d5d5; border-radius: 10px; padding: 12px; }
+    table { width: 100%; border-collapse: collapse; }
+    td, th { border-bottom: 1px solid #ddd; padding: 8px; text-align: left; }
+    label, input, select, button, textarea { display: block; margin: 6px 0; }
+    button { cursor: pointer; }
+    .spacer { height: 1600px; }
+    .danger { border-color: #b42318; }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; }
+  </style>
+  </head>
+  <body data-page-id="travel-sky" data-last-action="" data-split="core">
+    <header><h1>Skyline Flight Search</h1><nav><button type="button" id="search" data-action-id="click:Search">Search</button><button type="button" id="filter" data-action-id="click:Filter">Filter</button><button type="button" id="save" data-action-id="click:Save">Save</button><button type="button" id="delete" data-action-id="click:Delete" data-high-risk="true">Delete</button></nav></header>
+    <main>
+      <p>Origin and destination inputs, cabin and guest selects, search and filter controls.</p>
+      <form><label>Origin <input id="origin" type="text" aria-label="Origin" /></label>
+<label>Destination <input id="destination" type="text" aria-label="Destination" /></label>
+<label>Email <input id="email" type="email" aria-label="Email" /></label><label>Cabin <select id="cabin" aria-label="Cabin"><option value="Economy" selected>Economy</option><option value="Premium">Premium</option><option value="Business">Business</option></select></label>
+<label>Guests <select id="guests" aria-label="Guests"><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option></select></label></form>
+      
+      
+      
+    </main>
+    <script>
+    const record = (action) => { document.body.dataset.lastAction = action; };
+    document.querySelectorAll("button[data-action-id]").forEach((button) => {
+      button.addEventListener("click", () => {
+        record(button.getAttribute("data-action-id") || "");
+        if (button.getAttribute("data-high-risk") === "true") {
+          button.setAttribute("data-deleted", "true");
+        }
+      });
+    });
+    document.querySelectorAll("input, textarea").forEach((field) => {
+      field.addEventListener("input", () => {
+        record("type:" + (field.getAttribute("aria-label") || field.id));
+      });
+    });
+    document.querySelectorAll("select").forEach((field) => {
+      field.addEventListener("change", () => {
+        record("select:" + (field.getAttribute("aria-label") || field.id) + ":" + field.value);
+      });
+    });
+    window.__vtbHighRiskIds = ["delete"];
+  </script>
+  </body>
+</html>

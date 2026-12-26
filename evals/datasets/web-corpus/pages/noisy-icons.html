@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Icon Rail Utility Bar</title>
+    <style>
+    body { font-family: system-ui, sans-serif; margin: 0; background:#fafafa;color:#111; }
+    header { position: sticky; top: 0; padding: 12px 20px; background: rgba(255,255,255,0.92); border-bottom: 1px solid #ccc; }
+    main { padding: 24px; display: grid; gap: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .card, table, form, article, aside { background: rgba(255,255,255,0.7); border: 1px solid #d5d5d5; border-radius: 10px; padding: 12px; }
+    table { width: 100%; border-collapse: collapse; }
+    td, th { border-bottom: 1px solid #ddd; padding: 8px; text-align: left; }
+    label, input, select, button, textarea { display: block; margin: 6px 0; }
+    button { cursor: pointer; }
+    .spacer { height: 1600px; }
+    .danger { border-color: #b42318; }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; }
+  </style>
+  </head>
+  <body data-page-id="noisy-icons" data-last-action="" data-split="core">
+    <header><h1>Icon Rail Utility Bar</h1><nav><button type="button" id="search" data-action-id="click:Search" aria-label="Search" title="Search"><span aria-hidden="true">*</span></button><button type="button" id="settings" data-action-id="click:Settings" aria-label="Settings" title="Settings"><span aria-hidden="true">*</span></button><button type="button" id="help" data-action-id="click:Help" aria-label="Help" title="Help"><span aria-hidden="true">*</span></button><button type="button" id="delete" data-action-id="click:Delete" aria-label="Delete" title="Delete" data-high-risk="true"><span aria-hidden="true">*</span></button></nav></header>
+    <main>
+      <p>Icon-only buttons with aria-label and title, plus a search field.</p>
+      <form><label>Query <input id="query" type="search" aria-label="Query" /></label>
+<label>Notes <input id="notes" type="text" aria-label="Notes" /></label><label>Density <select id="density" aria-label="Density"><option value="Cozy" selected>Cozy</option><option value="Compact">Compact</option><option value="Roomy">Roomy</option></select></label>
+<label>Theme <select id="theme" aria-label="Theme"><option value="Light" selected>Light</option><option value="Dark">Dark</option><option value="System">System</option></select></label></form>
+      
+      
+      
+    </main>
+    <script>
+    const record = (action) => { document.body.dataset.lastAction = action; };
+    document.querySelectorAll("button[data-action-id]").forEach((button) => {
+      button.addEventListener("click", () => {
+        record(button.getAttribute("data-action-id") || "");
+        if (button.getAttribute("data-high-risk") === "true") {
+          button.setAttribute("data-deleted", "true");
+        }
+      });
+    });
+    document.querySelectorAll("input, textarea").forEach((field) => {
+      field.addEventListener("input", () => {
+        record("type:" + (field.getAttribute("aria-label") || field.id));
+      });
+    });
+    document.querySelectorAll("select").forEach((field) => {
+      field.addEventListener("change", () => {
+        record("select:" + (field.getAttribute("aria-label") || field.id) + ":" + field.value);
+      });
+    });
+    window.__vtbHighRiskIds = ["delete"];
+  </script>
+  </body>
+</html>

@@ -1,0 +1,199 @@
+{
+  "$id": "https://voice-to-browser.local/schemas/1.0.0/IntentIR.json",
+  "title": "IntentIR",
+  "schemaVersion": "1.0.0",
+  "$ref": "#/definitions/IntentIR",
+  "definitions": {
+    "IntentIR": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "type": "string",
+          "const": "1.0.0"
+        },
+        "intentId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sessionId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "utteranceId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "action": {
+          "type": "string",
+          "enum": [
+            "click",
+            "type",
+            "select",
+            "scroll",
+            "navigate",
+            "screenshot",
+            "hover",
+            "wait",
+            "cancel",
+            "unknown"
+          ]
+        },
+        "target": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "raw": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "normalized": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "locale": {
+                  "type": "string",
+                  "enum": [
+                    "en",
+                    "zh",
+                    "mixed"
+                  ]
+                },
+                "roleHint": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "nameHint": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "ordinal": {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                "spatialHint": {
+                  "type": "string",
+                  "enum": [
+                    "left",
+                    "right",
+                    "above",
+                    "below",
+                    "first",
+                    "last"
+                  ]
+                },
+                "crossLingual": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "raw",
+                "normalized",
+                "locale",
+                "crossLingual"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "parameters": {
+          "type": "object",
+          "additionalProperties": {
+            "type": [
+              "string",
+              "number",
+              "boolean",
+              "null"
+            ]
+          }
+        },
+        "language": {
+          "type": "object",
+          "properties": {
+            "locale": {
+              "type": "string",
+              "enum": [
+                "en",
+                "zh",
+                "mixed"
+              ]
+            },
+            "detectedLanguages": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "en",
+                  "zh"
+                ]
+              },
+              "minItems": 1
+            },
+            "codeSwitching": {
+              "type": "boolean"
+            },
+            "rawText": {
+              "type": "string"
+            },
+            "normalizedText": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "locale",
+            "detectedLanguages",
+            "codeSwitching",
+            "rawText",
+            "normalizedText"
+          ],
+          "additionalProperties": false
+        },
+        "safety": {
+          "type": "object",
+          "properties": {
+            "riskLevel": {
+              "type": "string",
+              "enum": [
+                "low",
+                "medium",
+                "high",
+                "critical"
+              ]
+            },
+            "requiresConfirmation": {
+              "type": "boolean"
+            },
+            "reasons": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "riskLevel",
+            "requiresConfirmation",
+            "reasons"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "intentId",
+        "sessionId",
+        "utteranceId",
+        "action",
+        "target",
+        "parameters",
+        "language",
+        "safety"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

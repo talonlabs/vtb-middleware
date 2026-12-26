@@ -1,0 +1,43 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist",
+    "tsBuildInfoFile": "dist/tsconfig.tsbuildinfo"
+  },
+  "include": [
+    "src/**/*.ts"
+  ],
+  "exclude": [
+    "src/**/*.test.ts"
+  ],
+  "references": [
+    {
+      "path": "../packages/protocol"
+    },
+    {
+      "path": "../packages/matcher"
+    },
+    {
+      "path": "../packages/core"
+    },
+    {
+      "path": "../packages/adapter-spi"
+    },
+    {
+      "path": "../packages/feedback"
+    },
+    {
+      "path": "../packages/voice-io"
+    },
+    {
+      "path": "../packages/sdk"
+    },
+    {
+      "path": "../packages/adapter-playwright"
+    },
+    {
+      "path": "../tools/synth-gen"
+    }
+  ]
+}

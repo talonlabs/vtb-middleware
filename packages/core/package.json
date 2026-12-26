@@ -1,0 +1,49 @@
+{
+  "name": "@talonlabs/core",
+  "version": "0.1.0",
+  "description": "Open-source voice-to-browser pipeline coordinator: intent handoff, confidence gating, adapter dispatch, and result assembly.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --pretty false"
+  },
+  "dependencies": {
+    "@talonlabs/protocol": "^0.1.0",
+    "@talonlabs/adapter-spi": "^0.1.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "voice-to-browser",
+    "runtime",
+    "pipeline",
+    "confidence-gate",
+    "browser-automation"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/talonlabs/vtb-middleware.git",
+    "directory": "packages/core"
+  },
+  "homepage": "https://github.com/talonlabs/vtb-middleware#readme",
+  "bugs": {
+    "url": "https://github.com/talonlabs/vtb-middleware/issues"
+  }
+}

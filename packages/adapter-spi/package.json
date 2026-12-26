@@ -1,0 +1,61 @@
+{
+  "name": "@talonlabs/adapter-spi",
+  "version": "0.1.0",
+  "description": "Extensible BrowserAdapter SPI, capability declarations, mock adapter, and conformance suite.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./conformance": {
+      "types": "./dist/conformance/suite.d.ts",
+      "import": "./dist/conformance/suite.js",
+      "default": "./dist/conformance/suite.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --pretty false"
+  },
+  "dependencies": {
+    "@talonlabs/protocol": "^0.1.0"
+  },
+  "peerDependencies": {
+    "vitest": "^3.0.9"
+  },
+  "peerDependenciesMeta": {
+    "vitest": {
+      "optional": true
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "voice-to-browser",
+    "adapter",
+    "spi",
+    "browser-automation",
+    "conformance"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/talonlabs/vtb-middleware.git",
+    "directory": "packages/adapter-spi"
+  },
+  "homepage": "https://github.com/talonlabs/vtb-middleware#readme",
+  "bugs": {
+    "url": "https://github.com/talonlabs/vtb-middleware/issues"
+  }
+}

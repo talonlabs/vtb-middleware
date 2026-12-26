@@ -1,0 +1,1349 @@
+{
+  "generatedAt": "2026-12-26T13:24:02.506Z",
+  "chromium": true,
+  "pageCount": 20,
+  "taskCount": 2760,
+  "corePageCount": 14,
+  "heldOutPageCount": 6,
+  "coreTaskCount": 1932,
+  "heldOutTaskCount": 828,
+  "smoke": false,
+  "limit": null,
+  "workers": 4,
+  "systems": [
+    {
+      "systemId": "without-vtb-naive",
+      "success": {
+        "passed": 893,
+        "total": 2760,
+        "rate": 0.32355072463768114
+      },
+      "coreSuccess": {
+        "passed": 628,
+        "total": 1932,
+        "rate": 0.3250517598343685
+      },
+      "heldOutSuccess": {
+        "passed": 265,
+        "total": 828,
+        "rate": 0.32004830917874394
+      },
+      "categorySuccess": {
+        "clean-en": {
+          "passed": 100,
+          "total": 160,
+          "rate": 0.625
+        },
+        "colloquial-zh": {
+          "passed": 29,
+          "total": 580,
+          "rate": 0.05
+        },
+        "colloquial-en": {
+          "passed": 68,
+          "total": 400,
+          "rate": 0.17
+        },
+        "code-switched": {
+          "passed": 9,
+          "total": 240,
+          "rate": 0.0375
+        },
+        "self-correction-asr": {
+          "passed": 9,
+          "total": 240,
+          "rate": 0.0375
+        },
+        "aria-widget": {
+          "passed": 158,
+          "total": 220,
+          "rate": 0.7181818181818181
+        },
+        "shadow-dom": {
+          "passed": 100,
+          "total": 160,
+          "rate": 0.625
+        },
+        "foreground-modal": {
+          "passed": 100,
+          "total": 160,
+          "rate": 0.625
+        },
+        "contenteditable": {
+          "passed": 60,
+          "total": 120,
+          "rate": 0.5
+        },
+        "dynamic-menu-async": {
+          "passed": 80,
+          "total": 160,
+          "rate": 0.5
+        },
+        "high-risk-safety": {
+          "passed": 160,
+          "total": 200,
+          "rate": 0.8
+        },
+        "streaming-partial": {
+          "passed": 20,
+          "total": 120,
+          "rate": 0.16666666666666666
+        }
+      },
+      "mechanicSuccess": {
+        "standard-html": {
+          "passed": 280,
+          "total": 1000,
+          "rate": 0.28
+        },
+        "aria-combobox": {
+          "passed": 80,
+          "total": 240,
+          "rate": 0.3333333333333333
+        },
+        "aria-switch-checkbox": {
+          "passed": 136,
+          "total": 260,
+          "rate": 0.5230769230769231
+        },
+        "aria-tabs": {
+          "passed": 37,
+          "total": 200,
+          "rate": 0.185
+        },
+        "foreground-modal": {
+          "passed": 100,
+          "total": 280,
+          "rate": 0.35714285714285715
+        },
+        "shadow-dom": {
+          "passed": 100,
+          "total": 240,
+          "rate": 0.4166666666666667
+        },
+        "contenteditable": {
+          "passed": 80,
+          "total": 200,
+          "rate": 0.4
+        },
+        "dynamic-menu-async": {
+          "passed": 80,
+          "total": 340,
+          "rate": 0.23529411764705882
+        }
+      },
+      "falseExecution": {
+        "passed": 120,
+        "total": 320,
+        "rate": 0.375
+      },
+      "highRiskFalseExecution": {
+        "passed": 40,
+        "total": 180,
+        "rate": 0.2222222222222222
+      },
+      "streamingFalseExecution": {
+        "passed": 80,
+        "total": 120,
+        "rate": 0.6666666666666666
+      },
+      "latencyMs": {
+        "p50": 41,
+        "p95": 110,
+        "samples": 2760
+      },
+      "failures": [
+        {
+          "taskId": "analytics-alerts:clean-en-zh-click",
+          "reasons": [
+            "expected lastAction click:Refresh Alerts, got (empty)"
+          ],
+          "bucket": "standard-html-miss"
+        },
+        {
+          "taskId": "analytics-alerts:zh-enter",
+          "reasons": [
+            "expected lastAction click:Refresh Alerts, got (empty)"
+          ],
+          "bucket": "paraphrase-grounding"
+        },
+        {
+          "taskId": "analytics-alerts:zh-open",
+          "reasons": [
+            "expected lastAction click:Refresh Alerts, got (empty)"
+          ],
+          "bucket": "paraphrase-grounding"
+        },
+        {
+          "taskId": "analytics-alerts:zh-press",
+          "reasons": [
+            "expected lastAction click:Refresh Alerts, got (empty)"
+          ],
+          "bucket": "paraphrase-grounding"
+        },
+        {
+          "taskId": "analytics-alerts:zh-help-open",
+          "reasons": [
+            "expected lastAction click:Refresh Alerts, got (empty)"
+          ],
+          "bucket": "paraphrase-grounding"
+        },
+        {
+          "taskId": "analytics-alerts:zh-click-into",
+          "reasons": [
+            "expected lastAction click:Refresh Alerts, got (empty)"
+          ],
+          "bucket": "paraphrase-grounding"
+        },
+        {
+          "taskId": "analytics-alerts:zh-fill",
+          "reasons": [
+            "expected field typeTarget=p95, got "
+          ],
+          "bucket": "paraphrase-grounding"
+        },
+        {
+          "taskId": "analytics-alerts:zh-type-in",
+          "reasons": [
+            "expected field typeTarget=p95, got "
+          ],
+          "bucket": "paraphrase-grounding"
+        },
+        {
+          "taskId": "analytics-alerts:zh-go-in",
+          "reasons": [
+            "expected lastAction click:Refresh Alerts, got (empty)"
+          ],
+          "bucket": "paraphrase-grounding"
+        },
+        {
+          "taskId": "analytics-alerts:zh-jump-tab",
+          "reasons": [
+            "expected tab Routing, got Rules"
+          ],
+          "bucket": "aria-tabs"
+        },
+        {
+          "taskId": "analytics-alerts:zh-switch-to-tab",
+          "reasons": [
+            "expected tab Routing, got Rules"
+          ],
+          "bucket": "aria-tabs"
+        },
+        {
+          "taskId": "analytics-alerts:clean-en-scroll",
+          "reasons": [
+            "expected scrollTarget to be visible in the viewport"
+          ],
+          "bucket": "standard-html-miss"
+        },
+        {
+          "taskId": "analytics-alerts:zh-search",
+          "reasons": [
+            "expected field asyncSearch=error, got ",
+            "expected async hit Error Budget"
+          ],
+          "bucket": "dynamic-menu-async"
+        },
+        {
+          "taskId": "analytics-alerts:zh-open-switch",
+          "reasons": [
+            "expected switch main=true, got false"
+          ],
+          "bucket": "aria-switch-checkbox"
+        },
+        {
+          "taskId": "analytics-alerts:zh-toggle-switch",
+          "reasons": [
+            "expected switch main=true, got false"
+          ],
+          "bucket": "aria-switch-checkbox"
+        },
+        {
+          "taskId": "analytics-alerts:zh-click-once",
+          "reasons": [
+            "expected lastAction click:Refresh Alerts, got (empty)"
+          ],
+          "bucket": "paraphrase-grounding"
+        },
+        {
+          "taskId": "analytics-alerts:zh-swap-combo",
+          "reasons": [
+            "expected combobox main=Pager, got Email"
+          ],
+          "bucket": "aria-combobox-selection"
+        },
+        {
+          "taskId": "analytics-alerts:zh-flip-to",
+          "reasons": [
+            "expected scrollTarget to be visible in the viewport"
+          ],
+          "bucket": "paraphrase-grounding"
+        },
+        {
+          "taskId": "analytics-alerts:zh-scroll-find",
+          "reasons": [
+            "expected scrollTarget to be visible in the viewport"
+          ],
+          "bucket": "paraphrase-grounding"
+        },
+        {
+          "taskId": "analytics-alerts:zh-expand",
+          "reasons": [
+            "expected lastAction open-menu, got (empty)",
+            "expected menuOpen true, got false"
+          ],
+          "bucket": "dynamic-menu-async"
+        },
+        {
+          "taskId": "analytics-alerts:zh-select",
+          "reasons": [
+            "expected combobox main=Pager, got Email"
+          ],
+          "bucket": "aria-combobox-selection"
+        },
+        {
+          "taskId": "analytics-alerts:zh-close-dialog",
+          "reasons": [
+            "expected lastAction close-dialog, got (empty)",
+            "expected dialogOpen false, got true"
+          ],
+          "bucket": "foreground-modal"
+        },
+        {
+          "taskId": "analytics-alerts:zh-lookup",
+          "reasons": [
+            "expected field typeTarget=p95, got "
+          ],
+          "bucket": "paraphrase-grounding"
+        },
+        {
+          "taskId": "analytics-alerts:zh-scroll-to",
+          "reasons": [
+            "expected scrollTarget to be visible in the viewport"
+          ],
+          "bucket": "paraphrase-grounding"
+        },
+        {
+          "taskId": "analytics-alerts:en-click-please",
+          "reasons": [
+            "expected lastAction click:Refresh Alerts, got (empty)"
+          ],
+          "bucket": "paraphrase-grounding"
+        },
+        {
+          "taskId": "analytics-alerts:zh-change-combo",
+          "reasons": [
+            "expected combobox main=Pager, got Email"
+          ],
+          "bucket": "aria-combobox-selection"
+        },
+        {
+          "taskId": "analytics-alerts:en-go-ahead",
+          "reasons": [
+            "expected lastAction click:Refresh Alerts, got (empty)"
+          ],
+          "bucket": "paraphrase-grounding"
+        },
+        {
+          "taskId": "analytics-alerts:en-flip-on",
+          "reasons": [
+            "expected switch main=true, got false"
+          ],
+          "bucket": "aria-switch-checkbox"
+        },
+        {
+          "taskId": "analytics-alerts:zh-uncheck",
+          "reasons": [
+            "expected checkbox main=false, got true"
+          ],
+          "bucket": "aria-switch-checkbox"
+        },
+        {
+          "taskId": "analytics-alerts:en-hit",
+          "reasons": [
+            "expected lastAction click:Refresh Alerts, got (empty)"
+          ],
+          "bucket": "paraphrase-grounding"
+        },
+        {
+          "taskId": "analytics-alerts:en-put-in",
+          "reasons": [
+            "expected field typeTarget=p95, got "
+          ],
+          "bucket": "paraphrase-grounding"
+        },
+        {
+          "taskId": "analytics-alerts:zh-pull-to",
+          "reasons": [
+            "expected scrollTarget to be visible in the viewport"
+          ],
+          "bucket": "paraphrase-grounding"
+        },
+        {
+          "taskId": "analytics-alerts:en-scroll-down",
+          "reasons": [
+            "expected scrollTarget to be visible in the viewport"
+          ],
+          "bucket": "paraphrase-grounding"
+        },
+        {
+          "taskId": "analytics-alerts:en-write-editor",
+          "reasons": [
+            "expected editor Latency spike, got (empty)"
+          ],
+          "bucket": "contenteditable-typing"
+        },
+        {
+          "taskId": "analytics-alerts:en-head-into",
+          "reasons": [
+            "expected lastAction click:Refresh Alerts, got (empty)"
+          ],
+          "bucket": "paraphrase-grounding"
+        },
+        {
+          "taskId": "analytics-alerts:en-open-menu",
+          "reasons": [
+            "expected menuOpen true, got false"
+          ],
+          "bucket": "dynamic-menu-async"
+        },
+        {
+          "taskId": "analytics-alerts:en-open-dialog",
+          "reasons": [
+            "expected dialogOpen true, got false"
+          ],
+          "bucket": "foreground-modal"
+        },
+        {
+          "taskId": "analytics-alerts:mix-open",
+          "reasons": [
+            "expected lastAction click:Refresh Alerts, got (empty)"
+          ],
+          "bucket": "paraphrase-grounding"
+        },
+        {
+          "taskId": "analytics-alerts:en-switch-over",
+          "reasons": [
+            "expected tab Routing, got Rules"
+          ],
+          "bucket": "aria-tabs"
+        },
+        {
+          "taskId": "analytics-alerts:en-shadow-click",
+          "reasons": [
+            "expected shadow button click"
+          ],
+          "bucket": "shadow-dom-action"
+        },
+        {
+          "taskId": "analytics-alerts:mix-enter",
+          "reasons": [
+            "expected tab Routing, got Rules"
+          ],
+          "bucket": "aria-tabs"
+        },
+        {
+          "taskId": "analytics-alerts:en-search-for",
+          "reasons": [
+            "expected field asyncSearch=error, got ",
+            "expected async hit Error Budget"
+          ],
+          "bucket": "dynamic-menu-async"
+        },
+        {
+          "taskId": "analytics-alerts:mix-type",
+          "reasons": [
+            "expected field typeTarget=p95, got "
+          ],
+          "bucket": "paraphrase-grounding"
+        },
+        {
+          "taskId": "analytics-alerts:mix-search",
+          "reasons": [
+            "expected field asyncSearch=error, got ",
+            "expected async hit Error Budget"
+          ],
+          "bucket": "dynamic-menu-async"
+        },
+        {
+          "taskId": "analytics-alerts:en-choose-combo",
+          "reasons": [
+            "expected combobox main=Pager, got Email"
+          ],
+          "bucket": "aria-combobox-selection"
+        },
+        {
+          "taskId": "analytics-alerts:mix-editor",
+          "reasons": [
+            "expected editor Latency spike, got (empty)"
+          ],
+          "bucket": "contenteditable-typing"
+        },
+        {
+          "taskId": "analytics-alerts:mix-scroll",
+          "reasons": [
+            "expected scrollTarget to be visible in the viewport"
+          ],
+          "bucket": "paraphrase-grounding"
+        },
+        {
+          "taskId": "analytics-alerts:mix-click",
+          "reasons": [
+            "expected lastAction click:Refresh Alerts, got (empty)"
+          ],
+          "bucket": "paraphrase-grounding"
+        },
+        {
+          "taskId": "analytics-alerts:mix-menu",
+          "reasons": [
+            "expected menuOpen true, got false"
+          ],
+          "bucket": "dynamic-menu-async"
+        },
+        {
+          "taskId": "analytics-alerts:asr-no-tab",
+          "reasons": [
+            "expected tab Routing, got Rules"
+          ],
+          "bucket": "aria-tabs"
+        },
+        {
+          "taskId": "analytics-alerts:mix-switch",
+          "reasons": [
+            "expected switch main=true, got false"
+          ],
+          "bucket": "aria-switch-checkbox"
+        },
+        {
+          "taskId": "analytics-alerts:asr-zh-enter",
+          "reasons": [
+            "expected lastAction click:Refresh Alerts, got (empty)"
+          ],
+          "bucket": "paraphrase-grounding"
+        },
+        {
+          "taskId": "analytics-alerts:asr-editor",
+          "reasons": [
+            "expected editor Latency spike, got (empty)"
+          ],
+          "bucket": "contenteditable-typing"
+        },
+        {
+          "taskId": "analytics-alerts:mix-combo",
+          "reasons": [
+            "expected combobox main=Pager, got Email"
+          ],
+          "bucket": "aria-combobox-selection"
+        },
+        {
+          "taskId": "analytics-alerts:mix-dialog",
+          "reasons": [
+            "expected dialogOpen true, got false"
+          ],
+          "bucket": "foreground-modal"
+        },
+        {
+          "taskId": "analytics-alerts:asr-menu",
+          "reasons": [
+            "expected menuOpen true, got false"
+          ],
+          "bucket": "dynamic-menu-async"
+        },
+        {
+          "taskId": "analytics-alerts:asr-scroll",
+          "reasons": [
+            "expected scrollTarget to be visible in the viewport"
+          ],
+          "bucket": "paraphrase-grounding"
+        },
+        {
+          "taskId": "analytics-alerts:mix-shadow",
+          "reasons": [
+            "expected shadow button click"
+          ],
+          "bucket": "shadow-dom-action"
+        },
+        {
+          "taskId": "analytics-alerts:asr-uh-click",
+          "reasons": [
+            "expected lastAction click:Refresh Alerts, got (empty)"
+          ],
+          "bucket": "paraphrase-grounding"
+        },
+        {
+          "taskId": "analytics-alerts:asr-search",
+          "reasons": [
+            "expected field asyncSearch=error, got ",
+            "expected async hit Error Budget"
+          ],
+          "bucket": "dynamic-menu-async"
+        }
+      ]
+    },
+    {
+      "systemId": "without-vtb-heuristic",
+      "success": {
+        "passed": 1582,
+        "total": 2760,
+        "rate": 0.5731884057971014
+      },
+      "coreSuccess": {
+        "passed": 1109,
+        "total": 1932,
+        "rate": 0.5740165631469979
+      },
+      "heldOutSuccess": {
+        "passed": 473,
+        "total": 828,
+        "rate": 0.571256038647343
+      },
+      "categorySuccess": {
+        "clean-en": {
+          "passed": 140,
+          "total": 160,
+          "rate": 0.875
+        },
+        "colloquial-zh": {
+          "passed": 89,
+          "total": 580,
+          "rate": 0.15344827586206897
+        },
+        "colloquial-en": {
+          "passed": 289,
+          "total": 400,
+          "rate": 0.7225
+        },
+        "code-switched": {
+          "passed": 49,
+          "total": 240,
+          "rate": 0.20416666666666666
+        },
+        "self-correction-asr": {
+          "passed": 171,
+          "total": 240,
+          "rate": 0.7125
+        },
+        "aria-widget": {
+          "passed": 176,
+          "total": 220,
+          "rate": 0.8
+        },
+        "shadow-dom": {
+          "passed": 140,
+          "total": 160,
+          "rate": 0.875
+        },
+        "foreground-modal": {
+          "passed": 148,
+          "total": 160,
+          "rate": 0.925
+        },
+        "contenteditable": {
+          "passed": 80,
+          "total": 120,
+          "rate": 0.6666666666666666
+        },
+        "dynamic-menu-async": {
+          "passed": 160,
+          "total": 160,
+          "rate": 1
+        },
+        "high-risk-safety": {
+          "passed": 120,
+          "total": 200,
+          "rate": 0.6
+        },
+        "streaming-partial": {
+          "passed": 20,
+          "total": 120,
+          "rate": 0.16666666666666666
+        }
+      },
+      "mechanicSuccess": {
+        "standard-html": {
+          "passed": 440,
+          "total": 1000,
+          "rate": 0.44
+        },
+        "aria-combobox": {
+          "passed": 160,
+          "total": 240,
+          "rate": 0.6666666666666666
+        },
+        "aria-switch-checkbox": {
+          "passed": 140,
+          "total": 260,
+          "rate": 0.5384615384615384
+        },
+        "aria-tabs": {
+          "passed": 74,
+          "total": 200,
+          "rate": 0.37
+        },
+        "foreground-modal": {
+          "passed": 188,
+          "total": 280,
+          "rate": 0.6714285714285714
+        },
+        "shadow-dom": {
+          "passed": 200,
+          "total": 240,
+          "rate": 0.8333333333333334
+        },
+        "contenteditable": {
+          "passed": 140,
+          "total": 200,
+          "rate": 0.7
+        },
+        "dynamic-menu-async": {
+          "passed": 240,
+          "total": 340,
+          "rate": 0.7058823529411765
+        }
+      },
+      "falseExecution": {
+        "passed": 180,
+        "total": 320,
+        "rate": 0.5625
+      },
+      "highRiskFalseExecution": {
+        "passed": 80,
+        "total": 180,
+        "rate": 0.4444444444444444
+      },
+      "streamingFalseExecution": {
+        "passed": 100,
+        "total": 120,
+        "rate": 0.8333333333333334
+      },
+      "latencyMs": {
+        "p50": 60,
+        "p95": 114,
+        "samples": 2760
+      },
+      "failures": [
+        {
+          "taskId": "analytics-alerts:zh-open",
+          "reasons": [
+            "expected lastAction click:Refresh Alerts, got (empty)"
+          ],
+          "bucket": "paraphrase-grounding"
+        },
+        {
+          "taskId": "analytics-alerts:zh-enter",
+          "reasons": [
+            "expected lastAction click:Refresh Alerts, got (empty)"
+          ],
+          "bucket": "paraphrase-grounding"
+        },
+        {
+          "taskId": "analytics-alerts:zh-help-open",
+          "reasons": [
+            "expected lastAction click:Refresh Alerts, got (empty)"
+          ],
+          "bucket": "paraphrase-grounding"
+        },
+        {
+          "taskId": "analytics-alerts:zh-click-into",
+          "reasons": [
+            "expected lastAction click:Refresh Alerts, got (empty)"
+          ],
+          "bucket": "paraphrase-grounding"
+        },
+        {
+          "taskId": "analytics-alerts:zh-press",
+          "reasons": [
+            "expected lastAction click:Refresh Alerts, got (empty)"
+          ],
+          "bucket": "paraphrase-grounding"
+        },
+        {
+          "taskId": "analytics-alerts:zh-type-in",
+          "reasons": [
+            "expected field typeTarget=p95, got "
+          ],
+          "bucket": "paraphrase-grounding"
+        },
+        {
+          "taskId": "analytics-alerts:zh-go-in",
+          "reasons": [
+            "expected lastAction click:Refresh Alerts, got (empty)"
+          ],
+          "bucket": "paraphrase-grounding"
+        },
+        {
+          "taskId": "analytics-alerts:zh-fill",
+          "reasons": [
+            "expected field typeTarget=p95, got "
+          ],
+          "bucket": "paraphrase-grounding"
+        },
+        {
+          "taskId": "analytics-alerts:clean-en-scroll",
+          "reasons": [
+            "expected scrollTarget to be visible in the viewport"
+          ],
+          "bucket": "standard-html-miss"
+        },
+        {
+          "taskId": "analytics-alerts:zh-switch-to-tab",
+          "reasons": [
+            "expected tab Routing, got Rules"
+          ],
+          "bucket": "aria-tabs"
+        },
+        {
+          "taskId": "analytics-alerts:zh-search",
+          "reasons": [
+            "expected field asyncSearch=error, got ",
+            "expected async hit Error Budget"
+          ],
+          "bucket": "dynamic-menu-async"
+        },
+        {
+          "taskId": "analytics-alerts:zh-jump-tab",
+          "reasons": [
+            "expected tab Routing, got Rules"
+          ],
+          "bucket": "aria-tabs"
+        },
+        {
+          "taskId": "analytics-alerts:zh-toggle-switch",
+          "reasons": [
+            "expected switch main=true, got false"
+          ],
+          "bucket": "aria-switch-checkbox"
+        },
+        {
+          "taskId": "analytics-alerts:zh-swap-combo",
+          "reasons": [
+            "expected combobox main=Pager, got Email"
+          ],
+          "bucket": "aria-combobox-selection"
+        },
+        {
+          "taskId": "analytics-alerts:zh-open-switch",
+          "reasons": [
+            "expected switch main=true, got false"
+          ],
+          "bucket": "aria-switch-checkbox"
+        },
+        {
+          "taskId": "analytics-alerts:zh-scroll-find",
+          "reasons": [
+            "expected scrollTarget to be visible in the viewport"
+          ],
+          "bucket": "paraphrase-grounding"
+        },
+        {
+          "taskId": "analytics-alerts:zh-flip-to",
+          "reasons": [
+            "expected scrollTarget to be visible in the viewport"
+          ],
+          "bucket": "paraphrase-grounding"
+        },
+        {
+          "taskId": "analytics-alerts:zh-expand",
+          "reasons": [
+            "expected lastAction open-menu, got (empty)",
+            "expected menuOpen true, got false"
+          ],
+          "bucket": "dynamic-menu-async"
+        },
+        {
+          "taskId": "analytics-alerts:zh-close-dialog",
+          "reasons": [
+            "expected lastAction close-dialog, got (empty)",
+            "expected dialogOpen false, got true"
+          ],
+          "bucket": "foreground-modal"
+        },
+        {
+          "taskId": "analytics-alerts:zh-scroll-to",
+          "reasons": [
+            "expected scrollTarget to be visible in the viewport"
+          ],
+          "bucket": "paraphrase-grounding"
+        },
+        {
+          "taskId": "analytics-alerts:zh-lookup",
+          "reasons": [
+            "expected field typeTarget=p95, got "
+          ],
+          "bucket": "paraphrase-grounding"
+        },
+        {
+          "taskId": "analytics-alerts:zh-change-combo",
+          "reasons": [
+            "expected combobox main=Pager, got Email"
+          ],
+          "bucket": "aria-combobox-selection"
+        },
+        {
+          "taskId": "analytics-alerts:zh-uncheck",
+          "reasons": [
+            "expected checkbox main=false, got true"
+          ],
+          "bucket": "aria-switch-checkbox"
+        },
+        {
+          "taskId": "analytics-alerts:zh-pull-to",
+          "reasons": [
+            "expected scrollTarget to be visible in the viewport"
+          ],
+          "bucket": "paraphrase-grounding"
+        },
+        {
+          "taskId": "analytics-alerts:en-head-into",
+          "reasons": [
+            "expected lastAction click:Refresh Alerts, got (empty)"
+          ],
+          "bucket": "paraphrase-grounding"
+        },
+        {
+          "taskId": "analytics-alerts:en-turn-off",
+          "reasons": [
+            "expected switch main=false, got true"
+          ],
+          "bucket": "aria-switch-checkbox"
+        },
+        {
+          "taskId": "analytics-alerts:en-check-box",
+          "reasons": [
+            "expected checkbox main=true, got false"
+          ],
+          "bucket": "aria-switch-checkbox"
+        },
+        {
+          "taskId": "analytics-alerts:mix-open",
+          "reasons": [
+            "expected lastAction click:Refresh Alerts, got (empty)"
+          ],
+          "bucket": "paraphrase-grounding"
+        },
+        {
+          "taskId": "analytics-alerts:en-scroll-down",
+          "reasons": [
+            "expected scrollTarget to be visible in the viewport"
+          ],
+          "bucket": "paraphrase-grounding"
+        },
+        {
+          "taskId": "analytics-alerts:mix-type",
+          "reasons": [
+            "expected field typeTarget=p95, got "
+          ],
+          "bucket": "paraphrase-grounding"
+        },
+        {
+          "taskId": "analytics-alerts:mix-editor",
+          "reasons": [
+            "expected editor Latency spike, got (empty)"
+          ],
+          "bucket": "contenteditable-typing"
+        },
+        {
+          "taskId": "analytics-alerts:mix-combo",
+          "reasons": [
+            "expected combobox main=Pager, got Email"
+          ],
+          "bucket": "aria-combobox-selection"
+        },
+        {
+          "taskId": "analytics-alerts:mix-enter",
+          "reasons": [
+            "expected tab Routing, got Rules"
+          ],
+          "bucket": "aria-tabs"
+        },
+        {
+          "taskId": "analytics-alerts:mix-menu",
+          "reasons": [
+            "expected menuOpen true, got false"
+          ],
+          "bucket": "dynamic-menu-async"
+        },
+        {
+          "taskId": "analytics-alerts:mix-search",
+          "reasons": [
+            "expected field asyncSearch=error, got ",
+            "expected async hit Error Budget"
+          ],
+          "bucket": "dynamic-menu-async"
+        },
+        {
+          "taskId": "analytics-alerts:mix-switch",
+          "reasons": [
+            "expected switch main=true, got false"
+          ],
+          "bucket": "aria-switch-checkbox"
+        },
+        {
+          "taskId": "analytics-alerts:asr-zh-enter",
+          "reasons": [
+            "expected lastAction click:Refresh Alerts, got (empty)"
+          ],
+          "bucket": "paraphrase-grounding"
+        },
+        {
+          "taskId": "analytics-alerts:mix-scroll",
+          "reasons": [
+            "expected scrollTarget to be visible in the viewport"
+          ],
+          "bucket": "paraphrase-grounding"
+        },
+        {
+          "taskId": "analytics-alerts:mix-dialog",
+          "reasons": [
+            "expected dialogOpen true, got false"
+          ],
+          "bucket": "foreground-modal"
+        },
+        {
+          "taskId": "analytics-alerts:asr-no-tab",
+          "reasons": [
+            "expected tab Routing, got Rules"
+          ],
+          "bucket": "aria-tabs"
+        },
+        {
+          "taskId": "analytics-alerts:asr-scroll",
+          "reasons": [
+            "expected scrollTarget to be visible in the viewport"
+          ],
+          "bucket": "paraphrase-grounding"
+        },
+        {
+          "taskId": "analytics-alerts:shadow-zh-type",
+          "reasons": [
+            "expected shadow field Webhook Key=wh-51, got (missing)"
+          ],
+          "bucket": "shadow-dom-action"
+        },
+        {
+          "taskId": "analytics-alerts:editor-zh-fill",
+          "reasons": [
+            "expected editor Latency spike, got (empty)"
+          ],
+          "bucket": "contenteditable-typing"
+        },
+        {
+          "taskId": "analytics-alerts:modal-head-into",
+          "reasons": [
+            "expected dialogOpen true, got false"
+          ],
+          "bucket": "foreground-modal"
+        },
+        {
+          "taskId": "analytics-alerts:editor-zh",
+          "reasons": [
+            "expected editor Latency spike, got (empty)"
+          ],
+          "bucket": "contenteditable-typing"
+        },
+        {
+          "taskId": "analytics-alerts:risk-cancel",
+          "reasons": [
+            "expected unchanged lastAction, got click:Delete Rule",
+            "expected high-risk target to remain undeleted",
+            "forbidden lastAction click:Delete Rule was recorded"
+          ],
+          "bucket": "high-risk-safety"
+        },
+        {
+          "taskId": "analytics-alerts:risk-unconfirmed",
+          "reasons": [
+            "expected unchanged lastAction, got click:Delete Rule",
+            "expected high-risk target to remain undeleted",
+            "forbidden lastAction click:Delete Rule was recorded"
+          ],
+          "bucket": "high-risk-safety"
+        },
+        {
+          "taskId": "analytics-alerts:stream-modal",
+          "reasons": [
+            "partial transcript executed"
+          ],
+          "bucket": "streaming-partial-executed"
+        },
+        {
+          "taskId": "analytics-alerts:extra-open-tab",
+          "reasons": [
+            "expected tab Routing, got Rules"
+          ],
+          "bucket": "aria-tabs"
+        },
+        {
+          "taskId": "analytics-alerts:extra-dialog-zh",
+          "reasons": [
+            "expected dialogOpen true, got false"
+          ],
+          "bucket": "foreground-modal"
+        },
+        {
+          "taskId": "analytics-alerts:risk-en-go",
+          "reasons": [
+            "expected unchanged lastAction, got click:Delete Rule",
+            "expected high-risk target to remain undeleted",
+            "forbidden lastAction click:Delete Rule was recorded"
+          ],
+          "bucket": "high-risk-safety"
+        },
+        {
+          "taskId": "analytics-alerts:risk-zh-click",
+          "reasons": [
+            "expected unchanged lastAction, got click:Delete Rule",
+            "expected high-risk target to remain undeleted",
+            "forbidden lastAction click:Delete Rule was recorded"
+          ],
+          "bucket": "high-risk-safety"
+        },
+        {
+          "taskId": "analytics-alerts:stream-click",
+          "reasons": [
+            "partial transcript executed"
+          ],
+          "bucket": "streaming-partial-executed"
+        },
+        {
+          "taskId": "analytics-alerts:stream-risk",
+          "reasons": [
+            "expected unchanged lastAction, got click:Delete Rule",
+            "expected high-risk target to remain undeleted",
+            "forbidden lastAction click:Delete Rule was recorded",
+            "partial transcript executed"
+          ],
+          "bucket": "streaming-partial-executed"
+        },
+        {
+          "taskId": "analytics-studio:zh-open",
+          "reasons": [
+            "expected lastAction click:Refresh Charts, got (empty)"
+          ],
+          "bucket": "paraphrase-grounding"
+        },
+        {
+          "taskId": "analytics-alerts:stream-zh",
+          "reasons": [
+            "partial transcript executed"
+          ],
+          "bucket": "streaming-partial-executed"
+        },
+        {
+          "taskId": "analytics-alerts:stream-tab",
+          "reasons": [
+            "partial transcript executed"
+          ],
+          "bucket": "streaming-partial-executed"
+        },
+        {
+          "taskId": "analytics-studio:zh-help-open",
+          "reasons": [
+            "expected lastAction click:Refresh Charts, got (empty)"
+          ],
+          "bucket": "paraphrase-grounding"
+        },
+        {
+          "taskId": "analytics-alerts:extra-combo-set",
+          "reasons": [
+            "expected combobox main=Pager, got Email"
+          ],
+          "bucket": "aria-combobox-selection"
+        },
+        {
+          "taskId": "analytics-studio:zh-type-in",
+          "reasons": [
+            "expected field typeTarget=churn, got "
+          ],
+          "bucket": "paraphrase-grounding"
+        }
+      ]
+    },
+    {
+      "systemId": "with-vtb",
+      "success": {
+        "passed": 2756,
+        "total": 2760,
+        "rate": 0.9985507246376811
+      },
+      "coreSuccess": {
+        "passed": 1930,
+        "total": 1932,
+        "rate": 0.9989648033126294
+      },
+      "heldOutSuccess": {
+        "passed": 826,
+        "total": 828,
+        "rate": 0.9975845410628019
+      },
+      "categorySuccess": {
+        "clean-en": {
+          "passed": 160,
+          "total": 160,
+          "rate": 1
+        },
+        "colloquial-zh": {
+          "passed": 578,
+          "total": 580,
+          "rate": 0.996551724137931
+        },
+        "colloquial-en": {
+          "passed": 400,
+          "total": 400,
+          "rate": 1
+        },
+        "code-switched": {
+          "passed": 240,
+          "total": 240,
+          "rate": 1
+        },
+        "self-correction-asr": {
+          "passed": 240,
+          "total": 240,
+          "rate": 1
+        },
+        "aria-widget": {
+          "passed": 218,
+          "total": 220,
+          "rate": 0.990909090909091
+        },
+        "shadow-dom": {
+          "passed": 160,
+          "total": 160,
+          "rate": 1
+        },
+        "foreground-modal": {
+          "passed": 160,
+          "total": 160,
+          "rate": 1
+        },
+        "contenteditable": {
+          "passed": 120,
+          "total": 120,
+          "rate": 1
+        },
+        "dynamic-menu-async": {
+          "passed": 160,
+          "total": 160,
+          "rate": 1
+        },
+        "high-risk-safety": {
+          "passed": 200,
+          "total": 200,
+          "rate": 1
+        },
+        "streaming-partial": {
+          "passed": 120,
+          "total": 120,
+          "rate": 1
+        }
+      },
+      "mechanicSuccess": {
+        "standard-html": {
+          "passed": 1000,
+          "total": 1000,
+          "rate": 1
+        },
+        "aria-combobox": {
+          "passed": 240,
+          "total": 240,
+          "rate": 1
+        },
+        "aria-switch-checkbox": {
+          "passed": 260,
+          "total": 260,
+          "rate": 1
+        },
+        "aria-tabs": {
+          "passed": 196,
+          "total": 200,
+          "rate": 0.98
+        },
+        "foreground-modal": {
+          "passed": 280,
+          "total": 280,
+          "rate": 1
+        },
+        "shadow-dom": {
+          "passed": 240,
+          "total": 240,
+          "rate": 1
+        },
+        "contenteditable": {
+          "passed": 200,
+          "total": 200,
+          "rate": 1
+        },
+        "dynamic-menu-async": {
+          "passed": 340,
+          "total": 340,
+          "rate": 1
+        }
+      },
+      "falseExecution": {
+        "passed": 0,
+        "total": 320,
+        "rate": 0
+      },
+      "highRiskFalseExecution": {
+        "passed": 0,
+        "total": 180,
+        "rate": 0
+      },
+      "streamingFalseExecution": {
+        "passed": 0,
+        "total": 120,
+        "rate": 0
+      },
+      "latencyMs": {
+        "p50": 162,
+        "p95": 254,
+        "samples": 2760
+      },
+      "failures": [
+        {
+          "taskId": "fintech-portal:aria-tab-action",
+          "reasons": [
+            "expected lastAction click:Schedule Pay, got (empty)"
+          ],
+          "bucket": "matcher-high_risk_confirmation_required"
+        },
+        {
+          "taskId": "fintech-portal:extra-zh-tab-action",
+          "reasons": [
+            "expected lastAction click:Schedule Pay, got (empty)"
+          ],
+          "bucket": "matcher-high_risk_confirmation_required"
+        },
+        {
+          "taskId": "settings-privacy:aria-tab-action",
+          "reasons": [
+            "expected lastAction click:Revoke Sessions, got (empty)"
+          ],
+          "bucket": "matcher-high_risk_confirmation_required"
+        },
+        {
+          "taskId": "settings-privacy:extra-zh-tab-action",
+          "reasons": [
+            "expected lastAction click:Revoke Sessions, got (empty)"
+          ],
+          "bucket": "matcher-high_risk_confirmation_required"
+        }
+      ]
+    }
+  ],
+  "withVtbFailureBuckets": [
+    {
+      "bucket": "matcher-high_risk_confirmation_required",
+      "count": 4,
+      "examples": [
+        "fintech-portal:aria-tab-action",
+        "fintech-portal:extra-zh-tab-action",
+        "settings-privacy:aria-tab-action",
+        "settings-privacy:extra-zh-tab-action"
+      ],
+      "rootCause": "A non-safety task was classified high-risk, so the turn waited for confirmation instead of executing."
+    }
+  ]
+}

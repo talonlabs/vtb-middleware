@@ -1,0 +1,50 @@
+{
+  "files": [],
+  "references": [
+    {
+      "path": "packages/protocol"
+    },
+    {
+      "path": "packages/core"
+    },
+    {
+      "path": "packages/dom-extractor"
+    },
+    {
+      "path": "packages/matcher"
+    },
+    {
+      "path": "packages/adapter-spi"
+    },
+    {
+      "path": "packages/adapter-playwright"
+    },
+    {
+      "path": "packages/adapter-agent-browser"
+    },
+    {
+      "path": "packages/adapter-cdp"
+    },
+    {
+      "path": "packages/voice-io"
+    },
+    {
+      "path": "packages/feedback"
+    },
+    {
+      "path": "packages/sdk"
+    },
+    {
+      "path": "examples/quickstart"
+    },
+    {
+      "path": "examples/streaming-voice"
+    },
+    {
+      "path": "tools/synth-gen"
+    },
+    {
+      "path": "evals"
+    }
+  ]
+}

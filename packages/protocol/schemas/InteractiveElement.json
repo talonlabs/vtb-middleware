@@ -1,0 +1,159 @@
+{
+  "$id": "https://voice-to-browser.local/schemas/1.0.0/InteractiveElement.json",
+  "title": "InteractiveElement",
+  "schemaVersion": "1.0.0",
+  "$ref": "#/definitions/InteractiveElement",
+  "definitions": {
+    "InteractiveElement": {
+      "type": "object",
+      "properties": {
+        "elementId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fingerprint": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1
+        },
+        "accessibleName": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "tagName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "attributes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "boundingBox": {
+          "type": "object",
+          "properties": {
+            "x": {
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            },
+            "width": {
+              "type": "number",
+              "minimum": 0
+            },
+            "height": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "x",
+            "y",
+            "width",
+            "height"
+          ],
+          "additionalProperties": false
+        },
+        "visible": {
+          "type": "boolean"
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "focused": {
+          "type": "boolean"
+        },
+        "href": {
+          "type": "string",
+          "minLength": 1
+        },
+        "landmark": {
+          "type": "string",
+          "enum": [
+            "header",
+            "nav",
+            "main",
+            "aside",
+            "footer"
+          ]
+        },
+        "duplicateName": {
+          "type": "object",
+          "properties": {
+            "ambiguous": {
+              "type": "boolean"
+            },
+            "duplicateCount": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "sharedAccessibleName": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "disambiguationKeys": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "ambiguous",
+            "duplicateCount",
+            "sharedAccessibleName",
+            "disambiguationKeys"
+          ],
+          "additionalProperties": false
+        },
+        "languageHints": {
+          "type": "object",
+          "properties": {
+            "accessibleNameLocale": {
+              "type": "string",
+              "enum": [
+                "en",
+                "zh",
+                "mixed"
+              ]
+            },
+            "textLocale": {
+              "type": "string",
+              "enum": [
+                "en",
+                "zh",
+                "mixed"
+              ]
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "elementId",
+        "fingerprint",
+        "role",
+        "accessibleName",
+        "text",
+        "tagName",
+        "attributes",
+        "boundingBox",
+        "visible",
+        "enabled",
+        "focused",
+        "duplicateName"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

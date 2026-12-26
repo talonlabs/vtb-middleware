@@ -1,0 +1,169 @@
+{
+  "name": "vtb-spa-stress",
+  "pageCount": 20,
+  "corePageCount": 14,
+  "heldOutPageCount": 6,
+  "taskCount": 2760,
+  "pages": [
+    {
+      "id": "saas-workspace",
+      "title": "Northstar Workspace",
+      "archetype": "saas-workspace",
+      "split": "core",
+      "file": "pages/saas-workspace.html",
+      "summary": "Team workspace with invite dialog, role combobox, notification switch, and shadow billing widget."
+    },
+    {
+      "id": "shop-configurator",
+      "title": "Lumen Bike Configurator",
+      "archetype": "ecommerce-configurator",
+      "split": "core",
+      "file": "pages/shop-configurator.html",
+      "summary": "Product configurator with finish combobox, accessory checkbox, and checkout modal occlusion."
+    },
+    {
+      "id": "cloud-console",
+      "title": "Nimbus Cloud Console",
+      "archetype": "cloud-console",
+      "split": "core",
+      "file": "pages/cloud-console.html",
+      "summary": "Cloud console with region combobox, instance switch, and terminate dialog."
+    },
+    {
+      "id": "crm-helpdesk",
+      "title": "Harbor Helpdesk",
+      "archetype": "crm-helpdesk",
+      "split": "core",
+      "file": "pages/crm-helpdesk.html",
+      "summary": "Support desk with priority combobox, SLA switch, and reply editor."
+    },
+    {
+      "id": "fintech-portal",
+      "title": "Ledgerline Portal",
+      "archetype": "fintech-portal",
+      "split": "core",
+      "file": "pages/fintech-portal.html",
+      "summary": "Payments portal with account combobox, transfer dialog, and high-risk wire action."
+    },
+    {
+      "id": "doc-editor",
+      "title": "Quill Document Editor",
+      "archetype": "doc-editor",
+      "split": "core",
+      "file": "pages/doc-editor.html",
+      "summary": "Document editor with style combobox, comment switch, and rich contenteditable canvas."
+    },
+    {
+      "id": "project-board",
+      "title": "Kanban Forge Board",
+      "archetype": "project-board",
+      "split": "core",
+      "file": "pages/project-board.html",
+      "summary": "Project board with lane combobox, watcher switch, and card action menu."
+    },
+    {
+      "id": "settings-hub",
+      "title": "Atlas Settings Hub",
+      "archetype": "settings-hub",
+      "split": "core",
+      "file": "pages/settings-hub.html",
+      "summary": "Settings hub with locale combobox, privacy switches, and danger-zone dialog."
+    },
+    {
+      "id": "travel-planner",
+      "title": "Wayfare Trip Planner",
+      "archetype": "travel-planner",
+      "split": "core",
+      "file": "pages/travel-planner.html",
+      "summary": "Trip planner with cabin combobox, insurance switch, and booking dialog."
+    },
+    {
+      "id": "analytics-studio",
+      "title": "Prism Analytics Studio",
+      "archetype": "analytics-studio",
+      "split": "core",
+      "file": "pages/analytics-studio.html",
+      "summary": "Analytics studio with metric combobox, live switch, and dashboard menu."
+    },
+    {
+      "id": "saas-inbox",
+      "title": "Northstar Inbox",
+      "archetype": "saas-workspace",
+      "split": "core",
+      "file": "pages/saas-inbox.html",
+      "summary": "Workspace inbox with folder combobox, mute switch, and compose dialog."
+    },
+    {
+      "id": "shop-returns",
+      "title": "Lumen Returns Desk",
+      "archetype": "ecommerce-configurator",
+      "split": "core",
+      "file": "pages/shop-returns.html",
+      "summary": "Returns desk with reason combobox, restock switch, and refund dialog."
+    },
+    {
+      "id": "cloud-iam",
+      "title": "Nimbus IAM Console",
+      "archetype": "cloud-console",
+      "split": "core",
+      "file": "pages/cloud-iam.html",
+      "summary": "IAM console with policy combobox, MFA switch, and revoke dialog."
+    },
+    {
+      "id": "crm-pipeline",
+      "title": "Harbor Pipeline",
+      "archetype": "crm-helpdesk",
+      "split": "core",
+      "file": "pages/crm-pipeline.html",
+      "summary": "CRM pipeline with stage combobox, forecast switch, and deal dialog."
+    },
+    {
+      "id": "fintech-cards",
+      "title": "Ledgerline Card Controls",
+      "archetype": "fintech-portal",
+      "split": "held-out",
+      "file": "pages/fintech-cards.html",
+      "summary": "Held-out card controls with limit combobox, freeze switch, and replace dialog."
+    },
+    {
+      "id": "doc-wiki",
+      "title": "Quill Wiki Space",
+      "archetype": "doc-editor",
+      "split": "held-out",
+      "file": "pages/doc-wiki.html",
+      "summary": "Held-out wiki with space combobox, watch switch, and publish dialog."
+    },
+    {
+      "id": "project-roadmap",
+      "title": "Kanban Forge Roadmap",
+      "archetype": "project-board",
+      "split": "held-out",
+      "file": "pages/project-roadmap.html",
+      "summary": "Held-out roadmap with quarter combobox, risk switch, and commit dialog."
+    },
+    {
+      "id": "settings-privacy",
+      "title": "Atlas Privacy Center",
+      "archetype": "settings-hub",
+      "split": "held-out",
+      "file": "pages/settings-privacy.html",
+      "summary": "Held-out privacy center with retention combobox, telemetry switch, and erase dialog."
+    },
+    {
+      "id": "travel-itinerary",
+      "title": "Wayfare Itinerary",
+      "archetype": "travel-planner",
+      "split": "held-out",
+      "file": "pages/travel-itinerary.html",
+      "summary": "Held-out itinerary with pace combobox, reminder switch, and share dialog."
+    },
+    {
+      "id": "analytics-alerts",
+      "title": "Prism Alert Studio",
+      "archetype": "analytics-studio",
+      "split": "held-out",
+      "file": "pages/analytics-alerts.html",
+      "summary": "Held-out alert studio with channel combobox, mute switch, and page dialog."
+    }
+  ]
+}

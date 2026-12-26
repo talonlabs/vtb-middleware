@@ -1,0 +1,139 @@
+{
+  "$id": "https://voice-to-browser.local/schemas/1.0.0/VoiceInput.json",
+  "title": "VoiceInput",
+  "schemaVersion": "1.0.0",
+  "$ref": "#/definitions/VoiceInput",
+  "definitions": {
+    "VoiceInput": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "type": "string",
+          "const": "1.0.0"
+        },
+        "sessionId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "utteranceId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "streaming",
+            "final"
+          ]
+        },
+        "transcript": {
+          "type": "object",
+          "properties": {
+            "raw": {
+              "type": "string"
+            },
+            "normalized": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "raw",
+            "normalized"
+          ],
+          "additionalProperties": false
+        },
+        "locale": {
+          "type": "string",
+          "enum": [
+            "en",
+            "zh",
+            "mixed"
+          ]
+        },
+        "language": {
+          "type": "object",
+          "properties": {
+            "locale": {
+              "type": "string",
+              "enum": [
+                "en",
+                "zh",
+                "mixed"
+              ]
+            },
+            "detectedLanguages": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "en",
+                  "zh"
+                ]
+              },
+              "minItems": 1
+            },
+            "codeSwitching": {
+              "type": "boolean"
+            },
+            "rawText": {
+              "type": "string"
+            },
+            "normalizedText": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "locale",
+            "detectedLanguages",
+            "codeSwitching",
+            "rawText",
+            "normalizedText"
+          ],
+          "additionalProperties": false
+        },
+        "bargeIn": {
+          "type": "object",
+          "properties": {
+            "active": {
+              "type": "boolean"
+            },
+            "reason": {
+              "type": "string",
+              "enum": [
+                "user_speech",
+                "explicit_cancel",
+                "timeout"
+              ]
+            }
+          },
+          "required": [
+            "active"
+          ],
+          "additionalProperties": false
+        },
+        "timestamp": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "sessionId",
+        "utteranceId",
+        "sequence",
+        "kind",
+        "transcript",
+        "locale",
+        "language",
+        "bargeIn",
+        "timestamp"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}
