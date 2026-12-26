@@ -74,6 +74,11 @@ export interface CdpBrowserAdapterOptions {
   launch?: CdpLauncher;
   executable?: string;
   actionTimeoutMs?: number;
+  /**
+   * How long to wait for a locally launched Chrome to expose its DevTools endpoint.
+   * Cold Chrome startup on shared or loaded machines can exceed the action timeout.
+   */
+  launchTimeoutMs?: number;
   staleRetryCount?: number;
 }
 
@@ -125,6 +130,7 @@ export class CdpBrowserAdapter implements BrowserAdapter {
   private readonly launch: CdpLauncher | undefined;
   private readonly executable: string | undefined;
   private readonly actionTimeoutMs: number;
+  private readonly launchTimeoutMs: number;
   private readonly staleRetryCount: number;
   private closeHook: (() => Promise<void>) | undefined;
   private closePageOnDisconnect = false;
@@ -137,6 +143,7 @@ export class CdpBrowserAdapter implements BrowserAdapter {
     this.executable = options.executable;
     this.page = options.page ?? null;
     this.actionTimeoutMs = options.actionTimeoutMs ?? 10_000;
+    this.launchTimeoutMs = options.launchTimeoutMs ?? Math.max(this.actionTimeoutMs, 30_000);
     this.staleRetryCount = options.staleRetryCount ?? 2;
   }
 
@@ -615,7 +622,7 @@ export class CdpBrowserAdapter implements BrowserAdapter {
       const launched = await launchLocalChrome({
         ...(this.executable ? { executable: this.executable } : {}),
         headless: options.headless !== false,
-        timeoutMs: this.actionTimeoutMs,
+        timeoutMs: this.launchTimeoutMs,
       });
       let opened: AttachedCdpPage;
       try {

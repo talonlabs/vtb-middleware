@@ -141,7 +141,7 @@ for (const preset of ["playwright", "cdp"] as const) {
           expect(submitAfter!.boundingBox.y).toBeLessThan(after.viewport.height);
         });
       },
-      45_000,
+      60_000,
     );
 
     it(
@@ -165,7 +165,7 @@ for (const preset of ["playwright", "cdp"] as const) {
           expect(languageAfter?.text === "EN" || languageAfter?.attributes.value === "EN").toBe(true);
         });
       },
-      45_000,
+      60_000,
     );
 
     it(
@@ -226,7 +226,7 @@ for (const preset of ["playwright", "cdp"] as const) {
           expect(afterConfirm?.attributes["data-deleted"]).toBe("true");
         });
       },
-      45_000,
+      60_000,
     );
   });
 }
