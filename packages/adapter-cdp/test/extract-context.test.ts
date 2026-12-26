@@ -67,7 +67,8 @@ const FIXTURES: Record<string, string> = {
   "/counter-names": COUNTER_NAME_HTML,
 };
 
-describe("CDP snapshot href, landmark, row, and collapsed context", () => {
+// Each test launches headless Chrome, which can exceed Vitest's 5s default on shared CI runners.
+describe("CDP snapshot href, landmark, row, and collapsed context", { timeout: 20_000 }, () => {
   let server: Server;
   let url: string;
   let executable: string | null = null;
