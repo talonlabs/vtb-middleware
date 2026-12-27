@@ -149,7 +149,7 @@ All figures below come from committed evaluation reports. FER is the false execu
 
 On the live public web suite, the heuristic baseline without VTB reached **78.9%**.
 
-**Barge-in cancellation:** 100% (6/6), with **65 ms P50 / 66 ms P95** cancellation latency on both Whisper models. This measures whether the action was canceled; on the 56-task suite, all six barge-in tasks also met their end-to-end expectations with both models. See the [model comparison](./evals/reports/audio-e2e-compare.md).
+**Barge-in cancellation:** 100% (6/6). Cancellation latency: **65 ms P50 / 66 ms P95** with `whisper-small` and **65 ms P50 / 67 ms P95** with `whisper-base`. This measures whether the action was canceled; on the 56-task suite, all six barge-in tasks also met their end-to-end expectations with both models. See the [model comparison](./evals/reports/audio-e2e-compare.md).
 
 The streaming audio suite uses synthesized speech:
 
@@ -199,6 +199,7 @@ examples/e2e-runner               Local bilingual end-to-end runner
 - [Streaming voice example](./examples/streaming-voice/README.md)
 - [End-to-end runner](./examples/e2e-runner/README.md)
 - [Evaluation harness](./evals/README.md)
+- [v0.1.1 release notes](https://github.com/talonlabs/vtb-middleware/releases/tag/v0.1.1)
 - [v0.1.0 release notes](./docs/RELEASE_NOTES_v0.1.0.md)
 - [Release checklist](./docs/RELEASE.md)
 - [Changelog](./CHANGELOG.md)
@@ -236,6 +237,10 @@ npm -w @talonlabs/evals run eval:audio-e2e-model-compare
 ```
 
 Browser evaluations need Playwright Chromium. Audio evaluations also need ffmpeg and Python `faster-whisper` and `edge-tts`. See the [evaluation harness](./evals/README.md) for setup.
+
+## Related project
+
+[RIFT](https://github.com/talonlabs/rift) is a sibling project from Talon Labs that turns AI-explored test paths into human-confirmed, deterministic browser regression tests.
 
 ## License
 
