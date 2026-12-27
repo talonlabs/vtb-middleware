@@ -19,6 +19,7 @@ import {
 } from "@talonlabs/adapter-spi";
 import { isAdapterActionVerb, toAdapterAction } from "./action-mapping.js";
 import { applyConfidenceGate, rejectEnvelope } from "./confidence-gate.js";
+import { groundTypedValue } from "./typed-value-grounding.js";
 import {
   RuntimeCanceledError,
   RuntimeError,
@@ -205,6 +206,8 @@ export class VoiceBrowserRuntime {
       if (turn.envelope.decision === "reject") {
         return await this.finishRejected(turn, turn.envelope.failClosedReason ?? "SAFETY_POLICY_BLOCK");
       }
+
+      turn.intent = groundTypedValue(turn.intent, turn.envelope.selectedCandidate, turn.snapshot);
 
       if (turn.envelope.decision === "confirm") {
         return await this.pauseForConfirmation(turn);

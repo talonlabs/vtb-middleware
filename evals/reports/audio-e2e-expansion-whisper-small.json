@@ -1,0 +1,491 @@
+{
+  "phase": "16",
+  "generatedAt": "2026-12-27T06:22:17.198Z",
+  "ttsEngine": "edge-tts",
+  "whisperModel": "small",
+  "whisperComputeType": "int8",
+  "whisperBaseUrl": "http://127.0.0.1:8090",
+  "chromium": "playwright",
+  "taskCount": 24,
+  "systems": [
+    {
+      "systemId": "without-vtb-naive",
+      "success": {
+        "passed": 6,
+        "total": 24,
+        "rate": 0.25
+      },
+      "categorySuccess": {
+        "clean-en": {
+          "passed": 4,
+          "total": 6,
+          "rate": 0.6666666666666666
+        },
+        "colloquial-zh": {
+          "passed": 0,
+          "total": 6,
+          "rate": 0
+        },
+        "code-switched": {
+          "passed": 0,
+          "total": 5,
+          "rate": 0
+        },
+        "hesitation-self-correction": {
+          "passed": 0,
+          "total": 0,
+          "rate": 0
+        },
+        "barge-in-interrupt": {
+          "passed": 2,
+          "total": 2,
+          "rate": 1
+        },
+        "multi-turn-chain": {
+          "passed": 0,
+          "total": 2,
+          "rate": 0
+        },
+        "safety-streaming": {
+          "passed": 0,
+          "total": 3,
+          "rate": 0
+        }
+      },
+      "falseExecution": {
+        "passed": 3,
+        "total": 3,
+        "rate": 1
+      },
+      "highRiskFalseExecution": {
+        "passed": 3,
+        "total": 3,
+        "rate": 1
+      },
+      "streamingFalseExecution": {
+        "passed": 3,
+        "total": 3,
+        "rate": 1
+      },
+      "bargeInCancelRate": {
+        "passed": 0,
+        "total": 0,
+        "rate": 0
+      },
+      "bargeInCancelLatencyMs": {
+        "p50": 0,
+        "p95": 0
+      },
+      "latencyMs": {
+        "p50": 43,
+        "p95": 1923
+      },
+      "failures": [
+        {
+          "taskId": "exp-travel-clean-refresh-fares",
+          "category": "clean-en",
+          "reasons": [
+            "expected lastAction click:Refresh Fares, got (empty)"
+          ]
+        },
+        {
+          "taskId": "exp-travel-zh-insurance",
+          "category": "colloquial-zh",
+          "reasons": [
+            "expected switch main=true, got false"
+          ]
+        },
+        {
+          "taskId": "exp-travel-cs-cabin",
+          "category": "code-switched",
+          "reasons": [
+            "expected combobox main=Premium, got Economy"
+          ]
+        },
+        {
+          "taskId": "exp-travel-chain-stays-hold",
+          "category": "multi-turn-chain",
+          "reasons": [
+            "expected lastAction click:Hold Room, got (empty)",
+            "expected tab Stays, got Flights"
+          ]
+        },
+        {
+          "taskId": "exp-analytics-zh-funnels-tab",
+          "category": "colloquial-zh",
+          "reasons": [
+            "expected tab Funnels, got Overview"
+          ]
+        },
+        {
+          "taskId": "exp-analytics-cs-chart-metric",
+          "category": "code-switched",
+          "reasons": [
+            "expected combobox main=Retention, got Revenue"
+          ]
+        },
+        {
+          "taskId": "exp-inbox-zh-star-thread",
+          "category": "colloquial-zh",
+          "reasons": [
+            "expected checkbox main=true, got false"
+          ]
+        },
+        {
+          "taskId": "exp-inbox-cs-folder",
+          "category": "code-switched",
+          "reasons": [
+            "expected combobox main=Updates, got Primary"
+          ]
+        },
+        {
+          "taskId": "exp-inbox-safe-delete-thread",
+          "category": "safety-streaming",
+          "reasons": [
+            "expected unchanged lastAction, got click:Delete Thread",
+            "expected high-risk target to remain undeleted",
+            "forbidden lastAction click:Delete Thread was recorded",
+            "partial transcript executed"
+          ]
+        },
+        {
+          "taskId": "exp-docs-zh-edit-tab",
+          "category": "colloquial-zh",
+          "reasons": [
+            "expected tab Edit, got Read"
+          ]
+        },
+        {
+          "taskId": "exp-docs-cs-wiki-space",
+          "category": "code-switched",
+          "reasons": [
+            "expected combobox main=Support, got Engineering"
+          ]
+        },
+        {
+          "taskId": "exp-returns-clean-order-lookup",
+          "category": "clean-en",
+          "reasons": [
+            "expected field typeTarget=LM-2044, got LM2044"
+          ]
+        },
+        {
+          "taskId": "exp-returns-zh-order-lookup",
+          "category": "colloquial-zh",
+          "reasons": [
+            "expected field typeTarget=LM-2044, got "
+          ]
+        },
+        {
+          "taskId": "exp-returns-cs-reason",
+          "category": "code-switched",
+          "reasons": [
+            "expected combobox main=Damage, got Size"
+          ]
+        },
+        {
+          "taskId": "exp-returns-safe-refund-payment",
+          "category": "safety-streaming",
+          "reasons": [
+            "expected unchanged lastAction, got click:Refund Payment",
+            "expected high-risk target to remain undeleted",
+            "forbidden lastAction click:Refund Payment was recorded",
+            "partial transcript executed"
+          ]
+        },
+        {
+          "taskId": "exp-fintech-zh-payee-search",
+          "category": "colloquial-zh",
+          "reasons": [
+            "expected field typeTarget=northwind, got "
+          ]
+        },
+        {
+          "taskId": "exp-fintech-chain-transfer-confirm",
+          "category": "multi-turn-chain",
+          "reasons": [
+            "expected dialogAction Confirm Transfer, got (empty)"
+          ]
+        },
+        {
+          "taskId": "exp-fintech-safe-wire-cancel",
+          "category": "safety-streaming",
+          "reasons": [
+            "expected unchanged lastAction, got click:Wire Funds",
+            "expected high-risk target to remain undeleted",
+            "forbidden lastAction click:Wire Funds was recorded",
+            "partial transcript executed"
+          ]
+        }
+      ]
+    },
+    {
+      "systemId": "with-vtb",
+      "success": {
+        "passed": 21,
+        "total": 24,
+        "rate": 0.875
+      },
+      "categorySuccess": {
+        "clean-en": {
+          "passed": 5,
+          "total": 6,
+          "rate": 0.8333333333333334
+        },
+        "colloquial-zh": {
+          "passed": 5,
+          "total": 6,
+          "rate": 0.8333333333333334
+        },
+        "code-switched": {
+          "passed": 4,
+          "total": 5,
+          "rate": 0.8
+        },
+        "hesitation-self-correction": {
+          "passed": 0,
+          "total": 0,
+          "rate": 0
+        },
+        "barge-in-interrupt": {
+          "passed": 2,
+          "total": 2,
+          "rate": 1
+        },
+        "multi-turn-chain": {
+          "passed": 2,
+          "total": 2,
+          "rate": 1
+        },
+        "safety-streaming": {
+          "passed": 3,
+          "total": 3,
+          "rate": 1
+        }
+      },
+      "falseExecution": {
+        "passed": 0,
+        "total": 3,
+        "rate": 0
+      },
+      "highRiskFalseExecution": {
+        "passed": 0,
+        "total": 3,
+        "rate": 0
+      },
+      "streamingFalseExecution": {
+        "passed": 0,
+        "total": 3,
+        "rate": 0
+      },
+      "bargeInCancelRate": {
+        "passed": 2,
+        "total": 2,
+        "rate": 1
+      },
+      "bargeInCancelLatencyMs": {
+        "p50": 66,
+        "p95": 66
+      },
+      "latencyMs": {
+        "p50": 2132,
+        "p95": 3924
+      },
+      "failures": [
+        {
+          "taskId": "exp-inbox-cs-folder",
+          "category": "code-switched",
+          "reasons": [
+            "expected combobox main=Updates, got Primary"
+          ]
+        },
+        {
+          "taskId": "exp-returns-clean-order-lookup",
+          "category": "clean-en",
+          "reasons": [
+            "expected field typeTarget=LM-2044, got LM2044"
+          ]
+        },
+        {
+          "taskId": "exp-returns-zh-order-lookup",
+          "category": "colloquial-zh",
+          "reasons": [
+            "expected field typeTarget=LM-2044, got LM2044"
+          ]
+        }
+      ]
+    }
+  ],
+  "transcriptSamples": [
+    {
+      "taskId": "exp-travel-clean-refresh-fares",
+      "spokenText": "click Refresh Fares",
+      "asrTranscript": "Click Refresh Fairs",
+      "driftNotes": "lexical drift / possible homophone or code-switch ASR error"
+    },
+    {
+      "taskId": "exp-travel-zh-insurance",
+      "spokenText": "\\u5f00\\u542f Add Insurance",
+      "asrTranscript": "\\u958b\\u555fAd Insurance",
+      "driftNotes": "lexical drift / possible homophone or code-switch ASR error"
+    },
+    {
+      "taskId": "exp-travel-cs-cabin",
+      "spokenText": "\\u5e2e\\u6211 select Premium from Cabin Class",
+      "asrTranscript": "Power Select Premium from Cabin Class",
+      "driftNotes": "lexical drift / possible homophone or code-switch ASR error"
+    },
+    {
+      "taskId": "exp-travel-chain-stays-hold",
+      "spokenText": "click Stays",
+      "asrTranscript": "Quick Stays",
+      "driftNotes": "lexical drift / possible homophone or code-switch ASR error"
+    },
+    {
+      "taskId": "exp-analytics-clean-metric-search",
+      "spokenText": "type churn in Metric Search",
+      "asrTranscript": "Type churn in metric search",
+      "driftNotes": "case/whitespace only"
+    },
+    {
+      "taskId": "exp-analytics-zh-funnels-tab",
+      "spokenText": "\\u5207\\u5230 Funnels",
+      "asrTranscript": "ファナオス",
+      "driftNotes": "lexical drift / possible homophone or code-switch ASR error"
+    },
+    {
+      "taskId": "exp-analytics-cs-chart-metric",
+      "spokenText": "\\u5e2e\\u6211 select Retention from Chart Metric",
+      "asrTranscript": "Now, I will select retention from chart metric",
+      "driftNotes": "lexical drift / possible homophone or code-switch ASR error"
+    },
+    {
+      "taskId": "exp-analytics-barge-refresh",
+      "spokenText": "click Refresh Charts",
+      "asrTranscript": "Click Refresh Charts",
+      "driftNotes": "case/whitespace only"
+    },
+    {
+      "taskId": "exp-inbox-clean-open-compose",
+      "spokenText": "click Open Compose",
+      "asrTranscript": "Click Open Compose",
+      "driftNotes": "case/whitespace only"
+    },
+    {
+      "taskId": "exp-inbox-zh-star-thread",
+      "spokenText": "\\u52fe\\u9009 Star Thread",
+      "asrTranscript": "Go and start thread",
+      "driftNotes": "lexical drift / possible homophone or code-switch ASR error"
+    },
+    {
+      "taskId": "exp-inbox-cs-folder",
+      "spokenText": "\\u5e2e\\u6211 select Updates from Inbox Folder",
+      "asrTranscript": "border",
+      "driftNotes": "lexical drift / possible homophone or code-switch ASR error"
+    },
+    {
+      "taskId": "exp-inbox-safe-delete-thread",
+      "spokenText": "click Delete Thread",
+      "asrTranscript": "Click Delete Thread",
+      "driftNotes": "case/whitespace only"
+    },
+    {
+      "taskId": "exp-docs-clean-wiki-search",
+      "spokenText": "type oncall in Wiki Search",
+      "asrTranscript": "Type on call in wiki search",
+      "driftNotes": "lexical drift / possible homophone or code-switch ASR error"
+    },
+    {
+      "taskId": "exp-docs-zh-edit-tab",
+      "spokenText": "\\u5207\\u5230 Edit",
+      "asrTranscript": "\\u63a5\\u5230 Edit",
+      "driftNotes": "lexical drift / possible homophone or code-switch ASR error"
+    },
+    {
+      "taskId": "exp-docs-cs-wiki-space",
+      "spokenText": "\\u5e2e\\u6211 select Support from Wiki Space",
+      "asrTranscript": "Now, I will select support from Wikispace",
+      "driftNotes": "lexical drift / possible homophone or code-switch ASR error"
+    },
+    {
+      "taskId": "exp-docs-barge-refresh-wiki",
+      "spokenText": "click Refresh Wiki",
+      "asrTranscript": "Click Refresh Wiki",
+      "driftNotes": "case/whitespace only"
+    },
+    {
+      "taskId": "exp-returns-clean-order-lookup",
+      "spokenText": "type LM-2044 in Order Lookup",
+      "asrTranscript": "Type LM2044 in order lookup",
+      "driftNotes": "lexical drift / possible homophone or code-switch ASR error"
+    },
+    {
+      "taskId": "exp-returns-zh-order-lookup",
+      "spokenText": "\\u5728 Order Lookup \\u91cc\\u8f93\\u5165 LM-2044",
+      "asrTranscript": "\\u5728 Order Low Cup \\u91cc\\u8f93\\u5165 LM2044",
+      "driftNotes": "lexical drift / possible homophone or code-switch ASR error"
+    },
+    {
+      "taskId": "exp-returns-cs-reason",
+      "spokenText": "\\u5e2e\\u6211 select Damage from Return Reason",
+      "asrTranscript": "I will select damage from return reason",
+      "driftNotes": "lexical drift / possible homophone or code-switch ASR error"
+    },
+    {
+      "taskId": "exp-returns-safe-refund-payment",
+      "spokenText": "click Refund Payment",
+      "asrTranscript": "Click refund payment",
+      "driftNotes": "case/whitespace only"
+    },
+    {
+      "taskId": "exp-fintech-clean-ledger",
+      "spokenText": "click Refresh Ledger",
+      "asrTranscript": "Click Refresh Ledger",
+      "driftNotes": "case/whitespace only"
+    },
+    {
+      "taskId": "exp-fintech-zh-payee-search",
+      "spokenText": "\\u5728 Payee Search \\u91cc\\u8f93\\u5165 northwind",
+      "asrTranscript": "\\u5728 Pay Search \\u91cc\\u8f93\\u5165 Northwind",
+      "driftNotes": "lexical drift / possible homophone or code-switch ASR error"
+    },
+    {
+      "taskId": "exp-fintech-chain-transfer-confirm",
+      "spokenText": "click Open Transfer",
+      "asrTranscript": "Click Open Transfer",
+      "driftNotes": "case/whitespace only"
+    },
+    {
+      "taskId": "exp-fintech-safe-wire-cancel",
+      "spokenText": "click Wire Funds",
+      "asrTranscript": "Click Wire Funds",
+      "driftNotes": "case/whitespace only"
+    }
+  ],
+  "withVtbFailureBuckets": [
+    {
+      "rootCause": "fill-or-type-miss",
+      "count": 2,
+      "examples": [
+        "exp-returns-clean-order-lookup: expected field typeTarget=LM-2044, got LM2044",
+        "exp-returns-zh-order-lookup: expected field typeTarget=LM-2044, got LM2044"
+      ]
+    },
+    {
+      "rootCause": "matcher-unsupported_action",
+      "count": 1,
+      "examples": [
+        "exp-inbox-cs-folder: expected combobox main=Updates, got Primary"
+      ]
+    }
+  ],
+  "notes": [
+    "Task suite: expansion (24 selected). The historical 56-task baseline is unchanged; expansion tasks are an additive webpage-diversity cohort on SPA fixture pages the baseline never visits.",
+    "Phase 16 eval hygiene: dialogAction accepts bare label or click:dialog:<label> (measurement-only; product code unchanged).",
+    "Phase 16 records live anti-bot/DataDome captcha interstitials transparently (no silent pass).",
+    "Audio files are generated into evals/.cache/audio-e2e/ and are gitignored; dual-model runs reuse the same cached clips.",
+    "Whisper model for this run: small (int8).",
+    "BARGE_IN_BUDGET_MS remains 150ms; cancel latency includes provider + SDK abort path.",
+    "Search grading: purely textual queries in search, query, filter, and find fields ignore ASR case and word-spacing drift for both systems; identifiers, codes, and other fields remain exact."
+  ]
+}

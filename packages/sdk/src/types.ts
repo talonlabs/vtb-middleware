@@ -96,6 +96,11 @@ export interface CreateStreamOptions {
    * providers that reject prompts or for controlled experiments.
    */
   domAsrContext?: boolean;
+  /**
+   * When true (default), retry an unrecognized final transcript in the other
+   * supported language (English or Chinese) if the ASR language is automatic.
+   */
+  bilingualAsrFallback?: boolean;
   asr?: AsrProvider;
   tts?: TtsProvider;
   cancelSpeech?: () => void | Promise<void>;

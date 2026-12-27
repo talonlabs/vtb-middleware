@@ -1,5 +1,10 @@
 import { runAudioE2eCompare } from "./audio-e2e/runner.js";
-import { countAudioE2eTasksByCategory, buildAudioE2eTasks } from "./audio-e2e/tasks.js";
+import {
+  buildAudioE2eSuiteTasks,
+  countAudioE2eTasksByCategory,
+  isAudioE2eSuite,
+  type AudioE2eSuite,
+} from "./audio-e2e/tasks.js";
 import { renderAudioE2eMarkdown } from "./audio-e2e/report.js";
 
 function parseArgs(argv: string[]): {
@@ -10,6 +15,7 @@ function parseArgs(argv: string[]): {
   whisperModel: string | undefined;
   whisperCompute: string | undefined;
   reportName: string | undefined;
+  suite: AudioE2eSuite;
 } {
   let smoke = false;
   let limit: number | null = null;
@@ -18,6 +24,7 @@ function parseArgs(argv: string[]): {
   let whisperModel: string | undefined;
   let whisperCompute: string | undefined;
   let reportName: string | undefined;
+  let suite: AudioE2eSuite = "baseline";
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (arg === "--smoke") {
@@ -57,6 +64,15 @@ function parseArgs(argv: string[]): {
       }
       continue;
     }
+    if (arg === "--suite") {
+      const value = argv[i + 1];
+      if (!value || !isAudioE2eSuite(value)) {
+        throw new Error(`--suite must be one of baseline, expansion, all (got ${value ?? "nothing"})`);
+      }
+      suite = value;
+      i += 1;
+      continue;
+    }
     if (arg === "--report-name") {
       const value = argv[i + 1];
       if (value && !value.startsWith("--")) {
@@ -66,15 +82,18 @@ function parseArgs(argv: string[]): {
       continue;
     }
   }
-  return { smoke, limit, writeReports, json, whisperModel, whisperCompute, reportName };
+  return { smoke, limit, writeReports, json, whisperModel, whisperCompute, reportName, suite };
 }
 
 async function main(): Promise<void> {
   const args = parseArgs(process.argv.slice(2));
   if (process.argv.includes("--list")) {
-    const counts = countAudioE2eTasksByCategory();
-    const total = buildAudioE2eTasks().length;
-    console.log(JSON.stringify({ total, counts }, null, 2));
+    const suiteArg = process.argv[process.argv.indexOf("--suite") + 1];
+    const suite: AudioE2eSuite =
+      process.argv.includes("--suite") && suiteArg && isAudioE2eSuite(suiteArg) ? suiteArg : "baseline";
+    const counts = countAudioE2eTasksByCategory(suite);
+    const total = buildAudioE2eSuiteTasks(suite).length;
+    console.log(JSON.stringify({ suite, total, counts }, null, 2));
     return;
   }
 
@@ -85,6 +104,7 @@ async function main(): Promise<void> {
     whisperModel: args.whisperModel ?? process.env.VTB_WHISPER_MODEL,
     whisperComputeType: args.whisperCompute ?? process.env.VTB_WHISPER_COMPUTE,
     reportName: args.reportName,
+    suite: args.suite,
   });
 
   if (args.json) {

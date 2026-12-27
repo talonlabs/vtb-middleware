@@ -502,3 +502,70 @@ describe("WhisperHttpAsrProvider", () => {
     await provider.close();
   });
 });
+
+describe("WhisperHttpAsrProvider fallback transcription", () => {
+  async function run(options: {
+    language?: string;
+    responses: Array<{ text: string; status?: number }>;
+    accept?: boolean;
+  }) {
+    let index = 0;
+    const { fetchImpl, calls } = mockFetch(async () => {
+      const response = options.responses[Math.min(index, options.responses.length - 1)]!;
+      index += 1;
+      return {
+        text: JSON.stringify({ text: response.text }),
+        ...(response.status ? { status: response.status, ok: false } : {}),
+      };
+    });
+    const provider = new WhisperHttpAsrProvider({
+      baseUrl: "http://whisper.test",
+      prompt: "primary prompt",
+      endpointOnSilence: false,
+      fetchImpl,
+      ...(options.language ? { language: options.language } : {}),
+    });
+    provider.setFallbackPolicy({
+      languageFor: (text, configured) =>
+        configured || text === "click home" ? null : "zh",
+      accept: (_original, alternative) =>
+        options.accept ?? alternative.startsWith("open"),
+      promptFor: () => "fallback prompt",
+    });
+    const finals: string[] = [];
+    provider.onFinal((event) => finals.push(event.transcript));
+    const session = await provider.startSession({ sessionId: "sess_fallback" });
+    session.pushAudio({ data: sinePcm({ durationMs: 300 }), timestampMs: 1000, energy: 0.8 });
+    session.endUtterance();
+    await waitFor(() => finals.length > 0);
+    await provider.close();
+    const forms = calls.map((call) => call.init?.body as FormData);
+    return {
+      finals,
+      languages: forms.map((form) => form.get("language")),
+      prompts: forms.map((form) => form.get("prompt")),
+    };
+  }
+
+  it("retries an unrecognized final transcript in another language", async () => {
+    expect(await run({ responses: [{ text: "unclear" }, { text: "open settings" }] })).toEqual({
+      finals: ["open settings"],
+      languages: [null, "zh"],
+      prompts: ["primary prompt", "fallback prompt"],
+    });
+  });
+
+  it("keeps the original transcript when the retry is rejected or fails", async () => {
+    expect((await run({ responses: [{ text: "unclear" }, { text: "still unclear" }] })).finals).toEqual([
+      "unclear",
+    ]);
+    expect((await run({ responses: [{ text: "unclear" }, { text: "", status: 500 }] })).finals).toEqual([
+      "unclear",
+    ]);
+  });
+
+  it("does not retry recognized commands or override an explicit language", async () => {
+    expect((await run({ responses: [{ text: "click home" }] })).languages).toEqual([null]);
+    expect((await run({ language: "en", responses: [{ text: "unclear" }] })).languages).toEqual(["en"]);
+  });
+});

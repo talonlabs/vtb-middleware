@@ -1,3 +1,4 @@
+import { canonicalizeChineseCommandVerb } from "./chinese-command-verbs.js";
 /**
  * Spoken-language preprocessing for colloquial, code-switched, and
  * ASR self-corrected utterances. Chinese phrases are stored as Unicode
@@ -34,6 +35,7 @@ const ZH_CORRECTION_MARKERS = [
 
 const EN_LEADING_FILLERS = [
   "could you please",
+  "help me",
   "can you please",
   "would you please",
   "go ahead and",
@@ -406,7 +408,7 @@ export function preprocessSpokenUtterance(raw: string): string {
   const corrected = resolveSelfCorrection(deduped);
   const destuttered = repairStutteredCommandVerb(corrected);
   const stripped = stripSpokenFillers(destuttered);
-  return stripped.length > 0 ? stripped : collapse(raw);
+  return stripped.length > 0 ? canonicalizeChineseCommandVerb(stripped) : collapse(raw);
 }
 
 const CANCEL_UNCHECK = "\u53d6\u6d88\u52fe\u9009";

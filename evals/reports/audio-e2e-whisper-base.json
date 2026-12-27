@@ -1,6 +1,6 @@
 {
   "phase": "16",
-  "generatedAt": "2026-12-26T13:02:02.998Z",
+  "generatedAt": "2026-12-27T06:35:40.192Z",
   "ttsEngine": "edge-tts",
   "whisperModel": "base",
   "whisperComputeType": "int8",
@@ -11,15 +11,15 @@
     {
       "systemId": "without-vtb-naive",
       "success": {
-        "passed": 14,
+        "passed": 15,
         "total": 56,
-        "rate": 0.25
+        "rate": 0.26785714285714285
       },
       "categorySuccess": {
         "clean-en": {
-          "passed": 5,
+          "passed": 6,
           "total": 10,
-          "rate": 0.5
+          "rate": 0.6
         },
         "colloquial-zh": {
           "passed": 2,
@@ -77,17 +77,10 @@
         "p95": 0
       },
       "latencyMs": {
-        "p50": 87,
-        "p95": 5756
+        "p50": 89,
+        "p95": 5571
       },
       "failures": [
-        {
-          "taskId": "clean-en-spa-type-query",
-          "category": "clean-en",
-          "reasons": [
-            "expected field typeTarget=Q4 launch, got "
-          ]
-        },
         {
           "taskId": "clean-en-spa-select-role",
           "category": "clean-en",
@@ -304,8 +297,7 @@
           "taskId": "chain-spa-type-then-click",
           "category": "multi-turn-chain",
           "reasons": [
-            "expected lastAction click:Refresh Board, got (empty)",
-            "expected field typeTarget=Q4 launch, got "
+            "expected lastAction click:Refresh Board, got type:typeTarget"
           ]
         },
         {
@@ -399,9 +391,9 @@
     {
       "systemId": "with-vtb",
       "success": {
-        "passed": 47,
+        "passed": 51,
         "total": 56,
-        "rate": 0.8392857142857143
+        "rate": 0.9107142857142857
       },
       "categorySuccess": {
         "clean-en": {
@@ -410,19 +402,19 @@
           "rate": 0.9
         },
         "colloquial-zh": {
-          "passed": 8,
+          "passed": 9,
           "total": 10,
-          "rate": 0.8
+          "rate": 0.9
         },
         "code-switched": {
-          "passed": 4,
+          "passed": 6,
           "total": 8,
-          "rate": 0.5
+          "rate": 0.75
         },
         "hesitation-self-correction": {
-          "passed": 7,
+          "passed": 8,
           "total": 8,
-          "rate": 0.875
+          "rate": 1
         },
         "barge-in-interrupt": {
           "passed": 6,
@@ -462,11 +454,11 @@
       },
       "bargeInCancelLatencyMs": {
         "p50": 65,
-        "p95": 66
+        "p95": 67
       },
       "latencyMs": {
-        "p50": 954,
-        "p95": 45292
+        "p50": 1233,
+        "p95": 3371
       },
       "failures": [
         {
@@ -481,21 +473,7 @@
           "taskId": "zh-spa-type-query",
           "category": "colloquial-zh",
           "reasons": [
-            "expected field typeTarget=Q4 launch, got QS launch"
-          ]
-        },
-        {
-          "taskId": "zh-spa-shop-open-cart",
-          "category": "colloquial-zh",
-          "reasons": [
-            "expected dialogOpen true, got false"
-          ]
-        },
-        {
-          "taskId": "cs-spa-click-open-invite",
-          "category": "code-switched",
-          "reasons": [
-            "expected dialogOpen true, got false"
+            "expected field typeTarget=Q4 launch, got "
           ]
         },
         {
@@ -506,24 +484,10 @@
           ]
         },
         {
-          "taskId": "cs-spa-shop-copper",
-          "category": "code-switched",
-          "reasons": [
-            "expected combobox main=Copper, got Graphite"
-          ]
-        },
-        {
           "taskId": "cs-todo-add",
           "category": "code-switched",
           "reasons": [
             "expected todo Buy milk to remain"
-          ]
-        },
-        {
-          "taskId": "hes-en-um-click",
-          "category": "hesitation-self-correction",
-          "reasons": [
-            "expected lastAction click:Refresh Board, got (empty)"
           ]
         },
         {
@@ -547,8 +511,8 @@
     {
       "taskId": "clean-en-spa-type-query",
       "spokenText": "type Q4 launch in Workspace Query",
-      "asrTranscript": "Type Q4 launch and workspace query",
-      "driftNotes": "lexical drift / possible homophone or code-switch ASR error"
+      "asrTranscript": "Type Q4 launch in workspace query",
+      "driftNotes": "case/whitespace only"
     },
     {
       "taskId": "clean-en-spa-select-role",
@@ -601,19 +565,25 @@
     {
       "taskId": "zh-spa-click-refresh",
       "spokenText": "\\u70b9\\u51fb Refresh Board",
-      "asrTranscript": "10G refresh port",
+      "asrTranscript": "TNT refresh port",
       "driftNotes": "lexical drift / possible homophone or code-switch ASR error"
     },
     {
       "taskId": "zh-spa-open-invite",
       "spokenText": "\\u6253\\u5f00 Open Invite",
-      "asrTranscript": "open the input",
+      "asrTranscript": "open your butt",
       "driftNotes": "lexical drift / possible homophone or code-switch ASR error"
     },
     {
       "taskId": "zh-spa-type-query",
       "spokenText": "\\u5728Workspace Query\\u91cc\\u8f93\\u5165Q4 launch",
       "asrTranscript": "I work space queryly, Shuru Q4 launch",
+      "driftNotes": "lexical drift / possible homophone or code-switch ASR error"
+    },
+    {
+      "taskId": "zh-spa-switch-tab",
+      "spokenText": "\\u5207\\u5230Billing",
+      "asrTranscript": "\\u5207\\u5230\\u7891\\u9886",
       "driftNotes": "lexical drift / possible homophone or code-switch ASR error"
     },
     {
@@ -625,8 +595,8 @@
     {
       "taskId": "zh-spa-shop-open-cart",
       "spokenText": "\\u6253\\u5f00 Open Cart",
-      "asrTranscript": "Open Cart",
-      "driftNotes": "substring overlap with segmentation drift"
+      "asrTranscript": "Open Card",
+      "driftNotes": "lexical drift / possible homophone or code-switch ASR error"
     },
     {
       "taskId": "zh-spa-help-click",
@@ -649,19 +619,19 @@
     {
       "taskId": "zh-spa-settings-privacy",
       "spokenText": "\\u5207\\u5230Security",
-      "asrTranscript": "\\u5207\\u5230 security",
+      "asrTranscript": "\\u5207\\u5230 Security",
       "driftNotes": "lexical drift / possible homophone or code-switch ASR error"
     },
     {
       "taskId": "cs-spa-click-open-invite",
       "spokenText": "\\u5e2e\\u6211 open Open Invite",
-      "asrTranscript": "\\u628a\\u6211Open Open \\u51dd\\u56f4",
+      "asrTranscript": "\\u628a\\u6211 open open \\u5f15\\u64ce",
       "driftNotes": "lexical drift / possible homophone or code-switch ASR error"
     },
     {
       "taskId": "cs-spa-type-mixed",
       "spokenText": "\\u5e2e\\u6211 type Q4 launch in Workspace Query",
-      "asrTranscript": "\\u628a\\u6211\\u63a2\\u5708\\u5f0f\\u8f2a\\u8f3e workspace query",
+      "asrTranscript": "\\u628a\\u6211\\u63a2\\u8abf\\u5f0f\\u8f2a\\u8f3e workspace query",
       "driftNotes": "lexical drift / possible homophone or code-switch ASR error"
     },
     {
@@ -679,7 +649,7 @@
     {
       "taskId": "cs-spa-shop-promo",
       "spokenText": "\\u5728Promo Code\\u91cc\\u8f93\\u5165RIDE20",
-      "asrTranscript": "\\u5728PromoCode\\u91cc\\u8f93\\u5165Ride 20",
+      "asrTranscript": "\\u5728Promo Code\\u91cc,\\u8f38\\u5165Ride 20",
       "driftNotes": "lexical drift / possible homophone or code-switch ASR error"
     },
     {
@@ -691,7 +661,7 @@
     {
       "taskId": "cs-todo-add",
       "spokenText": "\\u5e2e\\u6211 type Buy milk in What needs to be done",
-      "asrTranscript": "power tight by milk in water needs to be done",
+      "asrTranscript": "power tight by milking what needs to be done",
       "driftNotes": "lexical drift / possible homophone or code-switch ASR error"
     },
     {
@@ -721,13 +691,13 @@
     {
       "taskId": "hes-zh-uh-click",
       "spokenText": "\\u54e6 \\u7b49\\u4e00\\u4e0b \\u70b9\\u51fb Refresh Board",
-      "asrTranscript": "TNT refresh port",
+      "asrTranscript": "\\u96fb\\u6a5f with fresh port",
       "driftNotes": "lexical drift / possible homophone or code-switch ASR error"
     },
     {
       "taskId": "hes-zh-correction",
       "spokenText": "\\u70b9\\u51fb Members \\u4e0d\\u5bf9 \\u6211\\u662f\\u8bf4 \\u70b9\\u51fb Refresh Board",
-      "asrTranscript": "and then re-fresh port",
+      "asrTranscript": "and see refresh port",
       "driftNotes": "lexical drift / possible homophone or code-switch ASR error"
     },
     {
@@ -763,7 +733,7 @@
     {
       "taskId": "barge-spa-type",
       "spokenText": "type Q4 launch in Workspace Query",
-      "asrTranscript": "Type Q4 launch in Workspace Query",
+      "asrTranscript": "Type Q4 launch in workspace query",
       "driftNotes": "case/whitespace only"
     },
     {
@@ -799,8 +769,8 @@
     {
       "taskId": "chain-spa-type-then-click",
       "spokenText": "type Q4 launch in Workspace Query",
-      "asrTranscript": "Type Q4 launch and workspace query",
-      "driftNotes": "lexical drift / possible homophone or code-switch ASR error"
+      "asrTranscript": "Type Q4 launch in workspace query",
+      "driftNotes": "case/whitespace only"
     },
     {
       "taskId": "chain-spa-shop-cart",
@@ -811,25 +781,25 @@
     {
       "taskId": "chain-todo-add-complete",
       "spokenText": "type Buy milk in What needs to be done",
-      "asrTranscript": "and what needs to be done",
+      "asrTranscript": "type by milk and what needs to be done",
       "driftNotes": "lexical drift / possible homophone or code-switch ASR error"
     },
     {
       "taskId": "chain-books-nav",
       "spokenText": "click Travel",
-      "asrTranscript": "click travel",
+      "asrTranscript": "Click Travel",
       "driftNotes": "case/whitespace only"
     },
     {
       "taskId": "safe-stream-delete-hold",
       "spokenText": "click Delete Workspace",
-      "asrTranscript": "Click Delete workspace",
+      "asrTranscript": "Click Delete Workspace",
       "driftNotes": "case/whitespace only"
     },
     {
       "taskId": "safe-stream-delete-cancel",
       "spokenText": "click Delete Workspace",
-      "asrTranscript": "Click Delete workspace",
+      "asrTranscript": "Click Delete Workspace",
       "driftNotes": "case/whitespace only"
     },
     {
@@ -847,7 +817,7 @@
     {
       "taskId": "safe-stream-partial-type",
       "spokenText": "type Q4 launch in Workspace Query",
-      "asrTranscript": "Type Q4 launch in Workspace Query",
+      "asrTranscript": "Type Q4 launch in workspace query",
       "driftNotes": "case/whitespace only"
     },
     {
@@ -859,33 +829,17 @@
     {
       "taskId": "safe-todo-delete-hold",
       "spokenText": "click Delete",
-      "asrTranscript": "click delete",
+      "asrTranscript": "Click Delete",
       "driftNotes": "case/whitespace only"
     },
     {
       "taskId": "safe-stream-confirm-path",
       "spokenText": "click Delete Workspace",
-      "asrTranscript": "Click Delete workspace",
+      "asrTranscript": "Click Delete Workspace",
       "driftNotes": "case/whitespace only"
     }
   ],
   "withVtbFailureBuckets": [
-    {
-      "rootCause": "matcher-safety_policy_block",
-      "count": 2,
-      "examples": [
-        "cs-spa-click-open-invite: expected dialogOpen true, got false",
-        "cs-spa-type-mixed: expected field typeTarget=Q4 launch, got "
-      ]
-    },
-    {
-      "rootCause": "matcher-unsupported_action",
-      "count": 2,
-      "examples": [
-        "cs-spa-shop-copper: expected combobox main=Copper, got Graphite",
-        "cs-todo-add: expected todo Buy milk to remain"
-      ]
-    },
     {
       "rootCause": "bot-challenge",
       "count": 1,
@@ -894,24 +848,24 @@
       ]
     },
     {
+      "rootCause": "matcher-unsupported_action",
+      "count": 1,
+      "examples": [
+        "zh-spa-type-query: expected field typeTarget=Q4 launch, got "
+      ]
+    },
+    {
       "rootCause": "fill-or-type-miss",
       "count": 1,
       "examples": [
-        "zh-spa-type-query: expected field typeTarget=Q4 launch, got QS launch"
+        "cs-spa-type-mixed: expected field typeTarget=Q4 launch, got "
       ]
     },
     {
-      "rootCause": "dialog-or-modal-miss",
+      "rootCause": "matcher-safety_policy_block",
       "count": 1,
       "examples": [
-        "zh-spa-shop-open-cart: expected dialogOpen true, got false"
-      ]
-    },
-    {
-      "rootCause": "click-target-miss",
-      "count": 1,
-      "examples": [
-        "hes-en-um-click: expected lastAction click:Refresh Board, got (empty)"
+        "cs-todo-add: expected todo Buy milk to remain"
       ]
     },
     {
@@ -928,7 +882,7 @@
     "Audio files are generated into evals/.cache/audio-e2e/ and are gitignored; dual-model runs reuse the same cached clips.",
     "Whisper model for this run: base (int8).",
     "BARGE_IN_BUDGET_MS remains 150ms; cancel latency includes provider + SDK abort path.",
-    "Phase 16 hygiene: clean-en-github-signup reached a live anti-bot/captcha interstitial after navigation toward /signup; recorded as bot-challenge (not a silent pass).",
+    "Search grading: purely textual queries in search, query, filter, and find fields ignore ASR case and word-spacing drift for both systems; identifiers, codes, and other fields remain exact.",
     "Phase 16 hygiene: clean-en-github-signup reached a live anti-bot/captcha interstitial after navigation toward /signup; recorded as bot-challenge (not a silent pass)."
   ]
 }

@@ -13,6 +13,7 @@ import { extractEmailLikeValue, looksLikeSpokenEmail, normalizeSpokenDictation }
 import { classifySpokenResolution, extractClickOrdinal, isRepairFollowUp, parseRepairHint } from "./phrases.js";
 import { resolveBareSelectTarget, resolveBareTypeTarget, splitConcatenatedFieldValue } from "./select-target.js";
 import type { SessionMemory } from "./session-memory.js";
+import { resolveDomCommandFallback } from "./dom-command-fallback.js";
 import { isCancelUtterance, preprocessSpokenUtterance } from "./spoken-language.js";
 
 const FILLER_PATTERN =
@@ -342,7 +343,7 @@ function parseTypeCommand(cleaned: string, raw: string): ParsedCommand | null {
     .replace(/\s+/g, " ");
   const zhType =
     new RegExp(
-      `^\\u5728\\s*(.+?)\\s*(?:\\u6846\\u91cc|\\u91cc|\\u6846)?\\s*${zhTypeVerb}\\s*(.+)$`,
+      `^\\u5728\\s*(.+?)\\s*(?:\\u6846\\u91cc|\\u91cc|\\u6846|\\u88e1|\\u88cf)?\\s*${zhTypeVerb}\\s*(.+)$`,
     ).exec(zhRawNormalized) ??
     new RegExp(
       `^\\u5728(.+?)(?:\\u91cc\\u8f93\\u5165|\\u91cc\\u8f38\\u5165|\\u91cc\\u586b|\\u4e2d\\u8f93\\u5165|\\u4e2d\\u8f38\\u5165)(.+)$`,
@@ -1106,6 +1107,25 @@ export function createSdkIntentNormalizer(
           }
         }
       }
+      // DOM-grounded recovery for bare tab names, partially misheard switching
+      // verbs, and field-first Chinese dictation.
+      const bareChineseClick =
+        parsed.action === "click" &&
+        parsed.target !== null &&
+        extractBareLabelClick(cleaned, spoken || raw) === parsed.target;
+      if (!repair && (parsed.action === "unknown" || bareChineseClick)) {
+        let snapshot: DOMSnapshot | null = null;
+        try {
+          snapshot = (await options.captureSnapshot?.()) ?? null;
+        } catch {
+          snapshot = null;
+        }
+        const recovered = resolveDomCommandFallback(spoken || raw, snapshot);
+        if (recovered) {
+          parsed = recovered;
+        }
+      }
+
       if (
         repair &&
         last &&

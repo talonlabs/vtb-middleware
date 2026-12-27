@@ -1,4 +1,16 @@
 import type { AudioE2eCategory, AudioE2eTask } from "./types.js";
+import { buildAudioE2eExpansionTasks } from "./expansion-tasks.js";
+
+/**
+ * "baseline" is the historical 56-task real-audio suite (default, unchanged).
+ * "expansion" is the additive webpage-diversity cohort; "all" runs both.
+ */
+export const AUDIO_E2E_SUITES = ["baseline", "expansion", "all"] as const;
+export type AudioE2eSuite = (typeof AUDIO_E2E_SUITES)[number];
+
+export function isAudioE2eSuite(value: string): value is AudioE2eSuite {
+  return (AUDIO_E2E_SUITES as readonly string[]).includes(value);
+}
 
 const ZH_CLICK = "\u70b9\u51fb";
 const ZH_OPEN = "\u6253\u5f00";
@@ -732,8 +744,20 @@ export function buildAudioE2eTasks(): AudioE2eTask[] {
   return tasks;
 }
 
-export function selectAudioE2eTasks(options: { smoke?: boolean; limit?: number | null } = {}): AudioE2eTask[] {
-  let tasks = buildAudioE2eTasks();
+export function buildAudioE2eSuiteTasks(suite: AudioE2eSuite = "baseline"): AudioE2eTask[] {
+  if (suite === "expansion") {
+    return buildAudioE2eExpansionTasks();
+  }
+  if (suite === "all") {
+    return [...buildAudioE2eTasks(), ...buildAudioE2eExpansionTasks()];
+  }
+  return buildAudioE2eTasks();
+}
+
+export function selectAudioE2eTasks(
+  options: { smoke?: boolean; limit?: number | null; suite?: AudioE2eSuite } = {},
+): AudioE2eTask[] {
+  let tasks = buildAudioE2eSuiteTasks(options.suite ?? "baseline");
   if (options.smoke) {
     tasks = tasks.filter((task) => task.category === "clean-en" && task.target.kind === "spa").slice(0, 4);
   }
@@ -743,7 +767,9 @@ export function selectAudioE2eTasks(options: { smoke?: boolean; limit?: number |
   return tasks;
 }
 
-export function countAudioE2eTasksByCategory(): Record<AudioE2eCategory, number> {
+export function countAudioE2eTasksByCategory(
+  suite: AudioE2eSuite = "baseline",
+): Record<AudioE2eCategory, number> {
   const counts = Object.fromEntries(
     (
       [
@@ -757,7 +783,7 @@ export function countAudioE2eTasksByCategory(): Record<AudioE2eCategory, number>
       ] as const
     ).map((category) => [category, 0]),
   ) as Record<AudioE2eCategory, number>;
-  for (const task of buildAudioE2eTasks()) {
+  for (const task of buildAudioE2eSuiteTasks(suite)) {
     counts[task.category] += 1;
   }
   return counts;

@@ -46,9 +46,13 @@ npm run eval:audio-e2e -- --limit 8
 VTB_WHISPER_MODEL=base npm run eval:audio-e2e
 npm run eval:audio-e2e -- --whisper-model small
 npm -w @talonlabs/evals run eval:audio-e2e-model-compare
+npm run eval:audio-e2e -- --suite expansion --whisper-model small
+npm run eval:audio-e2e -- --list --suite expansion
 ```
 
 `eval:audio-e2e` is an opt-in real-audio suite (Phases 15–16). It synthesizes spoken WAV via `edge-tts` (fallback `espeak-ng`), transcribes through a local OpenAI-compatible `faster-whisper` server (`evals/scripts/local-whisper-server.py`), feeds 16 kHz PCM into `WhisperHttpAsrProvider` + `@talonlabs/sdk` `createStream()`, and grades against headless Chromium. It is excluded from `npm test`, `npm run check`, and GitHub Actions CI. Generated audio is cached under `evals/.cache/audio-e2e/` (gitignored). Whisper defaults to `base` / `int8`; select models with `VTB_WHISPER_MODEL` / `--whisper-model` and `VTB_WHISPER_COMPUTE` / `--whisper-compute`. Per-model reports write to `evals/reports/audio-e2e-whisper-<model>.md`; `eval:audio-e2e-model-compare` builds the Phase 16 base-vs-small table in `evals/reports/audio-e2e-compare.md`. Phase 16 eval hygiene accepts `dialogAction` as bare label or `click:dialog:<label>`, and records live anti-bot/captcha interstitials as `bot-challenge` without silent passes.
+
+Suite selection: `--suite baseline` (default) runs the historical 56-task real-audio suite unchanged. `--suite expansion` runs the additive 24-task webpage-diversity cohort in `src/audio-e2e/expansion-tasks.ts` (six SPA fixture archetypes the baseline never visits: travel booking, analytics dashboard, messaging inbox, developer docs/wiki, e-commerce returns, fintech payments) and writes `reports/audio-e2e-expansion-whisper-<model>.{md,json}`. `--suite all` runs both cohorts (80 tasks) and writes `reports/audio-e2e-all-whisper-<model>.{md,json}`.
 
 
 Flags:

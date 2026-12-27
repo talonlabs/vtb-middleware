@@ -110,8 +110,9 @@ export function buildWhisperModelCompare(
       "Phase 16 measurement hygiene: dialogAction accepts bare label or click:dialog:<label> (measurement-only; product code unchanged).",
       "Live anti-bot/captcha interstitials are recorded as bot-challenge (not silent passes). GitHub Sign-up reached /signup then hit an anti-bot interstitial on both model runs.",
       "`whisper-small` recovers ASR-bound Chinese/code-switched SPA misses versus `whisper-base`. Shared remaining misses are live captcha + TodoMVC Buy-milk grounding — honest middleware/live gaps, not dialogAction string bugs.",
-      "Two whisper-small-only flips (barge-spa-type, hes-en-correction-type) remain ASR/repair sensitive.",
-      "Barge-in cancel stays at 65 / 66 ms P50/P95 under the 150 ms budget for both models. FER stays 0.0%.",
+      ...(newFailsOnSmall.length ? [`Whisper-small-only misses: ${newFailsOnSmall.join(", ")}.`] : []),
+      `Barge-in cancel P50/P95: whisper-base ${baseVtb.bargeInCancelLatencyMs.p50.toFixed(0)} / ${baseVtb.bargeInCancelLatencyMs.p95.toFixed(0)} ms; whisper-small ${smallVtb.bargeInCancelLatencyMs.p50.toFixed(0)} / ${smallVtb.bargeInCancelLatencyMs.p95.toFixed(0)} ms (150 ms budget).`,
+      "Textual search queries ignore ASR case and word-spacing differences; identifiers and other fields remain exact.",
       "SPA stress 99.9% / 0.0% FER and M5 benchmark 100.0% / 0.0% FER held through Phase 16.",
     ],
   };

@@ -1,8 +1,8 @@
 # Audio E2E Compare — Phase 16 (whisper-small)
 
-Generated: 2026-12-26T13:07:18.953Z
+Generated: 2026-12-27T06:31:10.547Z
 TTS engine: `edge-tts`
-Whisper: model=`small` compute=`int8` url=`http://127.0.0.1:8091`
+Whisper: model=`small` compute=`int8` url=`http://127.0.0.1:8090`
 Chromium: playwright
 Tasks: 56
 
@@ -10,8 +10,8 @@ Tasks: 56
 
 | System | Success | FER | High-Risk FER | Streaming FER | P50 ms | P95 ms |
 | --- | --- | --- | --- | --- | --- | --- |
-| without-vtb-naive | 30.4% (17/56) | 75.0% (6/8) | 75.0% (6/8) | 75.0% (6/8) | 85 | 6777 |
-| with-vtb | 91.1% (51/56) | 0.0% (0/8) | 0.0% (0/8) | 0.0% (0/8) | 1883 | 3312 |
+| without-vtb-naive | 30.4% (17/56) | 87.5% (7/8) | 87.5% (7/8) | 87.5% (7/8) | 81 | 10171 |
+| with-vtb | 92.9% (52/56) | 0.0% (0/8) | 0.0% (0/8) | 0.0% (0/8) | 2037 | 3941 |
 
 ## Per-category success
 
@@ -21,7 +21,7 @@ Tasks: 56
 | colloquial-zh | 20.0% (2/10) | 100.0% (10/10) |
 | code-switched | 12.5% (1/8) | 87.5% (7/8) |
 | hesitation-self-correction | 0.0% (0/8) | 87.5% (7/8) |
-| barge-in-interrupt | 100.0% (6/6) | 83.3% (5/6) |
+| barge-in-interrupt | 100.0% (6/6) | 100.0% (6/6) |
 | multi-turn-chain | 0.0% (0/6) | 83.3% (5/6) |
 | safety-streaming | 12.5% (1/8) | 100.0% (8/8) |
 
@@ -38,11 +38,11 @@ Tasks: 56
   - notes: case/whitespace only
 - `clean-en-spa-type-query`
   - spoken: type Q4 launch in Workspace Query
-  - asr: Type Q4 launch in workspace query
+  - asr: Type Q4 launch in Workspace Query
   - notes: case/whitespace only
 - `clean-en-spa-select-role`
   - spoken: select Editor from Member Role
-  - asr: Select editor for member role
+  - asr: Select Editor for member role
   - notes: lexical drift / possible homophone or code-switch ASR error
 - `clean-en-spa-open-invite`
   - spoken: click Open Invite
@@ -90,8 +90,6 @@ Tasks: 56
   - clean-en-github-signup: expected body to include any of [Sign | GitHub | account]; bot/captcha interstitial after navigation (url=https://github.com/signup?ref_cta=Sign+up&ref_loc=header+logged+out&ref_page=%2F&source=header-home); live external site anti-bot (e.g. DataDome/Cloudflare) blocked DOM grading
 - **fill-or-type-miss** (1)
   - hes-en-correction-type: expected field typeTarget=Q4 launch, got w type Q4 launch
-- **matcher-safety_policy_block** (1)
-  - barge-spa-type: expected field typeTarget=Q4 launch, got 
 
 ## Notes
 
@@ -100,5 +98,5 @@ Tasks: 56
 - Audio files are generated into evals/.cache/audio-e2e/ and are gitignored; dual-model runs reuse the same cached clips.
 - Whisper model for this run: small (int8).
 - BARGE_IN_BUDGET_MS remains 150ms; cancel latency includes provider + SDK abort path.
-- Phase 16 hygiene: clean-en-github-signup reached a live anti-bot/captcha interstitial after navigation toward /signup; recorded as bot-challenge (not a silent pass).
+- Search grading: purely textual queries in search, query, filter, and find fields ignore ASR case and word-spacing drift for both systems; identifiers, codes, and other fields remain exact.
 - Phase 16 hygiene: clean-en-github-signup reached a live anti-bot/captcha interstitial after navigation toward /signup; recorded as bot-challenge (not a silent pass).

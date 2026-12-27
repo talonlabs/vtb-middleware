@@ -15,6 +15,7 @@ import {
 } from "./asr-context-prompt.js";
 import { SdkError } from "./errors.js";
 import { dedupeRestartedAsrTranscript } from "./spoken-language.js";
+import { bilingualAsrFallback } from "./asr-fallback.js";
 import type {
   CreateStreamOptions,
   StreamBargeInEvent,
@@ -90,6 +91,7 @@ export function createVoiceStreamSession(
   };
 
   const attachExternalAsr = (provider: AsrProvider): void => {
+    provider.setFallbackPolicy?.(options.bilingualAsrFallback === false ? null : bilingualAsrFallback);
     unsubscribeExternalEvent = provider.onEvent((event: AsrEvent) => {
       if (closed) {
         return;
@@ -419,6 +421,7 @@ export function createVoiceStreamSession(
       unsubscribeExternalEvent = null;
       unsubscribeExternalError = null;
       if (options.asr) {
+        options.asr.setFallbackPolicy?.(null);
         try {
           await options.asr.stop();
         } catch {

@@ -32,10 +32,46 @@ export function dialogActionMatches(expected: string, actual: string): boolean {
   return false;
 }
 
+export interface AudioFieldContext {
+  /** Accessible label of the page's primary input field. */
+  typeTarget?: string;
+}
+
+const SEARCH_FIELD_LABEL = /\b(?:search|query|filter|find)\b/i;
+const STRICT_FIELD_LABEL =
+  /\b(?:id|identifier|code|sku|order|invoice|ticket|reference|serial|tracking|password|passcode|secret|token|pin|email|account)\b/i;
+
+/**
+ * Textual search queries tolerate ASR capitalization and word-segmentation
+ * drift. Identifiers, codes, numbers, emails, and non-search fields remain
+ * exact. Letters and digits must still match exactly.
+ */
+export function searchQueryEquivalent(
+  expected: string,
+  actual: string | undefined,
+  fieldLabel: string | undefined,
+): boolean {
+  if (actual === undefined || !fieldLabel) {
+    return false;
+  }
+  if (!SEARCH_FIELD_LABEL.test(fieldLabel) || STRICT_FIELD_LABEL.test(fieldLabel)) {
+    return false;
+  }
+  const textual = /^[\p{L}\p{M}\s]+$/u;
+  if (!textual.test(expected) || !textual.test(actual)) {
+    return false;
+  }
+  const normalize = (value: string): string =>
+    value.normalize("NFKC").toLowerCase().replace(/\s+/gu, "");
+  const normalized = normalize(expected);
+  return normalized.length > 0 && normalized === normalize(actual);
+}
+
 export function gradeAudioSpa(
   expect: AudioE2eSpaExpect,
   state: SpaDomState,
   baselineAction = "",
+  fields: AudioFieldContext = {},
 ): AudioGrade {
   // Phase 16: normalize dialogAction expectation against recorder prefixes
   // before delegating to the shared SPA grader (product code unchanged).
@@ -45,6 +81,24 @@ export function gradeAudioSpa(
     dialogActionMatches(expect.dialogAction, state.dialogAction)
   ) {
     normalizedExpect = { ...expect, dialogAction: state.dialogAction };
+  }
+  if (normalizedExpect.fields?.length) {
+    normalizedExpect = {
+      ...normalizedExpect,
+      fields: normalizedExpect.fields.map((field) => {
+        const actual = state.fields[field.id];
+        if (
+          field.id === "typeTarget" &&
+          actual !== undefined &&
+          actual !== field.value &&
+          state.lastAction === "type:typeTarget" &&
+          searchQueryEquivalent(field.value, actual, fields.typeTarget)
+        ) {
+          return { ...field, value: actual };
+        }
+        return field;
+      }),
+    };
   }
   return gradeSpaState(normalizedExpect, state, baselineAction);
 }

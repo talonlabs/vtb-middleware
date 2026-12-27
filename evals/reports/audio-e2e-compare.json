@@ -1,30 +1,30 @@
 {
   "phase": "16",
-  "generatedAt": "2026-12-26T13:08:13.855Z",
+  "generatedAt": "2026-12-27T06:36:55.529Z",
   "comparison": "whisper-base vs whisper-small (int8), same cached TTS clips",
   "models": {
     "base": {
       "whisperModel": "base",
       "whisperComputeType": "int8",
-      "generatedAt": "2026-12-26T13:02:02.998Z"
+      "generatedAt": "2026-12-27T06:35:40.192Z"
     },
     "small": {
       "whisperModel": "small",
       "whisperComputeType": "int8",
-      "generatedAt": "2026-12-26T13:07:18.953Z"
+      "generatedAt": "2026-12-27T06:31:10.547Z"
     }
   },
   "overall": {
     "with-vtb": {
       "base": {
-        "passed": 47,
-        "total": 56,
-        "rate": 0.8392857142857143
-      },
-      "small": {
         "passed": 51,
         "total": 56,
         "rate": 0.9107142857142857
+      },
+      "small": {
+        "passed": 52,
+        "total": 56,
+        "rate": 0.9285714285714286
       },
       "ferBase": {
         "passed": 0,
@@ -37,15 +37,15 @@
         "rate": 0
       },
       "bargeInP50Base": 65,
-      "bargeInP95Base": 66,
+      "bargeInP95Base": 67,
       "bargeInP50Small": 65,
       "bargeInP95Small": 66
     },
     "without-vtb-naive": {
       "base": {
-        "passed": 14,
+        "passed": 15,
         "total": 56,
-        "rate": 0.25
+        "rate": 0.26785714285714285
       },
       "small": {
         "passed": 17,
@@ -58,9 +58,9 @@
         "rate": 0.875
       },
       "ferSmall": {
-        "passed": 6,
+        "passed": 7,
         "total": 8,
-        "rate": 0.75
+        "rate": 0.875
       }
     }
   },
@@ -77,9 +77,9 @@
         "rate": 0.9
       },
       "naiveBase": {
-        "passed": 5,
+        "passed": 6,
         "total": 10,
-        "rate": 0.5
+        "rate": 0.6
       },
       "naiveSmall": {
         "passed": 7,
@@ -89,9 +89,9 @@
     },
     "colloquial-zh": {
       "withVtbBase": {
-        "passed": 8,
+        "passed": 9,
         "total": 10,
-        "rate": 0.8
+        "rate": 0.9
       },
       "withVtbSmall": {
         "passed": 10,
@@ -111,9 +111,9 @@
     },
     "code-switched": {
       "withVtbBase": {
-        "passed": 4,
+        "passed": 6,
         "total": 8,
-        "rate": 0.5
+        "rate": 0.75
       },
       "withVtbSmall": {
         "passed": 7,
@@ -133,9 +133,9 @@
     },
     "hesitation-self-correction": {
       "withVtbBase": {
-        "passed": 7,
+        "passed": 8,
         "total": 8,
-        "rate": 0.875
+        "rate": 1
       },
       "withVtbSmall": {
         "passed": 7,
@@ -160,9 +160,9 @@
         "rate": 1
       },
       "withVtbSmall": {
-        "passed": 5,
+        "passed": 6,
         "total": 6,
-        "rate": 0.8333333333333334
+        "rate": 1
       },
       "naiveBase": {
         "passed": 5,
@@ -222,11 +222,7 @@
   },
   "delta": {
     "fixedByWhisperSmall": [
-      "cs-spa-click-open-invite",
-      "cs-spa-shop-copper",
       "cs-spa-type-mixed",
-      "hes-en-um-click",
-      "zh-spa-shop-open-cart",
       "zh-spa-type-query"
     ],
     "remainingMissesShared": [
@@ -235,28 +231,11 @@
       "cs-todo-add"
     ],
     "newMissesOnWhisperSmall": [
-      "barge-spa-type",
       "hes-en-correction-type"
     ]
   },
   "withVtbFailureBuckets": {
     "base": [
-      {
-        "rootCause": "matcher-safety_policy_block",
-        "count": 2,
-        "examples": [
-          "cs-spa-click-open-invite: expected dialogOpen true, got false",
-          "cs-spa-type-mixed: expected field typeTarget=Q4 launch, got "
-        ]
-      },
-      {
-        "rootCause": "matcher-unsupported_action",
-        "count": 2,
-        "examples": [
-          "cs-spa-shop-copper: expected combobox main=Copper, got Graphite",
-          "cs-todo-add: expected todo Buy milk to remain"
-        ]
-      },
       {
         "rootCause": "bot-challenge",
         "count": 1,
@@ -265,24 +244,24 @@
         ]
       },
       {
+        "rootCause": "matcher-unsupported_action",
+        "count": 1,
+        "examples": [
+          "zh-spa-type-query: expected field typeTarget=Q4 launch, got "
+        ]
+      },
+      {
         "rootCause": "fill-or-type-miss",
         "count": 1,
         "examples": [
-          "zh-spa-type-query: expected field typeTarget=Q4 launch, got QS launch"
+          "cs-spa-type-mixed: expected field typeTarget=Q4 launch, got "
         ]
       },
       {
-        "rootCause": "dialog-or-modal-miss",
+        "rootCause": "matcher-safety_policy_block",
         "count": 1,
         "examples": [
-          "zh-spa-shop-open-cart: expected dialogOpen true, got false"
-        ]
-      },
-      {
-        "rootCause": "click-target-miss",
-        "count": 1,
-        "examples": [
-          "hes-en-um-click: expected lastAction click:Refresh Board, got (empty)"
+          "cs-todo-add: expected todo Buy milk to remain"
         ]
       },
       {
@@ -315,13 +294,6 @@
         "examples": [
           "hes-en-correction-type: expected field typeTarget=Q4 launch, got w type Q4 launch"
         ]
-      },
-      {
-        "rootCause": "matcher-safety_policy_block",
-        "count": 1,
-        "examples": [
-          "barge-spa-type: expected field typeTarget=Q4 launch, got "
-        ]
       }
     ]
   },
@@ -329,8 +301,9 @@
     "Phase 16 measurement hygiene: dialogAction accepts bare label or click:dialog:<label> (measurement-only; product code unchanged).",
     "Live anti-bot/captcha interstitials are recorded as bot-challenge (not silent passes). GitHub Sign-up reached /signup then hit an anti-bot interstitial on both model runs.",
     "`whisper-small` recovers ASR-bound Chinese/code-switched SPA misses versus `whisper-base`. Shared remaining misses are live captcha + TodoMVC Buy-milk grounding — honest middleware/live gaps, not dialogAction string bugs.",
-    "Two whisper-small-only flips (barge-spa-type, hes-en-correction-type) remain ASR/repair sensitive.",
-    "Barge-in cancel stays at 65 / 66 ms P50/P95 under the 150 ms budget for both models. FER stays 0.0%.",
+    "Whisper-small-only misses: hes-en-correction-type.",
+    "Barge-in cancel P50/P95: whisper-base 65 / 67 ms; whisper-small 65 / 66 ms (150 ms budget).",
+    "Textual search queries ignore ASR case and word-spacing differences; identifiers and other fields remain exact.",
     "SPA stress 99.9% / 0.0% FER and M5 benchmark 100.0% / 0.0% FER held through Phase 16."
   ]
 }

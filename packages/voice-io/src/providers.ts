@@ -21,6 +21,16 @@ export interface AsrContextUpdate {
   language?: string | null;
 }
 
+/**
+ * Selects an alternative decoding language for a final transcript, and decides
+ * whether the alternative transcript should replace the original one.
+ */
+export interface AsrFallbackPolicy {
+  languageFor(transcript: string, configuredLanguage?: string): string | null;
+  accept(original: string, alternative: string): boolean;
+  promptFor?(primaryPrompt: string | undefined, language: string): string | undefined;
+}
+
 export interface AsrProvider {
   readonly id: string;
   start(): Promise<void>;
@@ -38,6 +48,8 @@ export interface AsrProvider {
   setContextPrompt?(prompt: string): void;
   /** Optional: update prompt and/or language hint for subsequent transcriptions. */
   updateContext?(ctx: AsrContextUpdate): void;
+  /** Optional: retry unrecognized final transcripts in another supported language. */
+  setFallbackPolicy?(policy: AsrFallbackPolicy | null): void;
 }
 
 export interface TtsSpeakMeta {

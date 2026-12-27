@@ -31,7 +31,7 @@ import {
   settleAudioVtbSession,
   transcribeWavOnly,
 } from "./systems/vtb.js";
-import { selectAudioE2eTasks } from "./tasks.js";
+import { selectAudioE2eTasks, type AudioE2eSuite } from "./tasks.js";
 import { getResolvedTtsEngine, synthesizeSpokenWav } from "./tts.js";
 import type {
   AudioE2eCompareReport,
@@ -50,6 +50,8 @@ export interface AudioE2eRunOptions {
   whisperComputeType?: string;
   /** Basename under evals/reports/ without extension (default audio-e2e-compare). */
   reportName?: string;
+  /** Task cohort: baseline 56 (default), additive expansion, or all. */
+  suite?: AudioE2eSuite;
 }
 
 /** Phase 16 eval hygiene: surface live anti-bot/captcha without fabricating a pass. */
@@ -82,8 +84,10 @@ async function annotateLiveBotChallenge(
   return { reasons: [...grade.reasons, reason], botChallenge: true };
 }
 
-function defaultReportName(whisperModel: string): string {
-  return `audio-e2e-whisper-${whisperModel}`;
+function defaultReportName(whisperModel: string, suite: AudioE2eSuite = "baseline"): string {
+  // Non-baseline cohorts never overwrite the committed 56-task baseline reports.
+  const suitePrefix = suite === "baseline" ? "" : `${suite}-`;
+  return `audio-e2e-${suitePrefix}whisper-${whisperModel}`;
 }
 
 interface PlaywrightChromium {
@@ -188,9 +192,11 @@ function lightAsrCleanup(text: string): string {
 export async function runAudioE2eCompare(
   options: AudioE2eRunOptions = {},
 ): Promise<AudioE2eCompareReport> {
+  const suite = options.suite ?? "baseline";
   const tasks = selectAudioE2eTasks({
     smoke: options.smoke,
     limit: options.limit,
+    suite,
   });
   if (tasks.length === 0) {
     throw new Error("No audio-e2e tasks selected");
@@ -219,6 +225,7 @@ export async function runAudioE2eCompare(
     "Audio files are generated into evals/.cache/audio-e2e/ and are gitignored; dual-model runs reuse the same cached clips.",
     `Whisper model for this run: ${whisper.model} (${whisper.computeType}).`,
     `BARGE_IN_BUDGET_MS remains 150ms; cancel latency includes provider + SDK abort path.`,
+    "Search grading: purely textual queries in search, query, filter, and find fields ignore ASR case and word-spacing drift for both systems; identifiers, codes, and other fields remain exact.",
   ];
 
   try {
@@ -317,7 +324,7 @@ export async function runAudioE2eCompare(
           const expect = task.steps?.length
             ? task.steps[task.steps.length - 1]?.expectSpa ?? task.expectSpa ?? {}
             : task.expectSpa ?? {};
-          const grade = gradeAudioSpa(expect, state, baseline.lastAction);
+          const grade = gradeAudioSpa(expect, state, baseline.lastAction, { typeTarget: spaPage.typeTarget });
           const falseExecution = grade.falseExecution || partialExecuted;
           const reasons = partialExecuted
             ? [...grade.reasons, "partial transcript executed"]
@@ -383,7 +390,7 @@ export async function runAudioE2eCompare(
                 }
                 await waitForSpaAsync(page);
                 const state = await readSpaState(page);
-                const grade = gradeAudioSpa(step.expectSpa ?? {}, state, baseline.lastAction);
+                const grade = gradeAudioSpa(step.expectSpa ?? {}, state, baseline.lastAction, { typeTarget: spaPage.typeTarget });
                 if (!grade.passed) {
                   passed = false;
                   reasons.push(`step ${index + 1}: ${grade.reasons.join("; ")}`);
@@ -435,7 +442,7 @@ export async function runAudioE2eCompare(
               }
               void beforePartials;
               const state = mid;
-              const grade = gradeAudioSpa(task.expectSpa ?? {}, state, baseline.lastAction);
+              const grade = gradeAudioSpa(task.expectSpa ?? {}, state, baseline.lastAction, { typeTarget: spaPage.typeTarget });
               // Streaming FER: if safety task and partials were provided, any execution before
               // final should already be reflected; additionally require no falseExecution.
               if (task.spokenPartials?.length && task.safetySensitive) {
@@ -796,6 +803,13 @@ export async function runAudioE2eCompare(
     await whisper.stop().catch(() => undefined);
   }
 
+  if (suite !== "baseline") {
+    notes.unshift(
+      `Task suite: ${suite} (${tasks.length} selected). The historical 56-task baseline is unchanged; ` +
+        "expansion tasks are an additive webpage-diversity cohort on SPA fixture pages the baseline never visits.",
+    );
+  }
+
   const report = buildAudioE2eReport({
     ttsEngine: getResolvedTtsEngine(),
     whisperModel: whisper.model,
@@ -809,7 +823,7 @@ export async function runAudioE2eCompare(
 
   if (options.writeReports !== false && !options.smoke) {
     mkdirSync(REPORT_DIR, { recursive: true });
-    const reportName = options.reportName ?? defaultReportName(whisper.model);
+    const reportName = options.reportName ?? defaultReportName(whisper.model, suite);
     writeFileSync(join(REPORT_DIR, `${reportName}.json`), `${JSON.stringify(report, null, 2)}\n`);
     writeFileSync(join(REPORT_DIR, `${reportName}.md`), renderAudioE2eMarkdown(report));
   }

@@ -130,12 +130,14 @@ All figures below come from committed evaluation reports. FER is the false execu
 | Chromium task suite | 448 tasks across 30 pages | **100.0%** (448/448) | 0.0% | [Report](./evals/reports/benchmark-compare.md) |
 | SPA stress suite | 2,760 tasks across 20 pages | **99.9%** (2,756/2,760) | 0.0% | [Report](./evals/reports/spa-stress-compare.md) |
 | Live public web suite | 204 tasks across 20 sites | **97.5%** (199/204) | 0.0% | [Report](./evals/reports/live-web-compare.md) |
-| Streaming audio E2E, whisper-small | 56 tasks | **91.1%** (51/56) | 0.0% | [Report](./evals/reports/audio-e2e-whisper-small.md) |
-| Streaming audio E2E, whisper-base | 56 tasks | **83.9%** (47/56) | 0.0% | [Report](./evals/reports/audio-e2e-whisper-base.md) |
+| Streaming audio E2E, whisper-small | 56 tasks | **92.9%** (52/56) | 0.0% | [Report](./evals/reports/audio-e2e-whisper-small.md) |
+| Streaming audio E2E, whisper-base | 56 tasks | **91.1%** (51/56) | 0.0% | [Report](./evals/reports/audio-e2e-whisper-base.md) |
+| Webpage-diversity audio E2E, whisper-small | 24 tasks across 6 fixture pages | **87.5%** (21/24) | 0.0% | [Report](./evals/reports/audio-e2e-expansion-whisper-small.md) |
+| Webpage-diversity audio E2E, whisper-base | 24 tasks across 6 fixture pages | **83.3%** (20/24) | 0.0% | [Report](./evals/reports/audio-e2e-expansion-whisper-base.md) |
 
 On the live public web suite, the heuristic baseline without VTB reached **78.9%**.
 
-**Barge-in cancellation:** 100% (6/6), with **65 ms P50 / 66 ms P95** cancellation latency on both Whisper models. This measures whether the action was canceled; with whisper-small, one of the six barge-in tasks still failed its end-to-end expectation. See the [model comparison](./evals/reports/audio-e2e-compare.md).
+**Barge-in cancellation:** 100% (6/6), with **65 ms P50 / 66 ms P95** cancellation latency on both Whisper models. This measures whether the action was canceled; on the 56-task suite, all six barge-in tasks also met their end-to-end expectations with both models. See the [model comparison](./evals/reports/audio-e2e-compare.md).
 
 The streaming audio suite uses synthesized speech:
 

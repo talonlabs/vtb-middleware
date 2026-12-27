@@ -1,5 +1,5 @@
 import { completeLanguageDetection, normalizeTranscript } from "./language.js";
-import type { AsrEvent, AsrProvider } from "./providers.js";
+import type { AsrEvent, AsrFallbackPolicy, AsrProvider } from "./providers.js";
 import type {
   AsrAudioChunk,
   AsrTranscriptEvent,
@@ -82,6 +82,7 @@ export class WhisperHttpAsrProvider implements AsrProvider, StreamingAsrProvider
   private readonly model: string;
   private language: string | undefined;
   private prompt: string | undefined;
+  private fallbackPolicy: AsrFallbackPolicy | null = null;
   private readonly sampleRate: number;
   private readonly speechEnergyThreshold: number;
   private readonly silenceEndpointMs: number;
@@ -167,6 +168,10 @@ export class WhisperHttpAsrProvider implements AsrProvider, StreamingAsrProvider
 
   keepAlive(): void {
     // HTTP Whisper has no keep-alive control frame.
+  }
+
+  setFallbackPolicy(policy: AsrFallbackPolicy | null): void {
+    this.fallbackPolicy = policy;
   }
 
   setContextPrompt(prompt: string): void {
@@ -285,6 +290,7 @@ export class WhisperHttpAsrProvider implements AsrProvider, StreamingAsrProvider
       model: this.model,
       language: this.language,
       prompt: this.prompt,
+      fallbackPolicy: this.fallbackPolicy,
       apiKey: this.apiKey,
       fetchImpl: this.fetchImpl,
     };
@@ -660,9 +666,57 @@ class WhisperAsrSession implements StreamingAsrSession {
         );
       }
 
-      const payload = await parseTranscriptionResponse(response);
+      let payload = await parseTranscriptionResponse(response);
       if (this.closed || this.signal.aborted || generation !== this.generation) {
         return;
+      }
+      const policy = this.provider._config.fallbackPolicy;
+      if (kind === "final" && policy) {
+        const fallbackLanguage = policy.languageFor(
+          payload.text.trim(),
+          this.provider._config.language,
+        );
+        if (fallbackLanguage) {
+          try {
+            const retryForm = new FormData();
+            retryForm.append("file", blob, "utterance.wav");
+            retryForm.append("model", this.provider._config.model);
+            retryForm.append("response_format", "json");
+            if (this.provider._config.prompt) {
+              retryForm.append("prompt", this.provider._config.prompt);
+            }
+            if (fallbackLanguage !== "auto") {
+              retryForm.set("language", fallbackLanguage);
+            }
+            const fallbackPrompt = policy.promptFor?.(this.provider._config.prompt, fallbackLanguage);
+            if (fallbackPrompt) {
+              retryForm.set("prompt", fallbackPrompt);
+            }
+            const retry = await this.provider._config.fetchImpl(transcriptionUrl, {
+              method: "POST",
+              headers,
+              body: retryForm,
+              signal: abort.signal,
+            });
+            if (this.closed || this.signal.aborted || generation !== this.generation) {
+              return;
+            }
+            if (retry.ok) {
+              const alternative = await parseTranscriptionResponse(retry);
+              if (
+                alternative.text.trim() &&
+                policy.accept(payload.text.trim(), alternative.text.trim())
+              ) {
+                payload = alternative;
+              }
+            }
+          } catch {
+            // The original transcript remains usable if the optional retry fails.
+          }
+          if (this.closed || this.signal.aborted || generation !== this.generation) {
+            return;
+          }
+        }
       }
       this.provider.emitTranscript(kind, payload.text, payload.confidence);
     } catch (error) {

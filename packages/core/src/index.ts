@@ -17,6 +17,7 @@ export {
   type HighRiskClassification,
 } from "./risk.js";
 export { toAdapterAction, isAdapterActionVerb } from "./action-mapping.js";
+export { groundTypedValue } from "./typed-value-grounding.js";
 export { redactUtterance, buildTelemetryEvent } from "./telemetry.js";
 export {
   DEFAULT_RUNTIME_TIMEOUTS,

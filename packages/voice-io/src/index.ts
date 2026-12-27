@@ -54,6 +54,7 @@ export {
 } from "./whisper-http-asr-provider.js";
 export type {
   AsrContextUpdate,
+  AsrFallbackPolicy,
   AsrEvent,
   AsrEventType,
   AsrProvider,
