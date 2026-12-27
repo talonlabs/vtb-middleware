@@ -144,7 +144,7 @@ export const IntentIRSchema = z
     utteranceId: z.string().min(1),
     action: ActionVerbSchema,
     target: TargetDescriptorSchema.nullable(),
-    parameters: z.record(z.union([z.string(), z.number(), z.boolean(), z.null()])),
+    parameters: z.record(z.string(), z.union([z.string(), z.number(), z.boolean(), z.null()])),
     language: LanguageMetadataSchema,
     safety: z
       .object({
@@ -219,7 +219,7 @@ export const InteractiveElementSchema = z
     accessibleName: z.string(),
     text: z.string(),
     tagName: z.string().min(1),
-    attributes: z.record(z.string()),
+    attributes: z.record(z.string(), z.string()),
     boundingBox: BoundingBoxSchema,
     visible: z.boolean(),
     enabled: z.boolean(),

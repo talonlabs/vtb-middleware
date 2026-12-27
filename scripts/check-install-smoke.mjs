@@ -28,7 +28,7 @@ const PUBLIC_PACKAGES = [
   "@talonlabs/sdk",
 ];
 
-const THIRD_PARTY_PACKAGES = ["zod", "zod-to-json-schema"];
+const THIRD_PARTY_PACKAGES = ["zod"];
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const workDir = mkdtempSync(join(tmpdir(), "vtb-install-smoke-"));

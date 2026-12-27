@@ -31,6 +31,9 @@
         },
         "attributes": {
           "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
           "additionalProperties": {
             "type": "string"
           }
@@ -92,7 +95,8 @@
             },
             "duplicateCount": {
               "type": "integer",
-              "minimum": 0
+              "minimum": 0,
+              "maximum": 9007199254740991
             },
             "sharedAccessibleName": {
               "type": [

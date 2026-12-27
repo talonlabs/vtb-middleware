@@ -69,7 +69,8 @@
                 },
                 "ordinal": {
                   "type": "integer",
-                  "exclusiveMinimum": 0
+                  "exclusiveMinimum": 0,
+                  "maximum": 9007199254740991
                 },
                 "spatialHint": {
                   "type": "string",
@@ -101,6 +102,9 @@
         },
         "parameters": {
           "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
           "additionalProperties": {
             "type": [
               "string",
@@ -122,6 +126,7 @@
               ]
             },
             "detectedLanguages": {
+              "minItems": 1,
               "type": "array",
               "items": {
                 "type": "string",
@@ -129,8 +134,7 @@
                   "en",
                   "zh"
                 ]
-              },
-              "minItems": 1
+              }
             },
             "codeSwitching": {
               "type": "boolean"

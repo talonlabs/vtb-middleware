@@ -1,4 +1,4 @@
-import { zodToJsonSchema } from "zod-to-json-schema";
+import { z } from "zod";
 import {
   ActionResultSchema,
   ConfidenceEnvelopeSchema,
@@ -25,14 +25,17 @@ export const JSON_SCHEMA_EXPORTS = {
 export function exportJsonSchemas(): Record<string, unknown> {
   const documents: Record<string, unknown> = {};
   for (const [name, schema] of Object.entries(JSON_SCHEMA_EXPORTS)) {
+    const { $schema, ...definition } = z.toJSONSchema(schema, {
+      target: "draft-7",
+      reused: "inline",
+    });
     documents[name] = {
       $id: `https://voice-to-browser.local/schemas/${SCHEMA_VERSION}/${name}.json`,
       title: name,
       schemaVersion: SCHEMA_VERSION,
-      ...zodToJsonSchema(schema, {
-        name,
-        $refStrategy: "none",
-      }),
+      $ref: `#/definitions/${name}`,
+      definitions: { [name]: definition },
+      $schema,
     };
   }
   return documents;
