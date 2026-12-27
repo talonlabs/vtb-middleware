@@ -1,82 +1,47 @@
-# Voice-to-Browser Middleware
+<div align="center">
 
-Voice-to-Browser is an SDK and middleware monorepo. It turns spoken commands into confidence-gated browser actions:
+<sub><a href="https://github.com/talonlabs"><b>TALON LABS</b></a></sub>
 
-`voice in -> intent normalization -> confidence-gated element matching -> extensible browser adapters -> result feedback`
+<h1>Voice-to-Browser Middleware</h1>
 
-This repository is an SDK. It is not a hosted web application.
+<p><b>Turn spoken English and Chinese commands into confidence-gated browser actions with one TypeScript SDK.</b></p>
 
-The public entrypoint is `@talonlabs/sdk`. `createVoiceBrowser()` wraps the open-source runtime, matcher, bilingual normalizer, confirmation gate, and adapter SPI behind one session API. Milestone M3 adds `createStream()` for partial ASR, final turns, and barge-in. Milestone M4 adds streaming `DeepgramAsrProvider` and `HttpTtsProvider` adapters, publish-ready `v0.1.0` metadata for the 10 public `@talonlabs/*` packages, and an isolated tarball consumer smoke test. Milestone M5 closes the Phase 11A Chromium benchmark gaps with general SDK, core, and matcher fixes. Milestone M6 starts with the Phase 12A complex SPA and paraphrase stress baseline. Milestones M8–M9 extend live-website and real-audio E2E coverage; Phase 15C keeps general matcher/self-correction upgrades for real-audio ASR drift while rejecting benchmark-overfit Whisper rewrites and silent `type` Enter commits. Phase 16 adds whisper-base vs whisper-small real-audio comparison, measurement hygiene for dialogAction / live captcha reporting, and draft [docs/RELEASE_NOTES_v0.1.0.md](./docs/RELEASE_NOTES_v0.1.0.md). Phase 17 rebrands the npm scope to `@talonlabs/*` under [`talonlabs/vtb-middleware`](https://github.com/talonlabs/vtb-middleware). See [CHANGELOG.md](./CHANGELOG.md) and [docs/RELEASE.md](./docs/RELEASE.md).
+<p>
+  <a href="https://github.com/talonlabs/vtb-middleware/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/talonlabs/vtb-middleware/ci.yml?branch=main&amp;style=flat-square&amp;label=CI&amp;labelColor=24292f"></a>
+  <a href="./LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-57606a?style=flat-square&amp;labelColor=24292f"></a>
+  <img alt="TypeScript" src="https://img.shields.io/badge/language-TypeScript-57606a?style=flat-square&amp;labelColor=24292f">
+  <img alt="Node.js &gt;= 20" src="https://img.shields.io/badge/Node.js-%3E%3D%2020-57606a?style=flat-square&amp;labelColor=24292f">
+</p>
 
-## Repository layout
+<p>
+  <a href="#quickstart">Quickstart</a> &nbsp;|&nbsp;
+  <a href="#architecture">Architecture</a> &nbsp;|&nbsp;
+  <a href="#benchmarks">Benchmarks</a> &nbsp;|&nbsp;
+  <a href="#documentation">Documentation</a>
+</p>
 
-This public repository contains the open-source SDK, adapters, evals, tools, examples, and tests. Packages under `packages/` only depend on other published `@talonlabs/*` contracts.
+</div>
 
-`npm run check:boundary` guards against accidental closed-source imports. The same check runs in `npm test` and `npm run check`.
+Voice-to-Browser (VTB) is an open-source SDK you embed in your own application. It connects streaming speech recognition to Playwright, Chrome DevTools Protocol, or Agent Browser, and decides whether each command should execute, wait for confirmation, or be rejected.
 
-## Workspace layout
-
-```
-packages/protocol                 Frozen contracts (schemaVersion 1.0.0)
-packages/core                     Pipeline coordinator and VoiceBrowserRuntime
-packages/sdk                      High-level createVoiceBrowser facade
-packages/dom-extractor            Accessibility snapshot extraction
-packages/matcher                  Confidence-gated bilingual matcher
-packages/adapter-spi              BrowserAdapter SPI, mock, conformance suite
-packages/adapter-playwright       Playwright BrowserAdapter
-packages/adapter-agent-browser    Agent Browser BrowserAdapter
-packages/adapter-cdp              CDP Direct BrowserAdapter
-packages/voice-io                 Voice input and barge-in
-packages/feedback                 Spoken and structured result feedback
-tools/synth-gen                   Synthetic cold-start generator
-evals                             Black-box evaluation harness
-examples/quickstart               Runnable @talonlabs/sdk quickstart (mock by default)
-examples/streaming-voice          Runnable streaming ASR/TTS createStream example
-examples/e2e-runner               Local bilingual end-to-end runner
-```
-
-See [OWNERSHIP.md](./OWNERSHIP.md) for the Bot A-F directory matrix, [ARCHITECTURE.md](./ARCHITECTURE.md) for the pipeline, [ROADMAP.md](./ROADMAP.md) for phase gates, and [LICENSE](./LICENSE) for the MIT license.
-
-## Requirements
-
-- Node.js 20 or newer
-- npm 10 or newer
-
-## Local development
-
-```bash
-npm install
-npm run typecheck
-npm test
-npm run check
-```
-
-Useful package commands:
-
-```bash
-npm run check:boundary
-npm run check:language
-npm run check:pack
-npm run check:install-smoke
-npm run export:schemas
-npm run quickstart
-```
-
-`npm test` runs the import-boundary check, the English-only language check, protocol contract tests, adapter conformance tests, SDK tests, and the negative boundary fixture that proves closed-source imports are caught.
-
-`npm run check:pack` builds every public `@talonlabs/*` package and inspects `npm pack --dry-run` output. Each tarball must include compiled JavaScript and declaration entrypoints, and it must not include closed-source files, tests, or temporary build clutter.
-
-`npm run check:install-smoke` packs the public tarballs, installs them into a fresh Node ESM project outside this monorepo, and runs a plain `node` consumer. That consumer imports `@talonlabs/sdk` and `@talonlabs/voice-io`, then exercises `createVoiceBrowser()`, bilingual `speak()`, streaming partials and finals, provider constructors, and Delete cancel/confirm.
-
-`@talonlabs/dom-extractor` remains private in v0.1.0 because no public adapter depends on it.
+| Bilingual streaming | Fail-closed matching | Swappable browser adapters |
+| --- | --- | --- |
+| Process partial and final transcripts in English, Chinese, or a mix of both. Partial transcripts never execute actions, and barge-in aborts in-flight work. | Execute only when a single target meets the confidence threshold. Duplicate accessible names fail closed, and high-risk actions require explicit confirmation. | Use one session API across Playwright, CDP, and Agent Browser, or implement a custom `BrowserAdapter` and verify it with the conformance suite. |
 
 ## Quickstart
 
+Requires Node.js >= 20 and npm >= 10. The `@talonlabs/*` v0.1.0 packages are **not yet published to npm**; run from a source checkout for now.
+
 ```bash
-npx tsx examples/quickstart/index.ts
+git clone https://github.com/talonlabs/vtb-middleware.git
+cd vtb-middleware
+npm ci
+npm run quickstart
 ```
 
-The quickstart uses the mock adapter by default. See [examples/quickstart/README.md](./examples/quickstart/README.md) for Playwright, Agent Browser, and CDP switches.
+The quickstart builds the workspace and runs against the in-memory mock adapter, so it needs no browser setup. It covers English, Chinese, and code-switched commands, followed by a high-risk action that waits for confirmation. To drive a real browser, see the [quickstart example](./examples/quickstart/README.md) for the `playwright`, `agent-browser`, and `cdp` switches.
+
+### SDK usage
 
 ```ts
 import { createVoiceBrowser } from "@talonlabs/sdk";
@@ -95,7 +60,9 @@ await stream.close();
 await browser.close();
 ```
 
-Streaming providers can be attached directly:
+The escaped string is the Chinese command for clicking Submit.
+
+### Streaming providers
 
 ```ts
 import { DeepgramAsrProvider, HttpTtsProvider } from "@talonlabs/voice-io";
@@ -106,30 +73,156 @@ const live = browser.createStream({
 });
 ```
 
-See [examples/streaming-voice/README.md](./examples/streaming-voice/README.md) for the offline mock fallback.
+`WhisperHttpAsrProvider` supports local or OpenAI-compatible Whisper HTTP endpoints. The [streaming voice example](./examples/streaming-voice/README.md) falls back to in-memory providers when no API keys are set:
 
-Live Chromium coverage for `@talonlabs/sdk` lives in `tests/e2e/sdk-chromium.test.ts` and runs in the `browser-e2e` CI job against the `playwright` and `cdp` presets.
+```bash
+npx tsx examples/streaming-voice/index.ts
+```
 
-The head-to-head benchmark compares raw Playwright wiring against `@talonlabs/sdk` on a 30-page corpus and 448 executable tasks in real headless Chromium. Phase 11A measured with-vtb at 88.4% success (396/448) with 36.7% high-risk false execution. Phase 11B re-ran the same pages, tasks, and baselines after general product fixes: with-vtb success is 100.0% (448/448), held-out success is 100.0% (132/132), and high-risk FER is 0.0% (0/60). Naive and heuristic baselines stayed at 33.7% (151/448) and 62.5% (280/448). See [evals/reports/benchmark-compare.md](./evals/reports/benchmark-compare.md) for the measured comparison and [CHANGELOG.md](./CHANGELOG.md) for the Phase 11A to Phase 11B delta.
+## Architecture
 
-## Contracts
+```mermaid
+flowchart LR
+    Audio["Audio / transcripts"] --> ASR["ASR<br/>@talonlabs/voice-io"]
+    ASR --> Core["Streaming pipeline<br/>@talonlabs/sdk + @talonlabs/core"]
+    Core --> Matcher["Semantic matcher<br/>@talonlabs/matcher"]
+    Matcher -->|"execute"| Adapter["BrowserAdapter<br/>@talonlabs/adapter-spi"]
+    Matcher -->|"confirm"| Confirm["User confirmation"]
+    Confirm -->|"confirm()"| Adapter
+    Confirm -->|"cancel()"| Feedback
+    Matcher -->|"reject"| Feedback
+    Adapter --> Backends["Playwright / CDP / Agent Browser"]
+    Backends --> Action["Browser action"]
+    Action --> Feedback["Spoken + structured feedback<br/>@talonlabs/feedback"]
+    Adapter -.->|"captureSnapshot"| Matcher
+    ASR -.->|"barge-in: AbortSignal"| Adapter
 
-All public payloads carry `schemaVersion: "1.0.0"`. Runtime validation lives in `@talonlabs/protocol`. JSON Schema documents are committed under `packages/protocol/schemas/`.
+    classDef base fill:#f6f8fa,stroke:#57606a,color:#1f2328;
+    classDef core fill:#24292f,stroke:#24292f,color:#ffffff;
+    class Audio,ASR,Confirm,Backends,Action,Feedback base;
+    class Core,Matcher,Adapter core;
+```
 
-Bilingual English and Chinese support, including code-switching, is part of v1. Schemas represent `en`, `zh`, and `mixed` locales, raw versus normalized text, and cross-lingual match metadata.
+The matcher returns one of three decisions: `execute`, `confirm`, or `reject`. `BrowserAdapter` is the only surface the pipeline uses to change the page. See [ARCHITECTURE.md](./ARCHITECTURE.md) for the full decision policy.
 
-## Adapters
+### Adapters
 
-`@talonlabs/adapter-spi` defines `BrowserAdapter`, capability declarations, a standardized error taxonomy, an in-memory mock adapter, and `runAdapterConformanceSuite`.
+| Package | SDK preset | Backend |
+| --- | --- | --- |
+| [`@talonlabs/adapter-playwright`](./packages/adapter-playwright/README.md) | `playwright` | Playwright pages and contexts |
+| [`@talonlabs/adapter-cdp`](./packages/adapter-cdp/README.md) | `cdp` | Chrome DevTools Protocol, without Playwright |
+| [`@talonlabs/adapter-agent-browser`](./packages/adapter-agent-browser/README.md) | `agent-browser` | Agent Browser CLI |
+| [`@talonlabs/adapter-spi`](./packages/adapter-spi/README.md) | `mock` or custom | In-memory mock adapter, custom adapter interface, and conformance suite |
 
-Built-in production adapters:
+### Safety and contracts
 
-- `@talonlabs/adapter-playwright` drives Playwright pages and contexts
-- `@talonlabs/adapter-agent-browser` bridges the Agent Browser CLI
-- `@talonlabs/adapter-cdp` speaks Chrome DevTools Protocol directly
+- High-risk intents never execute silently. Low-confidence, stale, or ambiguous matches do not fall through to a click.
+- Barge-in propagates an `AbortSignal` into the adapter. `@talonlabs/sdk` exposes `confirm()`, `cancel()`, `abort()`, `createStream()`, and `close()`.
+- All public payloads carry `schemaVersion: "1.0.0"`. Runtime validation lives in [`@talonlabs/protocol`](./packages/protocol/README.md), with JSON Schema documents under [`packages/protocol/schemas/`](./packages/protocol/schemas/).
+- Bilingual support covers the `en`, `zh`, and `mixed` locales, including cross-lingual matching between a command in one language and an element label in another.
 
-`@talonlabs/sdk` selects these adapters by preset (`mock`, `playwright`, `agent-browser`, `cdp`) or accepts a custom `BrowserAdapter`. Later adapters such as Chrome Extension, Stagehand, and Browser Use plug in through the same SPI.
+## Benchmarks
 
-## Safety
+All figures below come from committed evaluation reports. FER is the false execution rate on the safety-sensitive turns in each suite; VTB recorded **0.0% FER across all suites**.
 
-High-risk intents take the confirmation path and never execute silently. Duplicate accessible names fail closed. Barge-in abort is propagated as an `AbortSignal` into the adapter. `@talonlabs/sdk` exposes `confirm()`, `cancel()`, `abort()`, `createStream()`, and `close()` for those flows. Partial ASR never executes browser actions.
+| Suite | Scope | Success | FER | Report |
+| --- | --- | ---: | ---: | --- |
+| Chromium task suite | 448 tasks across 30 pages | **100.0%** (448/448) | 0.0% | [Report](./evals/reports/benchmark-compare.md) |
+| SPA stress suite | 2,760 tasks across 20 pages | **99.9%** (2,756/2,760) | 0.0% | [Report](./evals/reports/spa-stress-compare.md) |
+| Live public web suite | 204 tasks across 20 sites | **97.5%** (199/204) | 0.0% | [Report](./evals/reports/live-web-compare.md) |
+| Streaming audio E2E, whisper-small | 56 tasks | **91.1%** (51/56) | 0.0% | [Report](./evals/reports/audio-e2e-whisper-small.md) |
+| Streaming audio E2E, whisper-base | 56 tasks | **83.9%** (47/56) | 0.0% | [Report](./evals/reports/audio-e2e-whisper-base.md) |
+
+On the live public web suite, the heuristic baseline without VTB reached **78.9%**.
+
+**Barge-in cancellation:** 100% (6/6), with **65 ms P50 / 66 ms P95** cancellation latency on both Whisper models. This measures whether the action was canceled; with whisper-small, one of the six barge-in tasks still failed its end-to-end expectation. See the [model comparison](./evals/reports/audio-e2e-compare.md).
+
+The streaming audio suite uses synthesized speech:
+
+```text
+edge-tts -> 16 kHz PCM -> local faster-whisper int8 -> createStream -> Chromium
+```
+
+Both Whisper models were evaluated on the same cached audio clips.
+
+Known limitations:
+
+- Chinese and code-switched speech recognition errors still cause some misses on SPA and live pages. `whisper-small` reduces these errors compared with `whisper-base` but does not eliminate them.
+- Live websites can present anti-bot or CAPTCHA challenges. The evaluation harness records these as failures rather than passes.
+- Live public web and streaming audio evaluations are opt-in and do not run in default CI.
+
+## Workspace layout
+
+The repository contains 10 public `@talonlabs/*` packages. Start with `@talonlabs/sdk`.
+
+| Package | Role |
+| --- | --- |
+| [`@talonlabs/sdk`](./packages/sdk/README.md) | High-level `createVoiceBrowser()` and `createStream()` session API |
+| [`@talonlabs/protocol`](./packages/protocol/README.md) | Versioned contracts, runtime validation, and JSON Schema export |
+| [`@talonlabs/core`](./packages/core/README.md) | Pipeline coordinator and `VoiceBrowserRuntime` |
+| [`@talonlabs/matcher`](./packages/matcher/README.md) | Confidence-gated bilingual element matching |
+| [`@talonlabs/voice-io`](./packages/voice-io/README.md) | Streaming ASR and TTS providers, turn segmentation, and barge-in |
+| [`@talonlabs/feedback`](./packages/feedback/README.md) | Bilingual spoken and structured result feedback |
+| [`@talonlabs/adapter-spi`](./packages/adapter-spi/README.md) | `BrowserAdapter` interface, mock adapter, and conformance suite |
+| [`@talonlabs/adapter-playwright`](./packages/adapter-playwright/README.md) | Playwright adapter |
+| [`@talonlabs/adapter-cdp`](./packages/adapter-cdp/README.md) | Chrome DevTools Protocol adapter |
+| [`@talonlabs/adapter-agent-browser`](./packages/adapter-agent-browser/README.md) | Agent Browser adapter |
+
+`@talonlabs/dom-extractor` remains private in v0.1.0; the public adapters extract their own snapshots.
+
+```text
+tools/synth-gen                   Synthetic cold-start generator
+evals                             Black-box evaluation harness
+examples/quickstart               Runnable @talonlabs/sdk quickstart
+examples/streaming-voice          Runnable streaming ASR/TTS example
+examples/e2e-runner               Local bilingual end-to-end runner
+```
+
+## Documentation
+
+- [Architecture](./ARCHITECTURE.md)
+- [Quickstart example](./examples/quickstart/README.md)
+- [Streaming voice example](./examples/streaming-voice/README.md)
+- [End-to-end runner](./examples/e2e-runner/README.md)
+- [Evaluation harness](./evals/README.md)
+- [v0.1.0 release notes](./docs/RELEASE_NOTES_v0.1.0.md)
+- [Release checklist](./docs/RELEASE.md)
+- [Changelog](./CHANGELOG.md)
+
+## Development
+
+```bash
+npm ci
+npm run typecheck
+npm test
+npm run check
+```
+
+| Command | Purpose |
+| --- | --- |
+| `npm run build` | Build all workspace packages |
+| `npm run check:boundary` | Check that public packages do not import closed-source modules |
+| `npm run check:language` | Check the repository's English-only source policy |
+| `npm run check:pack` | Build public packages and inspect their npm tarball contents |
+| `npm run check:install-smoke` | Pack public packages and test them in a fresh Node ESM project |
+| `npm run export:schemas` | Export protocol JSON Schema documents |
+| `npm run test:e2e:browser` | Run Chromium end-to-end tests |
+
+`npm test` runs the import-boundary check, the language check, protocol contract tests, adapter conformance tests, SDK tests, and a negative boundary fixture. Live Chromium coverage for `@talonlabs/sdk` lives in [`tests/e2e/sdk-chromium.test.ts`](./tests/e2e/sdk-chromium.test.ts) and runs in the `browser-e2e` CI job against the `playwright` and `cdp` presets.
+
+### Evaluations
+
+```bash
+npm run eval:benchmark-compare
+npm run eval:spa-stress
+npm run eval:live-web
+VTB_WHISPER_MODEL=base npm run eval:audio-e2e
+VTB_WHISPER_MODEL=small npm run eval:audio-e2e -- --whisper-model small
+npm -w @talonlabs/evals run eval:audio-e2e-model-compare
+```
+
+Browser evaluations need Playwright Chromium. Audio evaluations also need ffmpeg and Python `faster-whisper` and `edge-tts`. See the [evaluation harness](./evals/README.md) for setup.
+
+## License
+
+[MIT](./LICENSE). Maintained by Talon Labs Contributors.
