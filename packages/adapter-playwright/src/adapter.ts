@@ -39,7 +39,7 @@ import {
 
 const PLAYWRIGHT_CAPABILITIES: AdapterCapabilities = {
   adapterId: "playwright",
-  adapterVersion: "0.1.0",
+  adapterVersion: "0.1.1",
   displayName: "Playwright Browser Adapter",
   actions: ["click", "type", "select", "scroll", "navigate", "screenshot"],
   supportsAbort: true,

@@ -108,7 +108,7 @@ try {
     packed.push(packInstalledDirectory(name));
   }
 
-  const expectedPublic = PUBLIC_PACKAGES.map((name) => packFilename(name, "0.1.0"));
+  const expectedPublic = PUBLIC_PACKAGES.map((name) => packFilename(name, "0.1.1"));
   const actualPublic = readdirSync(tarballDir)
     .filter((file) => file.startsWith("talonlabs-") && file.endsWith(".tgz"))
     .sort();
@@ -150,7 +150,7 @@ try {
     }
     assertOutsideMonorepo(installed, name);
     const manifest = JSON.parse(readFileSync(join(installed, "package.json"), "utf8"));
-    if (manifest.version !== "0.1.0") {
+    if (manifest.version !== "0.1.1") {
       fail(`${name} installed version ${manifest.version}`);
     }
   }

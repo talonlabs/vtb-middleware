@@ -1,6 +1,6 @@
 {
   "name": "@talonlabs/adapter-spi",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Extensible BrowserAdapter SPI, capability declarations, mock adapter, and conformance suite.",
   "license": "MIT",
   "type": "module",
@@ -30,7 +30,7 @@
     "typecheck": "tsc -p tsconfig.json --pretty false"
   },
   "dependencies": {
-    "@talonlabs/protocol": "^0.1.0"
+    "@talonlabs/protocol": "^0.1.1"
   },
   "peerDependencies": {
     "vitest": "^3.0.9"

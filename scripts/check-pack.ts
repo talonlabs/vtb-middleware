@@ -64,8 +64,8 @@ function auditManifest(entry: PublicPackage): void {
   if (pkg.private === true) {
     fail(`${entry.name}: public packages must not set private: true`);
   }
-  if (pkg.version !== "0.1.0") {
-    fail(`${entry.name}: version must be 0.1.0, got ${String(pkg.version)}`);
+  if (pkg.version !== "0.1.1") {
+    fail(`${entry.name}: version must be 0.1.1, got ${String(pkg.version)}`);
   }
   if (pkg.license !== "MIT") {
     fail(`${entry.name}: license must be MIT`);
@@ -92,8 +92,8 @@ function auditManifest(entry: PublicPackage): void {
   const dependencies = pkg.dependencies;
   if (dependencies && typeof dependencies === "object") {
     for (const [dep, range] of Object.entries(dependencies as Record<string, string>)) {
-      if (dep.startsWith("@talonlabs/") && range !== "^0.1.0") {
-        fail(`${entry.name}: dependency ${dep} must use ^0.1.0, got ${range}`);
+      if (dep.startsWith("@talonlabs/") && range !== "^0.1.1") {
+        fail(`${entry.name}: dependency ${dep} must use ^0.1.1, got ${range}`);
       }
     }
   }

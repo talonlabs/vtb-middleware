@@ -1,6 +1,6 @@
 {
   "name": "@talonlabs/voice-io",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Streaming ASR ingest, bilingual locale tagging, VAD turn segmentation, and barge-in signaling.",
   "license": "MIT",
   "type": "module",
@@ -25,7 +25,7 @@
     "typecheck": "tsc -p tsconfig.json --pretty false"
   },
   "dependencies": {
-    "@talonlabs/protocol": "^0.1.0"
+    "@talonlabs/protocol": "^0.1.1"
   },
   "publishConfig": {
     "access": "public"

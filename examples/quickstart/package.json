@@ -9,6 +9,6 @@
     "typecheck": "tsc -p tsconfig.json --pretty false"
   },
   "dependencies": {
-    "@talonlabs/sdk": "^0.1.0"
+    "@talonlabs/sdk": "^0.1.1"
   }
 }

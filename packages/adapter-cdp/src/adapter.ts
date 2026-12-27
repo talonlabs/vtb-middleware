@@ -37,7 +37,7 @@ import type { CdpPageLike } from "./page.js";
 
 const CDP_CAPABILITIES: AdapterCapabilities = {
   adapterId: "cdp-direct",
-  adapterVersion: "0.1.0",
+  adapterVersion: "0.1.1",
   displayName: "CDP Direct Browser Adapter",
   actions: ["click", "type", "select", "scroll", "navigate", "screenshot"],
   supportsAbort: true,

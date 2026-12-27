@@ -22,6 +22,12 @@
 
 </div>
 
+<p align="center">
+  <img src="./docs/assets/demo.gif" alt="VTB 30-second real-audio demo: safety sandbox split-screen on click Wire Funds plus live Wikipedia, Hacker News, and Playwright Docs" width="840">
+  <br>
+  <sub>30s real-audio demo (synthesized speech via <code>edge-tts</code> + local <code>whisper-small</code>): safety sandbox split-screen (Without VTB vs. With VTB on <code>click Wire Funds</code>), followed by live public websites (Wikipedia, Hacker News, and Playwright Docs).</sub>
+</p>
+
 Voice-to-Browser (VTB) is an open-source SDK you embed in your own application. It connects streaming speech recognition to Playwright, Chrome DevTools Protocol, or Agent Browser, and decides whether each command should execute, wait for confirmation, or be rejected.
 
 | Bilingual streaming | Fail-closed matching | Swappable browser adapters |
@@ -30,10 +36,10 @@ Voice-to-Browser (VTB) is an open-source SDK you embed in your own application. 
 
 ## Quickstart
 
-Requires Node.js >= 20 and npm >= 10. The [`@talonlabs/sdk@0.1.0`](https://www.npmjs.com/package/@talonlabs/sdk) package and its nine companion packages are available on npm.
+Requires Node.js >= 20 and npm >= 10. [`@talonlabs/sdk`](https://www.npmjs.com/package/@talonlabs/sdk) and its nine companion packages are published on npm:
 
 ```bash
-npm install @talonlabs/sdk@0.1.0
+npm install @talonlabs/sdk @talonlabs/adapter-playwright
 ```
 
 To run the quickstart from a source checkout:
