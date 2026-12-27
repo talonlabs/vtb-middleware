@@ -30,7 +30,13 @@ Voice-to-Browser (VTB) is an open-source SDK you embed in your own application. 
 
 ## Quickstart
 
-Requires Node.js >= 20 and npm >= 10. The `@talonlabs/*` v0.1.0 packages are **not yet published to npm**; run from a source checkout for now.
+Requires Node.js >= 20 and npm >= 10. The [`@talonlabs/sdk@0.1.0`](https://www.npmjs.com/package/@talonlabs/sdk) package and its nine companion packages are available on npm.
+
+```bash
+npm install @talonlabs/sdk@0.1.0
+```
+
+To run the quickstart from a source checkout:
 
 ```bash
 git clone https://github.com/talonlabs/vtb-middleware.git
