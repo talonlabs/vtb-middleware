@@ -28,6 +28,7 @@ const PUBLIC_PACKAGES: PublicPackage[] = [
   { dir: "adapter-agent-browser", name: "@talonlabs/adapter-agent-browser" },
   { dir: "adapter-cdp", name: "@talonlabs/adapter-cdp" },
   { dir: "sdk", name: "@talonlabs/sdk" },
+  { dir: "mcp", name: "@talonlabs/mcp", extraEntries: ["dist/cli.js", "dist/cli.d.ts"] },
 ];
 
 const FORBIDDEN_PATH = /(^|\/)(private|test|tests|coverage|tmp|temp)(\/|$)/i;
@@ -64,8 +65,8 @@ function auditManifest(entry: PublicPackage): void {
   if (pkg.private === true) {
     fail(`${entry.name}: public packages must not set private: true`);
   }
-  if (pkg.version !== "0.1.1") {
-    fail(`${entry.name}: version must be 0.1.1, got ${String(pkg.version)}`);
+  if (pkg.version !== "0.2.0") {
+    fail(`${entry.name}: version must be 0.2.0, got ${String(pkg.version)}`);
   }
   if (pkg.license !== "MIT") {
     fail(`${entry.name}: license must be MIT`);
@@ -92,8 +93,8 @@ function auditManifest(entry: PublicPackage): void {
   const dependencies = pkg.dependencies;
   if (dependencies && typeof dependencies === "object") {
     for (const [dep, range] of Object.entries(dependencies as Record<string, string>)) {
-      if (dep.startsWith("@talonlabs/") && range !== "^0.1.1") {
-        fail(`${entry.name}: dependency ${dep} must use ^0.1.1, got ${range}`);
+      if (dep.startsWith("@talonlabs/") && range !== "^0.2.0") {
+        fail(`${entry.name}: dependency ${dep} must use ^0.2.0, got ${range}`);
       }
     }
   }
@@ -102,6 +103,12 @@ function auditManifest(entry: PublicPackage): void {
   }
   if (pkg.main !== "./dist/index.js") {
     fail(`${entry.name}: main must point at ./dist/index.js`);
+  }
+  if (entry.name === "@talonlabs/mcp") {
+    const bin = pkg.bin;
+    if (!bin || typeof bin !== "object" || (bin as { "talon-mcp"?: unknown })["talon-mcp"] !== "./dist/cli.js") {
+      fail(`${entry.name}: bin.talon-mcp must point at ./dist/cli.js`);
+    }
   }
   if (!Array.isArray(pkg.files) || !pkg.files.includes("dist")) {
     fail(`${entry.name}: files must include dist`);
@@ -190,6 +197,11 @@ for (const entry of PUBLIC_PACKAGES) {
   }
   auditTarball(entry, packed);
   console.log(`Packed ${entry.name}: ${packed.files.length} files`);
+}
+
+const extractorManifest = readJson(join(root, "packages", "dom-extractor", "package.json"));
+if (extractorManifest.private !== true) {
+  fail("@talonlabs/dom-extractor must stay private: true");
 }
 
 if (violations.length > 0) {

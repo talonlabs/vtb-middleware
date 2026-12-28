@@ -1,0 +1,64 @@
+{
+  "name": "@talonlabs/mcp",
+  "version": "0.2.0",
+  "description": "Local MCP server that routes structured browser actions through the VTB confidence-gated runtime.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "talon-mcp": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --pretty false"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.6.0",
+    "@talonlabs/adapter-agent-browser": "^0.2.0",
+    "@talonlabs/adapter-cdp": "^0.2.0",
+    "@talonlabs/adapter-playwright": "^0.2.0",
+    "@talonlabs/adapter-spi": "^0.2.0",
+    "@talonlabs/core": "^0.2.0",
+    "@talonlabs/matcher": "^0.2.0",
+    "@talonlabs/protocol": "^0.2.0",
+    "@talonlabs/voice-io": "^0.2.0",
+    "zod": "^4.6.7"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "voice-to-browser",
+    "mcp",
+    "browser-automation",
+    "confidence-gate",
+    "model-context-protocol"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/talonlabs/vtb-middleware.git",
+    "directory": "packages/mcp"
+  },
+  "homepage": "https://github.com/talonlabs/vtb-middleware#readme",
+  "bugs": {
+    "url": "https://github.com/talonlabs/vtb-middleware/issues"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.6.0"
+  }
+}

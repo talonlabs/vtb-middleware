@@ -43,6 +43,7 @@ export interface MatchOptions {
   thresholds?: MatchThresholds;
   calibration?: CalibrationParams;
   duplicateMargin?: number;
+  context?: string;
 }
 
 const DEFAULT_TOP_K = 5;
@@ -492,6 +493,72 @@ function queryIsSearch(intent: IntentIR): boolean {
   return lookupLexicon(label)?.id === "search" || canonicalNavName(label) === "search";
 }
 
+function contextConstraintOf(intent: IntentIR, options: MatchOptions): string | undefined {
+  if (typeof options.context === "string" && options.context.trim().length > 0) {
+    return options.context.trim();
+  }
+  const fromIntent = intent.parameters.context;
+  if (typeof fromIntent === "string" && fromIntent.trim().length > 0) {
+    return fromIntent.trim();
+  }
+  return undefined;
+}
+
+function structuralContextText(element: InteractiveElement): string {
+  return [
+    element.landmark ?? "",
+    element.attributes["data-row-label"] ?? "",
+    element.attributes["data-ancestor"] ?? "",
+    element.attributes["data-context"] ?? "",
+    element.attributes["aria-description"] ?? "",
+    element.attributes["data-scope"] ?? "",
+  ]
+    .filter((value) => value.trim().length > 0)
+    .join(" ");
+}
+
+function elementMatchesContext(element: InteractiveElement, constraint: string): boolean {
+  const haystack = normalizeText(structuralContextText(element));
+  const needle = normalizeText(constraint);
+  return needle.length > 0 && haystack.includes(needle);
+}
+
+function applyContextConstraint(
+  intent: IntentIR,
+  scored: Array<ReturnType<typeof scoreElement> & { calibrated: number }>,
+  constraint: string,
+): {
+  scored: Array<ReturnType<typeof scoreElement> & { calibrated: number }>;
+  unique: boolean;
+  failed: boolean;
+} {
+  const query = queryLabel(intent);
+  const nameMatches = scored.filter((candidate) => {
+    if (query.length === 0) {
+      return true;
+    }
+    return (
+      namesMatchForDuplicate(candidate.element, {
+        ...candidate.element,
+        accessibleName: intent.target?.nameHint || intent.target?.raw || candidate.element.accessibleName,
+      }) ||
+      normalizedLabel(candidate.element.accessibleName) === query ||
+      candidate.element.accessibleName.toLowerCase() === (intent.target?.raw ?? "").toLowerCase()
+    );
+  });
+  const pool = nameMatches.length > 0 ? nameMatches : scored;
+  const hits = pool.filter((candidate) => elementMatchesContext(candidate.element, constraint));
+  if (hits.length === 1 && hits[0]) {
+    const winner = hits[0];
+    return {
+      scored: [winner, ...scored.filter((candidate) => candidate.element.elementId !== winner.element.elementId)],
+      unique: true,
+      failed: false,
+    };
+  }
+  return { scored, unique: false, failed: true };
+}
+
 function preferSearchField(
   intent: IntentIR,
   scored: Array<ReturnType<typeof scoreElement> & { calibrated: number }>,
@@ -626,10 +693,13 @@ export function matchIntent(
   snapshot: DOMSnapshot,
   options: MatchOptions = {},
 ): ConfidenceEnvelope {
+  // Page labels and aria-labels are untrusted data. They never override caller
+  // thresholds, duplicate margins, or fail-closed safety policy.
   const thresholds = options.thresholds ?? DEFAULT_THRESHOLDS;
   const calibration = options.calibration ?? DEFAULT_CALIBRATION;
   const topK = options.topK ?? DEFAULT_TOP_K;
   const duplicateMargin = options.duplicateMargin ?? DEFAULT_DUPLICATE_MARGIN;
+  const contextConstraint = contextConstraintOf(intent, options);
 
   if (intent.action === "unknown") {
     return withDecisionConfidence(
@@ -725,6 +795,35 @@ export function matchIntent(
   const rowCheckboxPreferred = preferRowCheckboxCandidate(intent, scored);
   scored.splice(0, scored.length, ...rowCheckboxPreferred);
 
+  let contextUnique = false;
+  if (contextConstraint) {
+    const constrained = applyContextConstraint(intent, scored, contextConstraint);
+    scored.splice(0, scored.length, ...constrained.scored);
+    contextUnique = constrained.unique;
+    if (constrained.failed) {
+      const nameMatchCount = scored.filter((candidate) =>
+        namesMatchForDuplicate(candidate.element, scored[0]?.element ?? candidate.element),
+      ).length;
+      return withDecisionConfidence(
+        parseConfidenceEnvelope({
+          schemaVersion: SCHEMA_VERSION,
+          intentId: intent.intentId,
+          snapshotId: snapshot.snapshotId,
+          calibratedScore: 0,
+          decision: "reject",
+          failClosedReason: nameMatchCount > 1 ? "AMBIGUOUS_DUPLICATE_NAME" : "NO_CANDIDATE",
+          selectedCandidate: null,
+          candidates: scored.slice(0, Math.max(1, topK)).map((item, index) => toCandidate(item, item.calibrated, index + 1)),
+          thresholds,
+          policyNotes: ["context constraint did not uniquely identify one target"],
+        }),
+        intent,
+        0,
+        0,
+      );
+    }
+  }
+
   if (scored[0] && uniquePrefixMatch(intent, scored) && scored[0].rawScore < thresholds.executeMin) {
     const boosted = Math.max(scored[0].rawScore, thresholds.executeMin);
     scored[0] = {
@@ -749,7 +848,9 @@ export function matchIntent(
       calibratedScore,
       thresholds,
       duplicateMargin,
-      duplicateAmbiguous: duplicateAmbiguous(snapshot, ranked, intent, duplicateMargin),
+      duplicateAmbiguous: contextUnique
+        ? false
+        : duplicateAmbiguous(snapshot, ranked, intent, duplicateMargin),
       marginAmbiguous: topTwoTooClose(intent, scored, thresholds.executeMin, DEFAULT_TOP_MARGIN, snapshot),
     }),
     intent,

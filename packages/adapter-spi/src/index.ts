@@ -19,6 +19,20 @@ export type {
   ScreenshotPayload,
   SnapshotOptions,
 } from "./types.js";
+export {
+  BLOCKED_NAVIGATION_SCHEMES,
+  assertSafeNavigationUrl,
+  createOriginNavigationGuard,
+  evaluateNavigation,
+  hasNavigationGuard,
+  isLoopbackHostname,
+  navigationOrigin,
+  parseNavigationUrl,
+  type NavigationEventKind,
+  type NavigationGuard,
+  type NavigationGuardAdapter,
+  type NavigationGuardEvent,
+} from "./navigation.js";
 export { MockBrowserAdapter, type MockBrowserAdapterOptions } from "./mock-adapter.js";
 export {
   CONFORMANCE_FINGERPRINTS,

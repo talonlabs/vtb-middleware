@@ -35,10 +35,16 @@
       "path": "packages/sdk"
     },
     {
+      "path": "packages/mcp"
+    },
+    {
       "path": "examples/quickstart"
     },
     {
       "path": "examples/streaming-voice"
+    },
+    {
+      "path": "examples/mcp-agent"
     },
     {
       "path": "tools/synth-gen"

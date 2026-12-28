@@ -2,6 +2,37 @@
 
 All notable public changes in this repository are listed here. Dates follow the merged pull request history.
 
+## Milestone M10.5 — Packaging, boundary regression tests, and v0.2.0 release prep
+
+- Adds `@talonlabs/mcp` as the 11th public package in `check:pack`, `check:install-smoke`, `export-public`, and [docs/RELEASE.md](./docs/RELEASE.md). `@talonlabs/dom-extractor` stays private.
+- Extends the isolated tarball consumer so a fresh install spawns `talon-mcp --demo` through a real MCP stdio client, lists the four VTB tools, runs observe plus a safe act, and verifies stdout contains only JSON-RPC traffic.
+- Adds boundary regression fixtures for static, dynamic, `require()`, re-export, and side-effect imports from every open directory into closed-source modules, for closed-source imports and package dependencies on `@talonlabs/mcp`, and for cross-adapter imports between `packages/adapter-*`.
+- Bumps all 11 public `@talonlabs/*` packages to `0.2.0` for the v0.2.0 release cut.
+
+## Milestone M10.4 — MCP supporting polish
+
+- Caps `vtb_observe` pages at 50 elements and 12,000 bytes, with role, text, and viewport filters plus snapshot-bound pagination cursors.
+- Lets matcher context constraints disambiguate duplicate targets when context uniquely identifies one control, and still fail-closes when context is missing or conflicting.
+- Treats page labels and aria-labels as untrusted data so injected instructions cannot loosen matcher thresholds or safety policy.
+- Adds opt-in `--trace-file` JSONL export that omits typed values, secrets, URL query strings, and approval tokens, plus a non-executable RIFT draft converter.
+- Adds a zero-API-key bundled `--demo`, `--doctor` readiness diagnostics, and `examples/mcp-agent`.
+
+## Milestone M10.2 / M10.3 — MCP approval hardening and origin enforcement
+
+- Hardens MCP agent policy so English and Chinese delete, payment, and submit actions, destructive resolved targets, and high-risk foreground-dialog controls require out-of-band approval.
+- Rechecks the target label and page URL after approval and before execution. Decline, expiry, cancellation, replay, and `--approval none` execute nothing.
+- Adds an optional `setNavigationGuard` hook on `@talonlabs/adapter-spi`. CDP and Playwright block disallowed schemes, credential-bearing URLs, unlisted origins, redirects, and popups.
+- Keeps post-action origin checks and session quarantine in `GuardedBrowserAdapter`, including Agent Browser. A quarantined session returns no content from the disallowed page.
+- Adds real Chromium MCP E2E coverage for CDP and Playwright and fails the `browser-e2e` job if those suites are skipped.
+
+## Milestone M10.1 — `@talonlabs/mcp` structured execution
+
+- Adds public package `@talonlabs/mcp`, a local MCP server that routes structured browser actions through `VoiceBrowserRuntime`.
+- Never wraps `VoiceBrowser.speak()`, so MCP tools cannot approve a pending high-risk confirmation.
+- Adds core `finalDecisionPolicy` and `preserveTypedValues` for agent-mode decisions and exact typed text.
+- Enforces origin allowlists and an out-of-band approval provider. `--approval none` declines confirmation-required actions.
+- Hardens `check:boundary` so `scripts/` is scanned and bare side-effect imports are detected.
+
 ## Milestone M9 — Phase 17 neutral `@talonlabs/*` rebrand + public export script
 
 - Renames the monorepo npm scope to `@talonlabs/*` across publishable packages, `packages/dom-extractor`, workspace packages (`evals`, `tools`, `examples`), imports, scripts, CI, and docs.

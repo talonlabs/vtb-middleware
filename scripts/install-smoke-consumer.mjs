@@ -19,6 +19,7 @@ const PUBLIC_PACKAGES = [
   "@talonlabs/adapter-agent-browser",
   "@talonlabs/adapter-cdp",
   "@talonlabs/sdk",
+  "@talonlabs/mcp",
 ];
 
 function assert(condition, message) {
@@ -36,7 +37,7 @@ function installedManifest(name) {
     `${name} resolved outside the isolated consumer: ${resolvedDir}`,
   );
   const manifest = JSON.parse(readFileSync(join(resolvedDir, "package.json"), "utf8"));
-  assert(manifest.version === "0.1.1", `${name} version is ${manifest.version}`);
+  assert(manifest.version === "0.2.0", `${name} version is ${manifest.version}`);
   require.resolve(name);
   return manifest;
 }

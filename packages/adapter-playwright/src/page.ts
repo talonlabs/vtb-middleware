@@ -24,6 +24,18 @@ export interface PlaywrightMouseLike {
   wheel(deltaX: number, deltaY: number): Promise<void>;
 }
 
+export interface PlaywrightRequestLike {
+  url(): string;
+  isNavigationRequest?(): boolean;
+  resourceType?(): string;
+}
+
+export interface PlaywrightRouteLike {
+  request(): PlaywrightRequestLike;
+  continue(): Promise<void>;
+  abort(errorCode?: string): Promise<void>;
+}
+
 export interface PlaywrightPageLike {
   url(): string;
   title(): Promise<string>;
@@ -33,12 +45,27 @@ export interface PlaywrightPageLike {
   evaluate<T, A = unknown>(pageFunction: ((arg: A) => T | Promise<T>) | string, arg?: A): Promise<T>;
   locator(selector: string): PlaywrightLocatorLike;
   mouse: PlaywrightMouseLike;
+  route?(
+    url: string,
+    handler: (route: PlaywrightRouteLike) => Promise<void> | void,
+  ): Promise<void>;
+  unroute?(url: string): Promise<void>;
+  on?(event: "popup" | "framenavigated", listener: (payload: PlaywrightPageLike) => void): void;
+  off?(event: "popup" | "framenavigated", listener: (payload: PlaywrightPageLike) => void): void;
+  close?(): Promise<void>;
+  context?(): PlaywrightContextLike;
 }
 
 export interface PlaywrightContextLike {
   pages(): PlaywrightPageLike[];
   newPage(): Promise<PlaywrightPageLike>;
   close?(): Promise<void>;
+  on?(event: "page", listener: (page: PlaywrightPageLike) => void): void;
+  off?(event: "page", listener: (page: PlaywrightPageLike) => void): void;
+  route?(
+    url: string,
+    handler: (route: PlaywrightRouteLike) => Promise<void> | void,
+  ): Promise<void>;
 }
 
 export interface PlaywrightLaunchResult {

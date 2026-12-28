@@ -2,7 +2,7 @@
 
 Owner: Bot C.
 
-Production `BrowserAdapter` implementation backed directly by the Chrome DevTools Protocol (CDP). It does not depend on Playwright or any browser automation package. The adapter speaks CDP JSON messages over a WebSocket transport, dispatches mouse and keyboard input through `Input.*`, extracts interactive elements with `Runtime.evaluate`, and maps failures onto the shared `AdapterErrorCode` taxonomy.
+Production `BrowserAdapter` implementation backed directly by the Chrome DevTools Protocol (CDP). It does not depend on Playwright or any browser automation package. The adapter speaks CDP JSON messages over a WebSocket transport, dispatches mouse and keyboard input through `Input.*`, extracts interactive elements with `Runtime.evaluate`, and maps failures onto the shared `AdapterErrorCode` taxonomy. Optional `setNavigationGuard` blocks disallowed schemes, credential-bearing URLs, unlisted origins, redirects, and popups.
 
 ## Usage
 

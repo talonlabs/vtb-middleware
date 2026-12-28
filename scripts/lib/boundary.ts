@@ -15,6 +15,7 @@ const IMPORT_PATTERNS = [
   /\bimport\s*\(\s*["']([^"']+)["']\s*\)/g,
   /\brequire\s*\(\s*["']([^"']+)["']\s*\)/g,
   /\bexport\s+\*\s+from\s+["']([^"']+)["']/g,
+  /\bimport\s+["']([^"']+)["']/g,
 ];
 
 const CLOSED_DIR = ["pri", "vate"].join("");
@@ -37,7 +38,14 @@ const OPEN_SOURCE_PACKAGE_NAMES = new Set([
   "@talonlabs/voice-io",
   "@talonlabs/feedback",
   "@talonlabs/sdk",
+  "@talonlabs/mcp",
 ]);
+
+const ADAPTER_IMPLEMENTATIONS = [
+  { dir: "packages/adapter-playwright", name: "@talonlabs/adapter-playwright" },
+  { dir: "packages/adapter-cdp", name: "@talonlabs/adapter-cdp" },
+  { dir: "packages/adapter-agent-browser", name: "@talonlabs/adapter-agent-browser" },
+];
 
 function walk(dir: string, files: string[] = []): string[] {
   let entries: string[] = [];
@@ -121,7 +129,7 @@ function packageJsonDependencies(source: string): string[] {
 function classifyArea(
   root: string,
   file: string,
-): "packages" | "private" | "tools" | "evals" | "examples" | "tests" | "other" {
+): "packages" | "private" | "tools" | "evals" | "examples" | "tests" | "scripts" | "other" {
   if (isInside(root, file, "packages")) {
     return "packages";
   }
@@ -140,13 +148,23 @@ function classifyArea(
   if (isInside(root, file, "tests")) {
     return "tests";
   }
+  if (isInside(root, file, "scripts")) {
+    return "scripts";
+  }
   return "other";
 }
 
 function isOpenSourceArea(
   area: ReturnType<typeof classifyArea>,
 ): boolean {
-  return area === "packages" || area === "examples" || area === "tests" || area === "tools" || area === "evals";
+  return (
+    area === "packages" ||
+    area === "examples" ||
+    area === "tests" ||
+    area === "tools" ||
+    area === "evals" ||
+    area === "scripts"
+  );
 }
 
 function pointsToPrivate(root: string, fromFile: string, specifier: string): boolean {
@@ -160,6 +178,33 @@ function pointsToPrivate(root: string, fromFile: string, specifier: string): boo
   }
   const resolved = resolveSpecifier(fromFile, specifier);
   return resolved !== null && isInside(root, resolved, CLOSED_DIR);
+}
+
+function adapterImplementationFor(root: string, file: string) {
+  return ADAPTER_IMPLEMENTATIONS.find((entry) => isInside(root, file, entry.dir)) ?? null;
+}
+
+function isAdapterTestPath(rel: string): boolean {
+  return rel.includes("/test/") || rel.endsWith(".test.ts") || rel.endsWith(".test.js");
+}
+
+function pointsToSiblingAdapter(root: string, fromFile: string, specifier: string, current: { dir: string; name: string }): boolean {
+  for (const sibling of ADAPTER_IMPLEMENTATIONS) {
+    if (sibling.dir === current.dir) {
+      continue;
+    }
+    if (specifier === sibling.name || specifier.startsWith(`${sibling.name}/`)) {
+      return true;
+    }
+    if (specifier.includes(`${sibling.dir}/`) || specifier === sibling.dir) {
+      return true;
+    }
+    const resolved = resolveSpecifier(fromFile, specifier);
+    if (resolved !== null && isInside(root, resolved, sibling.dir)) {
+      return true;
+    }
+  }
+  return false;
 }
 
 function pointsToForbiddenOpenSource(root: string, fromFile: string, specifier: string): boolean {
@@ -193,6 +238,7 @@ export function checkBoundary(root: string): BoundaryViolation[] {
     ...walk(join(root, "evals")),
     ...walk(join(root, "examples")),
     ...walk(join(root, "tests")),
+    ...walk(join(root, "scripts")),
   ];
 
   for (const file of files) {
@@ -202,6 +248,9 @@ export function checkBoundary(root: string): BoundaryViolation[] {
     const specifiers = file.endsWith("package.json")
       ? packageJsonDependencies(source)
       : collectSpecifiers(source);
+
+    const adapter = adapterImplementationFor(root, file);
+    const enforceAdapterIsolation = adapter !== null && !isAdapterTestPath(rel);
 
     for (const specifier of specifiers) {
       if (isOpenSourceArea(area) && pointsToPrivate(root, file, specifier)) {
@@ -216,6 +265,13 @@ export function checkBoundary(root: string): BoundaryViolation[] {
           file: rel,
           specifier,
           reason: "Closed-source packages may import versioned contracts from packages/protocol only.",
+        });
+      }
+      if (enforceAdapterIsolation && adapter && pointsToSiblingAdapter(root, file, specifier, adapter)) {
+        violations.push({
+          file: rel,
+          specifier,
+          reason: "Adapter implementations must not import each other.",
         });
       }
     }

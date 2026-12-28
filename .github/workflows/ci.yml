@@ -109,5 +109,40 @@ jobs:
             }
           '
 
+      - name: Run MCP Chromium E2E tests
+        run: |
+          npx vitest run tests/e2e/mcp-chromium.test.ts --reporter=verbose --reporter=json --outputFile=mcp-chromium.json
+          node --input-type=module -e '
+            import { readFileSync } from "node:fs";
+            const report = JSON.parse(readFileSync("mcp-chromium.json", "utf8"));
+            const skipped = (report.numPendingTests ?? 0) + (report.numTodoTests ?? 0);
+            const suites = new Set(
+              (report.testResults ?? []).flatMap((file) =>
+                (file.assertionResults ?? []).map((item) => item.ancestorTitles?.[0] ?? item.fullName ?? ""),
+              ),
+            );
+            if (!report.success || report.numFailedTests) {
+              console.error(`MCP Chromium E2E tests failed: ${report.numFailedTests ?? "unknown"}`);
+              process.exit(1);
+            }
+            if (skipped > 0) {
+              console.error(`MCP Chromium E2E tests skipped: ${skipped}. CDP and Playwright MCP suites must run in this job.`);
+              process.exit(1);
+            }
+            const names = [...suites].join(" | ");
+            if (![...suites].some((name) => name.includes("MCP Playwright Chromium"))) {
+              console.error(`Playwright MCP E2E suite missing. Saw: ${names}`);
+              process.exit(1);
+            }
+            if (![...suites].some((name) => name.includes("MCP CDP Chromium"))) {
+              console.error(`CDP MCP E2E suite missing. Saw: ${names}`);
+              process.exit(1);
+            }
+            if ((report.numPassedTests ?? 0) < 7) {
+              console.error(`Expected at least 7 passing MCP Chromium E2E tests, got ${report.numPassedTests ?? 0}`);
+              process.exit(1);
+            }
+          '
+
       - name: Run real-Chromium benchmark smoke gate
         run: npm -w @talonlabs/evals run eval:benchmark-compare -- --smoke

@@ -93,6 +93,27 @@ Acceptance gates:
 - p95 end-to-end latency <= 800 ms on the reference adapter excluding model time, or a documented model budget if model time is included
 - Schema compatibility tests remain green for every `1.x` reader
 
+## P6 — Local MCP server and v0.2.0 packaging
+
+Dependencies: P2 core pipeline, P5 adapters, and frozen protocol `schemaVersion` `1.0.0`.
+
+Owner: Bot G for `packages/mcp/` and `examples/mcp-agent/`. Packaging, boundary checks, and release docs stay with Bot A.
+
+Deliverables:
+
+- `@talonlabs/mcp` stdio server with `vtb_observe`, `vtb_act`, `vtb_status`, and `vtb_cancel`
+- Out-of-band approval, origin allowlists, and adapter navigation guards
+- Bundled `--demo`, `--doctor`, and `examples/mcp-agent`
+- Packaging, isolated tarball smoke coverage for `talon-mcp`, and public export verification for 11 packages
+
+Acceptance gates:
+
+- `talon-mcp --demo` lists the four tools over MCP stdio and keeps stdout limited to JSON-RPC
+- High-risk MCP actions never execute without out-of-band approval
+- Open-source directories never import closed-source modules, closed-source packages never import `@talonlabs/mcp`, and adapter implementations never import each other
+- `npm run check:pack` and `npm run check:install-smoke` include `@talonlabs/mcp`
+- Public export omits closed-source trees and the local demo studio, then still typechecks and tests
+
 ## Dependency summary
 
 ```
@@ -101,5 +122,6 @@ P0 contracts + SPI
  │    └── P2 core pipeline + feedback
  │         ├── P3 synth + evals
  │         └── P4 private orchestrator / models / learning
- └── P5 extra adapters and hardening (after P2, uses P3/P4 metrics)
+ ├── P5 extra adapters and hardening (after P2, uses P3/P4 metrics)
+ └── P6 local MCP server and v0.2.0 packaging
 ```

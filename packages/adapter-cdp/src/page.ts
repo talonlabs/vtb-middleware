@@ -1,3 +1,4 @@
+import type { NavigationGuard } from "@talonlabs/adapter-spi";
 import type { ExtractedCdpPage } from "./snapshot.js";
 
 export interface CdpEvent {
@@ -45,4 +46,5 @@ export interface CdpPageLike {
   pageInfo(signal?: AbortSignal): Promise<CdpPageInfo>;
   screenshot(options?: CdpScreenshotOptions, signal?: AbortSignal): Promise<Uint8Array>;
   close?(): Promise<void>;
+  installNavigationGuard?(guard: NavigationGuard | null): Promise<void>;
 }

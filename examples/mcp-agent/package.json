@@ -1,0 +1,16 @@
+{
+  "name": "@talonlabs/mcp-agent-example",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Zero-API-key MCP agent example that drives the bundled VTB demo through structured tools.",
+  "type": "module",
+  "scripts": {
+    "start": "tsx index.ts",
+    "typecheck": "tsc -p tsconfig.json --pretty false"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/client": "2.6.0",
+    "@talonlabs/adapter-spi": "^0.2.0",
+    "@talonlabs/mcp": "^0.2.0"
+  }
+}

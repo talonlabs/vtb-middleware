@@ -12,6 +12,6 @@
     "generate": "tsx src/cli.ts"
   },
   "dependencies": {
-    "@talonlabs/protocol": "^0.1.1"
+    "@talonlabs/protocol": "^0.2.0"
   }
 }

@@ -118,6 +118,12 @@ export const DEFAULT_RUNTIME_TIMEOUTS: RuntimeTimeouts = {
   confirmMs: 20_000,
 };
 
+export type FinalDecisionPolicy = (input: {
+  intent: IntentIR;
+  snapshot: DOMSnapshot;
+  envelope: ConfidenceEnvelope;
+}) => ConfidenceEnvelope;
+
 export interface VoiceBrowserRuntimeOptions {
   adapter: BrowserAdapter;
   intentNormalizer: IntentNormalizer;
@@ -127,6 +133,16 @@ export interface VoiceBrowserRuntimeOptions {
   telemetryEnabled?: boolean;
   timeouts?: Partial<RuntimeTimeouts>;
   sessionId?: string;
+  /**
+   * Optional post-gate policy. It may only preserve or tighten a decision
+   * (`execute` -> `confirm` -> `reject`). Invalid output fails closed.
+   */
+  finalDecisionPolicy?: FinalDecisionPolicy;
+  /**
+   * When true, skip speech-oriented typed-value grounding so structured
+   * callers keep the exact text they supplied. Defaults to false.
+   */
+  preserveTypedValues?: boolean;
 }
 
 export interface TurnOutcome {

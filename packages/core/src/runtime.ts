@@ -19,6 +19,7 @@ import {
 } from "@talonlabs/adapter-spi";
 import { isAdapterActionVerb, toAdapterAction } from "./action-mapping.js";
 import { applyConfidenceGate, rejectEnvelope } from "./confidence-gate.js";
+import { applyFinalDecisionPolicy } from "./final-decision-policy.js";
 import { groundTypedValue } from "./typed-value-grounding.js";
 import {
   RuntimeCanceledError,
@@ -36,6 +37,7 @@ import {
   type ElementMatcher,
   type FeedbackEvent,
   type FeedbackSink,
+  type FinalDecisionPolicy,
   type IntentNormalizer,
   type PendingConfirmation,
   type PluginContext,
@@ -68,6 +70,8 @@ export class VoiceBrowserRuntime {
   private readonly telemetrySink: TelemetrySink | undefined;
   private readonly telemetryEnabled: boolean;
   private readonly timeouts: RuntimeTimeouts;
+  private readonly finalDecisionPolicy: FinalDecisionPolicy | undefined;
+  private readonly preserveTypedValues: boolean;
   private readonly machine = new RuntimeStateMachine();
   private sessionId: string;
   private turn: TurnContext | null = null;
@@ -86,6 +90,8 @@ export class VoiceBrowserRuntime {
     this.telemetrySink = options.telemetrySink;
     this.telemetryEnabled = options.telemetryEnabled === true;
     this.timeouts = { ...DEFAULT_RUNTIME_TIMEOUTS, ...options.timeouts };
+    this.finalDecisionPolicy = options.finalDecisionPolicy;
+    this.preserveTypedValues = options.preserveTypedValues === true;
     this.sessionId = options.sessionId ?? "sess_unbound";
   }
 
@@ -203,11 +209,19 @@ export class VoiceBrowserRuntime {
         });
       }
 
+      turn.envelope = applyFinalDecisionPolicy(this.finalDecisionPolicy, {
+        intent: turn.intent,
+        snapshot: turn.snapshot,
+        envelope: turn.envelope,
+      });
+
       if (turn.envelope.decision === "reject") {
         return await this.finishRejected(turn, turn.envelope.failClosedReason ?? "SAFETY_POLICY_BLOCK");
       }
 
-      turn.intent = groundTypedValue(turn.intent, turn.envelope.selectedCandidate, turn.snapshot);
+      if (!this.preserveTypedValues) {
+        turn.intent = groundTypedValue(turn.intent, turn.envelope.selectedCandidate, turn.snapshot);
+      }
 
       if (turn.envelope.decision === "confirm") {
         return await this.pauseForConfirmation(turn);

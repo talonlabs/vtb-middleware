@@ -1,10 +1,12 @@
-# Release checklist for v0.1.0
+# Release checklist for v0.2.0
 
-This document is the release checklist for the public `@talonlabs/*` packages. Do not run `npm publish` from CI or from an unattended agent. A human maintainer publishes only after every verification command below is green. Developer-facing narrative notes live in [RELEASE_NOTES_v0.1.0.md](./RELEASE_NOTES_v0.1.0.md). Public package `repository` / `homepage` / `bugs` URLs and the npm scope use the neutral GitHub organization [`talonlabs`](https://github.com/talonlabs/vtb-middleware).
+This document is the release checklist for the public `@talonlabs/*` packages. Do not run `npm publish` from CI or from an unattended agent. A human maintainer publishes only after every verification command below is green. Developer-facing narrative notes for the previous public cut live in [RELEASE_NOTES_v0.1.0.md](./RELEASE_NOTES_v0.1.0.md). Public package `repository` / `homepage` / `bugs` URLs and the npm scope use the neutral GitHub organization [`talonlabs`](https://github.com/talonlabs/vtb-middleware).
+
+All 11 public workspace packages are aligned at `version: "0.2.0"`. Keep every public package on the same version so `npm run check:pack` and `npm run check:install-smoke` stay green.
 
 ## Public packages
 
-These 10 packages are publish-ready at `version: "0.1.0"`, `license: "MIT"`, and `publishConfig.access: "public"`:
+These 11 packages are publish-ready at `license: "MIT"` and `publishConfig.access: "public"`:
 
 1. `@talonlabs/protocol`
 2. `@talonlabs/adapter-spi`
@@ -16,10 +18,11 @@ These 10 packages are publish-ready at `version: "0.1.0"`, `license: "MIT"`, and
 8. `@talonlabs/adapter-agent-browser`
 9. `@talonlabs/adapter-cdp`
 10. `@talonlabs/sdk`
+11. `@talonlabs/mcp`
 
-`@talonlabs/dom-extractor` stays `"private": true`. No public adapter or `@talonlabs/sdk` import depends on it. Playwright, Agent Browser, and CDP adapters extract snapshots themselves. The extractor is used by internal tests, the demo studio, and the local e2e runner, and those consumers stay inside the monorepo.
+`@talonlabs/dom-extractor` stays `"private": true`. No public adapter, `@talonlabs/sdk`, or `@talonlabs/mcp` import depends on it. Playwright, Agent Browser, and CDP adapters extract snapshots themselves. The extractor is used by internal tests, the demo studio, and the local e2e runner, and those consumers stay inside the monorepo.
 
-The repository root, `evals/*`, `examples/*`, and `tools/*` are not published to npm; only the 10 public packages listed above are.
+The repository root, `evals/*`, `examples/*`, and `tools/*` are not published to npm; only the 11 public packages listed above are.
 
 ## Topological publish order
 
@@ -35,8 +38,9 @@ Publish in this order so every `@talonlabs/*` dependency already exists on the r
 8. `@talonlabs/adapter-agent-browser`
 9. `@talonlabs/adapter-cdp`
 10. `@talonlabs/sdk`
+11. `@talonlabs/mcp`
 
-`@talonlabs/core` depends on `@talonlabs/protocol` and `@talonlabs/adapter-spi`. `@talonlabs/sdk` depends on every other public package.
+`@talonlabs/core` depends on `@talonlabs/protocol` and `@talonlabs/adapter-spi`. `@talonlabs/sdk` depends on every other public package except `@talonlabs/mcp`. `@talonlabs/mcp` depends on protocol, core, matcher, voice-io, adapter-spi, and the three production adapters, and it is published last.
 
 ## Pre-publish verification
 
@@ -57,9 +61,9 @@ npm -w @talonlabs/evals run eval:asr-stress -- --check-gates
 npm -w @talonlabs/evals run eval:e2e-runtime -- --check-gates
 ```
 
-`npm run check:pack` inspects `npm pack --dry-run` output for compiled entrypoints and forbidden clutter.
+`npm run check:pack` inspects `npm pack --dry-run` output for compiled entrypoints and forbidden clutter. It also requires the `talon-mcp` binary on `@talonlabs/mcp`.
 
-`npm run check:install-smoke` packs the public tarballs, installs them into a fresh Node ESM project outside the monorepo, and runs a plain `node` consumer against `@talonlabs/sdk` and `@talonlabs/voice-io`.
+`npm run check:install-smoke` packs the public tarballs, installs them into a fresh Node ESM project outside the monorepo, runs a plain `node` consumer against `@talonlabs/sdk` and `@talonlabs/voice-io`, then spawns the installed `talon-mcp --demo` binary through a real MCP stdio client. That consumer lists `vtb_observe`, `vtb_act`, `vtb_status`, and `vtb_cancel`, runs observe plus a safe act, and verifies stdout contains only MCP JSON-RPC traffic.
 
 ## Publish commands
 
@@ -77,6 +81,7 @@ npm publish --workspace @talonlabs/adapter-playwright --access public
 npm publish --workspace @talonlabs/adapter-agent-browser --access public
 npm publish --workspace @talonlabs/adapter-cdp --access public
 npm publish --workspace @talonlabs/sdk --access public
+npm publish --workspace @talonlabs/mcp --access public
 ```
 
-After publishing, install `@talonlabs/sdk@0.1.0` in a clean project and repeat the consumer flow from `scripts/check-install-smoke.mjs`.
+After publishing, install `@talonlabs/sdk` and `@talonlabs/mcp` in a clean project and repeat the consumer flow from `scripts/check-install-smoke.mjs`.

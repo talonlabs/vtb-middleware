@@ -12,7 +12,8 @@
     "tools/*",
     "evals",
     "examples/quickstart",
-    "examples/streaming-voice"
+    "examples/streaming-voice",
+    "examples/mcp-agent"
   ],
   "scripts": {
     "build": "tsc -b --pretty false",
@@ -28,12 +29,13 @@
     "eval:benchmark-compare": "npm -w @talonlabs/evals run eval:benchmark-compare",
     "eval:live-web": "npm -w @talonlabs/evals run eval:live-web --",
     "eval:audio-e2e": "npm -w @talonlabs/evals run eval:audio-e2e --",
-    "test:e2e:browser": "vitest run tests/e2e/chromium-smoke.test.ts tests/e2e/sdk-chromium.test.ts tests/e2e/shadow-modal-live.test.ts",
+    "test:e2e:browser": "vitest run tests/e2e/chromium-smoke.test.ts tests/e2e/sdk-chromium.test.ts tests/e2e/shadow-modal-live.test.ts tests/e2e/mcp-chromium.test.ts",
     "export:schemas": "tsx packages/protocol/scripts/export-json-schema.ts",
     "prequickstart": "npm run build",
     "quickstart": "tsx examples/quickstart/index.ts"
   },
   "devDependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3",
     "@types/node": "^22.10.7",
     "tsx": "^4.19.2",
     "typescript": "^5.7.3",

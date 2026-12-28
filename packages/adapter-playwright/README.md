@@ -2,7 +2,7 @@
 
 Owner: Bot C.
 
-Production `BrowserAdapter` implementation backed by Playwright. The adapter accepts an injected Playwright `Page`, `BrowserContext`, or a lightweight Playwright-compatible page so unit and conformance tests can run without downloading Chromium. Real Playwright pages are supported through the same interface. If no driver is injected, `connect` attempts an optional `playwright` peer import.
+Production `BrowserAdapter` implementation backed by Playwright. The adapter accepts an injected Playwright `Page`, `BrowserContext`, or a lightweight Playwright-compatible page so unit and conformance tests can run without downloading Chromium. Real Playwright pages are supported through the same interface. If no driver is injected, `connect` attempts an optional `playwright` peer import. Optional `setNavigationGuard` blocks disallowed schemes, credential-bearing URLs, unlisted origins, redirects, and popups.
 
 ## Usage
 

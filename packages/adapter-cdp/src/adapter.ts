@@ -7,12 +7,14 @@ import {
 } from "@talonlabs/protocol";
 import {
   AdapterError,
+  evaluateNavigation,
   type AdapterAction,
   type AdapterActionResult,
   type AdapterCapabilities,
   type BrowserAdapter,
   type ConnectOptions,
   type ExecuteOptions,
+  type NavigationGuard,
   type SnapshotOptions,
 } from "@talonlabs/adapter-spi";
 import { openCdpPage, type AttachedCdpPage } from "./cdp-client.js";
@@ -37,7 +39,7 @@ import type { CdpPageLike } from "./page.js";
 
 const CDP_CAPABILITIES: AdapterCapabilities = {
   adapterId: "cdp-direct",
-  adapterVersion: "0.1.1",
+  adapterVersion: "0.2.0",
   displayName: "CDP Direct Browser Adapter",
   actions: ["click", "type", "select", "scroll", "navigate", "screenshot"],
   supportsAbort: true,
@@ -135,6 +137,7 @@ export class CdpBrowserAdapter implements BrowserAdapter {
   private closeHook: (() => Promise<void>) | undefined;
   private closePageOnDisconnect = false;
   private targets = new Map<string, ResolvedCdpTarget>();
+  private navigationGuard: NavigationGuard | null = null;
 
   constructor(options: CdpBrowserAdapterOptions = {}) {
     this.injectedPage = options.page;
@@ -162,6 +165,29 @@ export class CdpBrowserAdapter implements BrowserAdapter {
     }
     this.connected = true;
     this.sessionId = options.sessionId;
+    await this.applyNavigationGuard();
+  }
+
+  async setNavigationGuard(guard: NavigationGuard | null): Promise<void> {
+    this.navigationGuard = guard;
+    if (this.connected) {
+      await this.applyNavigationGuard();
+    }
+  }
+
+  private async applyNavigationGuard(): Promise<void> {
+    const page = this.page;
+    if (page?.installNavigationGuard) {
+      await page.installNavigationGuard(this.navigationGuard);
+    }
+  }
+
+  private assertNavigationAllowed(
+    url: string,
+    kind: "navigate" | "redirect" | "popup" | "link",
+    currentUrl?: string,
+  ): void {
+    evaluateNavigation(this.navigationGuard, { url, kind, currentUrl });
   }
 
   async disconnect(): Promise<void> {
@@ -309,6 +335,7 @@ export class CdpBrowserAdapter implements BrowserAdapter {
         return undefined;
       }
       case "navigate": {
+        this.assertNavigationAllowed(action.url, "navigate", this.lastUrl);
         if (!/^https?:\/\//.test(action.url)) {
           throw new AdapterError("NAVIGATION_FAILED", "Only http(s) URLs are supported.");
         }

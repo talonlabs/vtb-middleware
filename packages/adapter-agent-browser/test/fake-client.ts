@@ -71,6 +71,10 @@ export class FakeAgentBrowserClient implements AgentBrowserClient {
     this.connected = true;
   }
 
+  forceUrl(url: string): void {
+    this.page.url = url;
+  }
+
   private open(url: string): AgentBrowserCommandResult {
     if (!/^https?:\/\//.test(url) && url !== "about:blank") {
       return { success: false, error: `Navigation failed for ${url}`, code: "navigation_failed" };

@@ -19,7 +19,7 @@ import type {
 
 const MOCK_CAPABILITIES: AdapterCapabilities = {
   adapterId: "mock",
-  adapterVersion: "0.1.1",
+  adapterVersion: "0.2.0",
   displayName: "In-memory Mock Browser",
   actions: ["click", "type", "select", "scroll", "navigate", "screenshot"],
   supportsAbort: true,
@@ -60,6 +60,10 @@ export class MockBrowserAdapter implements BrowserAdapter {
   async disconnect(): Promise<void> {
     this.connected = false;
     this.sessionId = null;
+  }
+
+  replacePage(page: MockPage): void {
+    this.page = structuredClone(page);
   }
 
   getCapabilities(): AdapterCapabilities {

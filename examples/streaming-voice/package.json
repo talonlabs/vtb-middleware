@@ -9,7 +9,7 @@
     "typecheck": "tsc -p tsconfig.json --pretty false"
   },
   "dependencies": {
-    "@talonlabs/sdk": "^0.1.1",
-    "@talonlabs/voice-io": "^0.1.1"
+    "@talonlabs/sdk": "^0.2.0",
+    "@talonlabs/voice-io": "^0.2.0"
   }
 }

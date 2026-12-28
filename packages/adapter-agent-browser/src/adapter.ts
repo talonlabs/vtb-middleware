@@ -33,7 +33,7 @@ import {
 
 const AGENT_BROWSER_CAPABILITIES: AdapterCapabilities = {
   adapterId: "agent-browser",
-  adapterVersion: "0.1.1",
+  adapterVersion: "0.2.0",
   displayName: "Agent Browser Adapter",
   actions: ["click", "type", "select", "scroll", "navigate", "screenshot"],
   supportsAbort: true,

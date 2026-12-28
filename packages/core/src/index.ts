@@ -11,6 +11,7 @@ export { PluginRegistry } from "./registry.js";
 export { VoiceBrowserRuntime } from "./runtime.js";
 export { RuntimeStateMachine, isBusyState } from "./state-machine.js";
 export { applyConfidenceGate, rejectEnvelope } from "./confidence-gate.js";
+export { applyFinalDecisionPolicy } from "./final-decision-policy.js";
 export {
   classifyHighRiskAction,
   intentRequiresConfirmation,
@@ -26,6 +27,7 @@ export {
   type ElementMatcher,
   type FeedbackEvent,
   type FeedbackSink,
+  type FinalDecisionPolicy,
   type IntentNormalizer,
   type PendingConfirmation,
   type PluginContext,

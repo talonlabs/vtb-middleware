@@ -29,6 +29,8 @@ VoiceInput
 
 High-risk and confirmation-required intents are upgraded to `confirm` even if a matcher returns `execute`. The general classifier also treats destructive, irreversible, and financial click targets as confirmation-required. Schema-invalid envelopes fail closed.
 
+`VoiceBrowserRuntimeOptions.finalDecisionPolicy` runs after the confidence gate and adapter capability check. The policy may only preserve or tighten a decision. Invalid output fails closed with `SAFETY_POLICY_BLOCK`. `preserveTypedValues: true` skips speech-oriented typed-value grounding so structured callers keep the exact text they supplied. Both options default to the existing voice behavior.
+
 ## Cancellation and timeouts
 
 `VoiceBrowserRuntime.cancel()` aborts the in-flight `AbortController`. Normalization, matching, and execution observe the signal and settle in `canceled`. Per-step timeouts (`normalizeMs`, `captureMs`, `matchMs`, `executeMs`, `confirmMs`) abort the current step and report `TIMEOUT`, except confirm timeout which cancels the pending turn.

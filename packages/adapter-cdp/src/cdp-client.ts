@@ -1,4 +1,8 @@
-import { AdapterError } from "@talonlabs/adapter-spi";
+import {
+  AdapterError,
+  evaluateNavigation,
+  type NavigationGuard,
+} from "@talonlabs/adapter-spi";
 import { createDeferred } from "./deferred.js";
 import {
   CdpProtocolError,
@@ -313,11 +317,101 @@ export class CdpPage implements CdpPageLike {
   private readonly sessionId: string | undefined;
   private readonly timeoutMs: number;
   private pageEnabledPromise: Promise<void> | null = null;
+  private navigationGuard: NavigationGuard | null = null;
+  private navigationUnsubscribe: (() => void) | null = null;
+  private lastKnownUrl = "about:blank";
 
   constructor(options: CdpPageOptions) {
     this.transport = options.transport;
     this.sessionId = options.sessionId;
     this.timeoutMs = options.timeoutMs ?? 10_000;
+  }
+
+  async installNavigationGuard(guard: NavigationGuard | null): Promise<void> {
+    this.navigationGuard = guard;
+    this.navigationUnsubscribe?.();
+    this.navigationUnsubscribe = null;
+    if (!guard) {
+      try {
+        await this.send("Fetch.disable");
+      } catch {
+        // Fetch may not have been enabled.
+      }
+      return;
+    }
+    await this.ensurePageEnabled();
+    try {
+      await this.send("Target.setDiscoverTargets", { discover: true });
+    } catch {
+      // Target discovery is unavailable on some page-level sockets.
+    }
+    await this.send("Fetch.enable", {
+      patterns: [{ urlPattern: "*", requestStage: "Request" }],
+    });
+    this.navigationUnsubscribe = this.transport.onEvent((event) => {
+      void this.handleNavigationEvent(event);
+    });
+  }
+
+  private async handleNavigationEvent(event: CdpEvent): Promise<void> {
+    if (event.method === "Fetch.requestPaused") {
+      const requestId = typeof event.params.requestId === "string" ? event.params.requestId : "";
+      const request = event.params.request;
+      const url =
+        request && typeof request === "object" && typeof (request as { url?: unknown }).url === "string"
+          ? (request as { url: string }).url
+          : "";
+      const resourceType = typeof event.params.resourceType === "string" ? event.params.resourceType : "";
+      const isDocument = resourceType === "Document";
+      if (!requestId) {
+        return;
+      }
+      try {
+        if (isDocument && url) {
+          const redirected = typeof event.params.redirectedRequestId === "string";
+          evaluateNavigation(this.navigationGuard, {
+            url,
+            kind: redirected ? "redirect" : "navigate",
+            currentUrl: this.lastKnownUrl,
+          });
+        }
+        await this.send("Fetch.continueRequest", { requestId });
+      } catch {
+        try {
+          await this.send("Fetch.failRequest", { requestId, errorReason: "BlockedByClient" });
+        } catch {
+          // The paused request may already have been resolved.
+        }
+      }
+      return;
+    }
+    if (event.method === "Target.targetCreated" || event.method === "Page.windowOpen") {
+      const info =
+        event.params.targetInfo && typeof event.params.targetInfo === "object"
+          ? (event.params.targetInfo as { url?: unknown; targetId?: unknown; type?: unknown })
+          : event.params;
+      const url = typeof info.url === "string" ? info.url : "";
+      const targetId = typeof info.targetId === "string" ? info.targetId : "";
+      const type = typeof info.type === "string" ? info.type : "page";
+      if (!url || type !== "page") {
+        return;
+      }
+      try {
+        evaluateNavigation(this.navigationGuard, {
+          url,
+          kind: "popup",
+          currentUrl: this.lastKnownUrl,
+        });
+      } catch {
+        if (targetId) {
+          try {
+            await this.send("Target.closeTarget", { targetId });
+          } catch {
+            // Closing a blocked popup is best-effort.
+          }
+        }
+      }
+    }
   }
 
   async extractInteractiveElements(options: {
@@ -465,6 +559,11 @@ export class CdpPage implements CdpPageLike {
   }
 
   async navigate(url: string, signal?: AbortSignal): Promise<void> {
+    evaluateNavigation(this.navigationGuard, {
+      url,
+      kind: "navigate",
+      currentUrl: this.lastKnownUrl,
+    });
     if (!/^https?:\/\//.test(url)) {
       throw new AdapterError("NAVIGATION_FAILED", "Only http(s) URLs are supported.");
     }
@@ -490,8 +589,10 @@ export class CdpPage implements CdpPageLike {
       width?: unknown;
       height?: unknown;
     }>(PAGE_INFO_EXPRESSION, signal);
+    const url = typeof value?.url === "string" && value.url.length > 0 ? value.url : "about:blank";
+    this.lastKnownUrl = url;
     return {
-      url: typeof value?.url === "string" && value.url.length > 0 ? value.url : "about:blank",
+      url,
       title: typeof value?.title === "string" ? value.title : "",
       viewport: {
         width: Math.max(1, Number(value?.width) || 1280),
@@ -523,6 +624,8 @@ export class CdpPage implements CdpPageLike {
   }
 
   async close(): Promise<void> {
+    this.navigationUnsubscribe?.();
+    this.navigationUnsubscribe = null;
     await this.transport.close();
   }
 

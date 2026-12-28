@@ -36,7 +36,7 @@ Voice-to-Browser (VTB) is an open-source SDK you embed in your own application. 
 
 ## Quickstart
 
-Requires Node.js >= 20 and npm >= 10. [`@talonlabs/sdk`](https://www.npmjs.com/package/@talonlabs/sdk) and its nine companion packages are published on npm:
+Requires Node.js >= 20 and npm >= 10. [`@talonlabs/sdk`](https://www.npmjs.com/package/@talonlabs/sdk) and its ten companion packages are published on npm:
 
 ```bash
 npm install @talonlabs/sdk @talonlabs/adapter-playwright
@@ -73,6 +73,16 @@ await browser.close();
 ```
 
 The escaped string is the Chinese command for clicking Submit.
+
+### MCP server
+
+`@talonlabs/mcp` exposes a local stdio server for coding agents. The `talon-mcp` binary lists four tools: `vtb_observe`, `vtb_act`, `vtb_status`, and `vtb_cancel`. Structured actions still pass through the same confidence gates. High-risk actions wait for out-of-band approval; MCP tools cannot confirm them.
+
+```bash
+npx talon-mcp --demo
+```
+
+`--demo` starts a bundled mock fixture with no API keys. See the [MCP agent example](./examples/mcp-agent/README.md) and [`@talonlabs/mcp`](./packages/mcp/README.md).
 
 ### Streaming providers
 
@@ -167,7 +177,7 @@ Known limitations:
 
 ## Workspace layout
 
-The repository contains 10 public `@talonlabs/*` packages. Start with `@talonlabs/sdk`.
+The repository contains 11 public `@talonlabs/*` packages. Start with `@talonlabs/sdk`.
 
 | Package | Role |
 | --- | --- |
@@ -181,14 +191,16 @@ The repository contains 10 public `@talonlabs/*` packages. Start with `@talonlab
 | [`@talonlabs/adapter-playwright`](./packages/adapter-playwright/README.md) | Playwright adapter |
 | [`@talonlabs/adapter-cdp`](./packages/adapter-cdp/README.md) | Chrome DevTools Protocol adapter |
 | [`@talonlabs/adapter-agent-browser`](./packages/adapter-agent-browser/README.md) | Agent Browser adapter |
+| [`@talonlabs/mcp`](./packages/mcp/README.md) | Local MCP server and `talon-mcp` stdio binary |
 
-`@talonlabs/dom-extractor` remains private in v0.1.0; the public adapters extract their own snapshots.
+`@talonlabs/dom-extractor` remains private; the public adapters extract their own snapshots.
 
 ```text
 tools/synth-gen                   Synthetic cold-start generator
 evals                             Black-box evaluation harness
 examples/quickstart               Runnable @talonlabs/sdk quickstart
 examples/streaming-voice          Runnable streaming ASR/TTS example
+examples/mcp-agent                Runnable @talonlabs/mcp agent example
 examples/e2e-runner               Local bilingual end-to-end runner
 ```
 
@@ -197,8 +209,10 @@ examples/e2e-runner               Local bilingual end-to-end runner
 - [Architecture](./ARCHITECTURE.md)
 - [Quickstart example](./examples/quickstart/README.md)
 - [Streaming voice example](./examples/streaming-voice/README.md)
+- [MCP agent example](./examples/mcp-agent/README.md)
 - [End-to-end runner](./examples/e2e-runner/README.md)
 - [Evaluation harness](./evals/README.md)
+- [v0.2.0 release notes](https://github.com/talonlabs/vtb-middleware/releases/tag/v0.2.0)
 - [v0.1.1 release notes](https://github.com/talonlabs/vtb-middleware/releases/tag/v0.1.1)
 - [v0.1.0 release notes](./docs/RELEASE_NOTES_v0.1.0.md)
 - [Release checklist](./docs/RELEASE.md)
@@ -219,7 +233,7 @@ npm run check
 | `npm run check:boundary` | Check that public packages do not import closed-source modules |
 | `npm run check:language` | Check the repository's English-only source policy |
 | `npm run check:pack` | Build public packages and inspect their npm tarball contents |
-| `npm run check:install-smoke` | Pack public packages and test them in a fresh Node ESM project |
+| `npm run check:install-smoke` | Pack public packages, test them in a fresh Node ESM project, and spawn the installed `talon-mcp` binary |
 | `npm run export:schemas` | Export protocol JSON Schema documents |
 | `npm run test:e2e:browser` | Run Chromium end-to-end tests |
 

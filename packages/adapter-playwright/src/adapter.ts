@@ -7,12 +7,14 @@ import {
 } from "@talonlabs/protocol";
 import {
   AdapterError,
+  evaluateNavigation,
   type AdapterAction,
   type AdapterActionResult,
   type AdapterCapabilities,
   type BrowserAdapter,
   type ConnectOptions,
   type ExecuteOptions,
+  type NavigationGuard,
   type SnapshotOptions,
 } from "@talonlabs/adapter-spi";
 import {
@@ -28,6 +30,7 @@ import type {
   PlaywrightContextLike,
   PlaywrightLauncher,
   PlaywrightPageLike,
+  PlaywrightRouteLike,
 } from "./page.js";
 import { pngSize, toBase64 } from "./png.js";
 import {
@@ -39,7 +42,7 @@ import {
 
 const PLAYWRIGHT_CAPABILITIES: AdapterCapabilities = {
   adapterId: "playwright",
-  adapterVersion: "0.1.1",
+  adapterVersion: "0.2.0",
   displayName: "Playwright Browser Adapter",
   actions: ["click", "type", "select", "scroll", "navigate", "screenshot"],
   supportsAbort: true,
@@ -117,6 +120,9 @@ export class PlaywrightBrowserAdapter implements BrowserAdapter {
   private readonly detachedRetryCount: number;
   private closeHook: (() => Promise<void>) | undefined;
   private targets = new Map<string, ResolvedTarget>();
+  private navigationGuard: NavigationGuard | null = null;
+  private popupListener: ((popup: PlaywrightPageLike) => void) | null = null;
+  private pageListener: ((page: PlaywrightPageLike) => void) | null = null;
 
   constructor(options: PlaywrightBrowserAdapterOptions = {}) {
     this.injectedPage = options.page;
@@ -142,6 +148,104 @@ export class PlaywrightBrowserAdapter implements BrowserAdapter {
     }
     this.connected = true;
     this.sessionId = options.sessionId;
+    await this.applyNavigationGuard();
+  }
+
+  async setNavigationGuard(guard: NavigationGuard | null): Promise<void> {
+    this.navigationGuard = guard;
+    if (this.connected) {
+      await this.applyNavigationGuard();
+    }
+  }
+
+  private async applyNavigationGuard(): Promise<void> {
+    const page = this.page;
+    if (!page) {
+      return;
+    }
+    if (page.unroute) {
+      try {
+        await page.unroute("**/*");
+      } catch {
+        // No previous route handler.
+      }
+    }
+    if (this.popupListener && page.off) {
+      page.off("popup", this.popupListener);
+      this.popupListener = null;
+    }
+    const context = page.context?.() ?? this.injectedContext;
+    if (this.pageListener && context?.off) {
+      context.off("page", this.pageListener);
+      this.pageListener = null;
+    }
+    if (!this.navigationGuard) {
+      return;
+    }
+    if (page.route) {
+      await page.route("**/*", async (route: PlaywrightRouteLike) => {
+        await this.handlePlaywrightRoute(route, page.url());
+      });
+    }
+    if (page.on) {
+      this.popupListener = (popup) => {
+        void this.enforcePopup(popup, page.url());
+      };
+      page.on("popup", this.popupListener);
+    }
+    if (context?.on) {
+      this.pageListener = (opened) => {
+        if (opened !== page) {
+          void this.enforcePopup(opened, page.url());
+        }
+      };
+      context.on("page", this.pageListener);
+    }
+  }
+
+  private async handlePlaywrightRoute(route: PlaywrightRouteLike, currentUrl: string): Promise<void> {
+    const request = route.request();
+    const isNavigation =
+      request.isNavigationRequest?.() === true || request.resourceType?.() === "document";
+    if (!isNavigation) {
+      await route.continue();
+      return;
+    }
+    try {
+      evaluateNavigation(this.navigationGuard, {
+        url: request.url(),
+        kind: "redirect",
+        currentUrl,
+      });
+      await route.continue();
+    } catch {
+      await route.abort("blockedbyclient");
+    }
+  }
+
+  private async enforcePopup(popup: PlaywrightPageLike, currentUrl: string): Promise<void> {
+    const url = popup.url() || "about:blank";
+    try {
+      evaluateNavigation(this.navigationGuard, {
+        url,
+        kind: "popup",
+        currentUrl,
+      });
+    } catch {
+      try {
+        await popup.close?.();
+      } catch {
+        // Closing a blocked popup is best-effort.
+      }
+    }
+  }
+
+  private assertNavigationAllowed(
+    url: string,
+    kind: "navigate" | "redirect" | "popup" | "link",
+    currentUrl?: string,
+  ): void {
+    evaluateNavigation(this.navigationGuard, { url, kind, currentUrl });
   }
 
   async disconnect(): Promise<void> {
@@ -299,6 +403,7 @@ export class PlaywrightBrowserAdapter implements BrowserAdapter {
         return undefined;
       }
       case "navigate": {
+        this.assertNavigationAllowed(action.url, "navigate", page.url());
         if (!/^https?:\/\//.test(action.url)) {
           throw new AdapterError("NAVIGATION_FAILED", "Only http(s) URLs are supported.");
         }

@@ -85,6 +85,19 @@ Adapters declare `AdapterCapabilities` instead of forcing the core to special-ca
 
 Playwright and Agent Browser are the first production adapters. CDP Direct, Chrome Extension, Stagehand, and Browser Use can be added later without changing protocol contracts.
 
+## MCP agent surface
+
+`@talonlabs/mcp` is a local stdio server for coding agents. It composes `VoiceBrowserRuntime` directly and never wraps `VoiceBrowser.speak()`, so an agent cannot approve a pending high-risk confirmation by sending confirmation-like text through a tool.
+
+The server exposes four tools:
+
+- `vtb_observe` returns a compact, untrusted page of visible interactive elements.
+- `vtb_act` performs one structured action through the matcher confidence gates.
+- `vtb_status` returns the stored result for a request ID.
+- `vtb_cancel` cancels one active or pending request.
+
+Agent policy may only tighten execute, confirm, or reject decisions. Risky actions wait for an out-of-band local approval window. stdout carries only MCP JSON-RPC traffic; diagnostics go to stderr.
+
 ## Synthetic cold-start to user-session learning flywheel
 
 The matcher and intent normalizer cannot wait for production traffic.

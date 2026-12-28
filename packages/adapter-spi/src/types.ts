@@ -1,5 +1,6 @@
 import type { ActionResult, DOMSnapshot } from "@talonlabs/protocol";
 import type { AdapterCapabilities } from "./capabilities.js";
+import type { NavigationGuard } from "./navigation.js";
 
 export interface ConnectOptions {
   sessionId: string;
@@ -49,4 +50,9 @@ export interface BrowserAdapter {
   getCapabilities(): AdapterCapabilities;
   captureSnapshot(options: SnapshotOptions): Promise<DOMSnapshot>;
   executeAction(action: AdapterAction, options: ExecuteOptions): Promise<AdapterActionResult>;
+  /**
+   * Optional navigation guard. Custom adapters that implement only the original
+   * five methods remain valid BrowserAdapter implementations.
+   */
+  setNavigationGuard?(guard: NavigationGuard | null): void | Promise<void>;
 }
