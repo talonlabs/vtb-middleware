@@ -13,7 +13,8 @@
     "evals",
     "examples/quickstart",
     "examples/streaming-voice",
-    "examples/mcp-agent"
+    "examples/mcp-agent",
+    "examples/mcp-quickstart"
   ],
   "scripts": {
     "build": "tsc -b --pretty false",

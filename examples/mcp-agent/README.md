@@ -28,3 +28,5 @@ npx tsx packages/mcp/src/cli.ts --doctor
 ```
 
 `--demo` serves MCP on stdio with the mock fixture. `--doctor` prints Node, adapter, and browser readiness diagnostics. Diagnostics never share the MCP stdout channel when the server is running.
+
+To spawn the same server from an MCP client and drive a local HTML fixture in Chrome, see the [MCP quickstart](../mcp-quickstart/README.md). Cursor and Claude Desktop configs are in [`@talonlabs/mcp`](../../packages/mcp/README.md).

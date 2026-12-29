@@ -79,10 +79,11 @@ The escaped string is the Chinese command for clicking Submit.
 `@talonlabs/mcp` exposes a local stdio server for coding agents. The `talon-mcp` binary lists four tools: `vtb_observe`, `vtb_act`, `vtb_status`, and `vtb_cancel`. Structured actions still pass through the same confidence gates. High-risk actions wait for out-of-band approval; MCP tools cannot confirm them.
 
 ```bash
-npx talon-mcp --demo
+npx -y @talonlabs/mcp --demo
+npx -y @talonlabs/mcp@0.2.0 --demo
 ```
 
-`--demo` starts a bundled mock fixture with no API keys. See the [MCP agent example](./examples/mcp-agent/README.md) and [`@talonlabs/mcp`](./packages/mcp/README.md).
+`--demo` starts a bundled mock fixture with no API keys. Real-browser use needs at least one `--allow-origin` plus Chrome/Chromium for the default CDP adapter, or Playwright Chromium with `--adapter playwright`. Copy-paste Cursor (`.cursor/mcp.json`) and Claude Desktop (`claude_desktop_config.json`) configs are in [`@talonlabs/mcp`](./packages/mcp/README.md). See also the [MCP agent example](./examples/mcp-agent/README.md) and the [MCP quickstart](./examples/mcp-quickstart/README.md).
 
 ### Streaming providers
 
@@ -201,6 +202,7 @@ evals                             Black-box evaluation harness
 examples/quickstart               Runnable @talonlabs/sdk quickstart
 examples/streaming-voice          Runnable streaming ASR/TTS example
 examples/mcp-agent                Runnable @talonlabs/mcp agent example
+examples/mcp-quickstart           stdio MCP client and real-browser quickstart
 examples/e2e-runner               Local bilingual end-to-end runner
 ```
 
@@ -210,6 +212,8 @@ examples/e2e-runner               Local bilingual end-to-end runner
 - [Quickstart example](./examples/quickstart/README.md)
 - [Streaming voice example](./examples/streaming-voice/README.md)
 - [MCP agent example](./examples/mcp-agent/README.md)
+- [MCP quickstart](./examples/mcp-quickstart/README.md)
+- [`@talonlabs/mcp` client setup](./packages/mcp/README.md)
 - [End-to-end runner](./examples/e2e-runner/README.md)
 - [Evaluation harness](./evals/README.md)
 - [v0.2.0 release notes](https://github.com/talonlabs/vtb-middleware/releases/tag/v0.2.0)

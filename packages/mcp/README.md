@@ -32,6 +32,8 @@ The approval provider is injectable only through this local library API. MCP too
 
 ## CLI
 
+The published package exposes one binary: `talon-mcp`. `npx -y @talonlabs/mcp` and `npx -y @talonlabs/mcp@0.2.0` both run that binary.
+
 ```text
 talon-mcp --allow-origin <origin> [--allow-origin <origin> ...]
           [--adapter cdp|playwright|agent-browser]
@@ -43,10 +45,225 @@ talon-mcp --allow-origin <origin> [--allow-origin <origin> ...]
           [--doctor]
 ```
 
-At least one `--allow-origin` is required unless `--demo` or `--doctor` is set. stdout carries only MCP messages. Diagnostics go to stderr.
+`--help` and `-h` print this usage on stderr and exit 0.
 
-`--demo` starts a bundled mock fixture with no API keys and no closed-source modules. `--doctor` prints Node, adapter, and browser readiness diagnostics and does not start the MCP server. `--trace-file` is opt-in and writes redacted JSONL traces.
+At least one `--allow-origin` is required unless `--demo` or `--doctor` is set. Allowed origins must be exact HTTPS origins, or HTTP origins on loopback hosts such as `http://127.0.0.1:4173`. stdout carries only MCP messages. Diagnostics go to stderr.
+
+The default adapter is `cdp`. `--demo` starts a bundled mock fixture with no API keys and no closed-source modules. `--doctor` prints Node, adapter, and browser readiness diagnostics and does not start the MCP server. `--trace-file` is opt-in and writes redacted JSONL traces.
 
 `vtb_observe` returns compact pages of at most 50 elements and 12,000 bytes. Role, text, and viewport filters are supported. Pagination cursors stay stable for one snapshot and become invalid after a page, snapshot, or filter change.
 
 This package uses `@modelcontextprotocol/server` 2.6.0, which serves both 2026-07-28 and legacy 2025-era stdio clients.
+
+The four MCP tools are `vtb_observe`, `vtb_act`, `vtb_status`, and `vtb_cancel`.
+
+## Browser prerequisites
+
+Requires Node.js >= 20.
+
+| Adapter | What to install | Notes |
+| --- | --- | --- |
+| `cdp` (CLI default) | Local Chrome or Chromium | The CLI launches a browser. Set `VTB_CHROME_PATH`, `CHROME_PATH`, or `CHROMIUM_PATH` when the executable is not on a standard path. The CLI does not accept a CDP endpoint flag. |
+| `playwright` | `playwright` plus Chromium | `playwright` is an optional peer of `@talonlabs/adapter-playwright`. Install it next to the MCP server, then run `npx playwright install chromium`. |
+| `agent-browser` | Agent Browser CLI | Use this only when that runtime is already available. |
+| `--demo` | None | In-memory mock fixture. Use this for client setup checks and offline environments. |
+
+`--doctor` reports whether Node, the adapters, and a Chrome or Chromium executable are ready:
+
+```bash
+npx -y @talonlabs/mcp@0.2.0 --doctor
+```
+
+## Cursor
+
+Create `.cursor/mcp.json` in the project, or `~/.cursor/mcp.json` for every project. Restart or reload MCP after saving.
+
+Demo server, no browser required:
+
+```json
+{
+  "mcpServers": {
+    "talon-mcp": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@talonlabs/mcp@0.2.0", "--demo"]
+    }
+  }
+}
+```
+
+Real browser with the default CDP adapter. Replace the origin with the site the agent may open:
+
+```json
+{
+  "mcpServers": {
+    "talon-mcp": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@talonlabs/mcp@0.2.0",
+        "--adapter",
+        "cdp",
+        "--allow-origin",
+        "https://example.com"
+      ],
+      "env": {
+        "VTB_CHROME_PATH": "/usr/bin/google-chrome"
+      }
+    }
+  }
+}
+```
+
+Playwright adapter:
+
+```json
+{
+  "mcpServers": {
+    "talon-mcp": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@talonlabs/mcp@0.2.0",
+        "--adapter",
+        "playwright",
+        "--allow-origin",
+        "https://example.com"
+      ]
+    }
+  }
+}
+```
+
+Unpinned latest published package:
+
+```json
+{
+  "mcpServers": {
+    "talon-mcp": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@talonlabs/mcp", "--demo"]
+    }
+  }
+}
+```
+
+From a source checkout of `talonlabs/vtb-middleware`, build first (`npm ci && npm run build`), then point Cursor at the compiled CLI:
+
+```json
+{
+  "mcpServers": {
+    "talon-mcp": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "${workspaceFolder}/packages/mcp/dist/cli.js",
+        "--demo"
+      ]
+    }
+  }
+}
+```
+
+## Claude Desktop
+
+Edit `claude_desktop_config.json`:
+
+- macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`
+- Windows: `%APPDATA%\Claude\claude_desktop_config.json`
+- Linux: `~/.config/Claude/claude_desktop_config.json`
+
+Quit and reopen Claude Desktop after saving. If `npx` is not on the app `PATH`, set `command` to the absolute path of `npx`.
+
+Demo server:
+
+```json
+{
+  "mcpServers": {
+    "talon-mcp": {
+      "command": "npx",
+      "args": ["-y", "@talonlabs/mcp@0.2.0", "--demo"]
+    }
+  }
+}
+```
+
+Real browser with CDP:
+
+```json
+{
+  "mcpServers": {
+    "talon-mcp": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@talonlabs/mcp@0.2.0",
+        "--adapter",
+        "cdp",
+        "--allow-origin",
+        "https://example.com"
+      ],
+      "env": {
+        "VTB_CHROME_PATH": "/usr/bin/google-chrome"
+      }
+    }
+  }
+}
+```
+
+Playwright adapter:
+
+```json
+{
+  "mcpServers": {
+    "talon-mcp": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@talonlabs/mcp@0.2.0",
+        "--adapter",
+        "playwright",
+        "--allow-origin",
+        "https://example.com"
+      ]
+    }
+  }
+}
+```
+
+## Local and npx usage
+
+```bash
+npx -y @talonlabs/mcp --demo
+npx -y @talonlabs/mcp@0.2.0 --demo
+npx -y @talonlabs/mcp@0.2.0 --doctor
+npx -y @talonlabs/mcp@0.2.0 --adapter cdp --allow-origin https://example.com
+npx -y @talonlabs/mcp@0.2.0 --adapter playwright --allow-origin http://127.0.0.1:4173
+```
+
+After a global or local install, the same flags work with `talon-mcp`:
+
+```bash
+npm install -g @talonlabs/mcp@0.2.0
+talon-mcp --demo
+```
+
+From a source checkout:
+
+```bash
+npm ci
+npm run build
+node packages/mcp/dist/cli.js --demo
+node packages/mcp/dist/cli.js --doctor
+node packages/mcp/dist/cli.js --adapter cdp --allow-origin http://127.0.0.1:4173
+```
+
+`--approval none` is useful for unattended smoke runs. Leave the default `--approval local` when a person can approve high-risk actions.
+
+## Quickstart
+
+- Bundled mock agent workflow: [`examples/mcp-agent`](../../examples/mcp-agent/README.md)
+- stdio client that lists tools and drives a local HTML fixture in Chrome, with a `--demo` fallback: [`examples/mcp-quickstart`](../../examples/mcp-quickstart/README.md)

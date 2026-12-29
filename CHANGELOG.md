@@ -2,6 +2,12 @@
 
 All notable public changes in this repository are listed here. Dates follow the merged pull request history.
 
+## MCP client setup docs and quickstart
+
+- Adds copy-pasteable Cursor and Claude Desktop MCP configs for `@talonlabs/mcp@0.2.0`, including `npx` usage and CDP/Playwright browser prerequisites.
+- Adds `examples/mcp-quickstart`, a stdio MCP client that lists the four VTB tools and drives a local HTML fixture in Chrome, with a `--demo` fallback for offline environments.
+- Adds automated checks for the `talon-mcp` CLI entrypoint, the published JSON client snippets, and the quickstart smoke path.
+
 ## Milestone M10.5 — Packaging, boundary regression tests, and v0.2.0 release prep
 
 - Adds `@talonlabs/mcp` as the 11th public package in `check:pack`, `check:install-smoke`, `export-public`, and [docs/RELEASE.md](./docs/RELEASE.md). `@talonlabs/dom-extractor` stays private.

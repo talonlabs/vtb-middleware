@@ -1,0 +1,16 @@
+{
+  "name": "@talonlabs/mcp-quickstart",
+  "version": "0.0.0",
+  "private": true,
+  "description": "stdio MCP client quickstart that lists @talonlabs/mcp tools and drives a local browser fixture.",
+  "type": "module",
+  "scripts": {
+    "start": "tsx index.ts",
+    "typecheck": "tsc -p tsconfig.json --pretty false"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/client": "2.6.0",
+    "@talonlabs/adapter-cdp": "^0.2.0",
+    "@talonlabs/mcp": "^0.2.0"
+  }
+}
