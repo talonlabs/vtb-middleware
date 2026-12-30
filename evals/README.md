@@ -1,6 +1,6 @@
 # `@talonlabs/evals`
 
-Owner: Bot E.
+Maintained by Talon Labs Contributors.
 
 Black-box evaluation and calibration harness. A candidate solver receives only protocol payloads (`VoiceInput`, `DOMSnapshot`, expected `IntentIR`) and returns a decision, selected element, confidence, and latency. The harness never imports matcher or adapter internals.
 

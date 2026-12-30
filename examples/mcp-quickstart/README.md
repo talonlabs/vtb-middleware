@@ -41,7 +41,7 @@ npx -y @talonlabs/mcp@0.2.0 --demo
 npx -y @talonlabs/mcp@0.2.0 --doctor
 ```
 
-Copy-paste Cursor and Claude Desktop configs live in [`packages/mcp/README.md`](../../packages/mcp/README.md).
+Copy-paste Cursor, Claude Desktop, Claude Code, and Codex CLI configs live in [`packages/mcp/README.md`](../../packages/mcp/README.md).
 
 ## Expected output
 

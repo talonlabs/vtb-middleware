@@ -234,6 +234,139 @@ Playwright adapter:
 }
 ```
 
+## Claude Code
+
+Claude Code reads project servers from `.mcp.json` in the repository root. Local and user scopes live in `~/.claude.json`. After saving a project file, start a new Claude Code session and approve the server if prompted. Use `/mcp` to confirm that `talon-mcp` is connected.
+
+Register the demo server from the CLI:
+
+```bash
+claude mcp add --transport stdio --scope project talon-mcp -- npx -y @talonlabs/mcp@0.2.0 --demo
+```
+
+The `--` separator keeps Claude Code from parsing the server flags. `--scope project` writes `.mcp.json`. Omit it to keep the server private to the current project.
+
+Demo server, no browser required:
+
+```json
+{
+  "mcpServers": {
+    "talon-mcp": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@talonlabs/mcp@0.2.0", "--demo"]
+    }
+  }
+}
+```
+
+Real browser with the default CDP adapter. Replace the origin with the site the agent may open:
+
+```json
+{
+  "mcpServers": {
+    "talon-mcp": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@talonlabs/mcp@0.2.0",
+        "--adapter",
+        "cdp",
+        "--allow-origin",
+        "https://example.com"
+      ],
+      "env": {
+        "VTB_CHROME_PATH": "/usr/bin/google-chrome"
+      }
+    }
+  }
+}
+```
+
+Playwright adapter:
+
+```json
+{
+  "mcpServers": {
+    "talon-mcp": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@talonlabs/mcp@0.2.0",
+        "--adapter",
+        "playwright",
+        "--allow-origin",
+        "https://example.com"
+      ]
+    }
+  }
+}
+```
+
+From a source checkout of `talonlabs/vtb-middleware`, build first (`npm ci && npm run build`), then point Claude Code at the compiled CLI. `${CLAUDE_PROJECT_DIR:-.}` resolves the project root when Claude Code expands variables in `.mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "talon-mcp": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "${CLAUDE_PROJECT_DIR:-.}/packages/mcp/dist/cli.js",
+        "--demo"
+      ]
+    }
+  }
+}
+```
+
+## Codex CLI
+
+Codex CLI stores MCP servers in `~/.codex/config.toml`. A trusted project can also use `.codex/config.toml`. The ChatGPT desktop app, Codex CLI, and IDE extension share this configuration. After saving, run `codex mcp list` or `/mcp` in the TUI to confirm that `talon-mcp` is connected.
+
+Register the demo server from the CLI:
+
+```bash
+codex mcp add talon-mcp -- npx -y @talonlabs/mcp@0.2.0 --demo
+```
+
+Demo server, no browser required:
+
+```toml
+[mcp_servers.talon-mcp]
+command = "npx"
+args = ["-y", "@talonlabs/mcp@0.2.0", "--demo"]
+```
+
+Real browser with the default CDP adapter. Replace the origin with the site the agent may open:
+
+```toml
+[mcp_servers.talon-mcp]
+command = "npx"
+args = ["-y", "@talonlabs/mcp@0.2.0", "--adapter", "cdp", "--allow-origin", "https://example.com"]
+
+[mcp_servers.talon-mcp.env]
+VTB_CHROME_PATH = "/usr/bin/google-chrome"
+```
+
+Playwright adapter:
+
+```toml
+[mcp_servers.talon-mcp]
+command = "npx"
+args = ["-y", "@talonlabs/mcp@0.2.0", "--adapter", "playwright", "--allow-origin", "https://example.com"]
+```
+
+From a source checkout of `talonlabs/vtb-middleware`, build first (`npm ci && npm run build`), then point Codex at the compiled CLI:
+
+```toml
+[mcp_servers.talon-mcp]
+command = "node"
+args = ["packages/mcp/dist/cli.js", "--demo"]
+```
+
 ## Local and npx usage
 
 ```bash
@@ -261,9 +394,10 @@ node packages/mcp/dist/cli.js --doctor
 node packages/mcp/dist/cli.js --adapter cdp --allow-origin http://127.0.0.1:4173
 ```
 
-`--approval none` is useful for unattended smoke runs. Leave the default `--approval local` when a person can approve high-risk actions.
+`--approval none` is useful for unattended smoke runs. Leave the default `--approval local` when a person can approve high-risk actions. `--demo` defaults to `--approval none`; pass `--approval local` with `--demo` when a pending high-risk action should wait for out-of-band approval.
 
 ## Quickstart
 
 - Bundled mock agent workflow: [`examples/mcp-agent`](../../examples/mcp-agent/README.md)
 - stdio client that lists tools and drives a local HTML fixture in Chrome, with a `--demo` fallback: [`examples/mcp-quickstart`](../../examples/mcp-quickstart/README.md)
+- Reproducible stdio benchmark across observe, navigation, extraction, and safety scenarios: `node scripts/bench-mcp.mjs --out bench-mcp-out`

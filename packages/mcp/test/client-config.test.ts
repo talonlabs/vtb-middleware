@@ -33,15 +33,100 @@ function asClientConfigs(blocks: unknown[]): McpJsonConfig[] {
   });
 }
 
+function extractTomlBlocks(markdown: string): string[] {
+  const blocks: string[] = [];
+  const pattern = /```toml\n([\s\S]*?)```/g;
+  for (const match of markdown.matchAll(pattern)) {
+    blocks.push(match[1] ?? "");
+  }
+  return blocks;
+}
+
+function parseTomlString(value: string): string {
+  const trimmed = value.trim();
+  if (
+    (trimmed.startsWith('"') && trimmed.endsWith('"')) ||
+    (trimmed.startsWith("'") && trimmed.endsWith("'"))
+  ) {
+    return trimmed.slice(1, -1);
+  }
+  throw new Error(`Expected a TOML string, got: ${value}`);
+}
+
+function parseTomlStringArray(value: string): string[] {
+  const trimmed = value.trim();
+  if (!trimmed.startsWith("[") || !trimmed.endsWith("]")) {
+    throw new Error(`Expected a TOML array, got: ${value}`);
+  }
+  const inner = trimmed.slice(1, -1).trim();
+  if (inner.length === 0) {
+    return [];
+  }
+  return inner.split(",").map((item) => parseTomlString(item));
+}
+
+interface CodexServerConfig {
+  command?: string;
+  args?: string[];
+  env?: Record<string, string>;
+}
+
+function parseCodexMcpToml(block: string): CodexServerConfig {
+  const config: CodexServerConfig = { env: {} };
+  let inEnvTable = false;
+  for (const rawLine of block.split("\n")) {
+    const line = rawLine.trim();
+    if (line.length === 0 || line.startsWith("#")) {
+      continue;
+    }
+    if (line === "[mcp_servers.talon-mcp.env]") {
+      inEnvTable = true;
+      continue;
+    }
+    if (line.startsWith("[")) {
+      inEnvTable = false;
+      continue;
+    }
+    const separator = line.indexOf("=");
+    if (separator < 0) {
+      throw new Error(`Invalid TOML assignment: ${line}`);
+    }
+    const key = line.slice(0, separator).trim();
+    const value = line.slice(separator + 1).trim();
+    if (inEnvTable) {
+      config.env![key] = parseTomlString(value);
+      continue;
+    }
+    if (key === "command") {
+      config.command = parseTomlString(value);
+    } else if (key === "args") {
+      config.args = parseTomlStringArray(value);
+    }
+  }
+  return config;
+}
+
+function assertLaunchArgs(args: string[]): void {
+  expect(args.every((item) => typeof item === "string")).toBe(true);
+  const joined = args.join(" ");
+  expect(joined.includes("@talonlabs/mcp") || joined.includes("packages/mcp/dist/cli.js")).toBe(true);
+  expect(joined.includes("--demo") || joined.includes("--allow-origin")).toBe(true);
+}
+
+function sectionBetween(markdown: string, start: string, end: string): string {
+  const from = markdown.split(start)[1] ?? "";
+  return from.split(end)[0] ?? "";
+}
+
 describe("MCP client setup snippets", () => {
   it("keeps every JSON fence in the MCP README valid", () => {
     const blocks = extractJsonBlocks(mcpReadme);
-    expect(blocks.length).toBeGreaterThanOrEqual(8);
+    expect(blocks.length).toBeGreaterThanOrEqual(12);
   });
 
   it("documents Cursor and Claude Desktop configs that launch @talonlabs/mcp", () => {
     const configs = asClientConfigs(extractJsonBlocks(mcpReadme));
-    expect(configs.length).toBeGreaterThanOrEqual(7);
+    expect(configs.length).toBeGreaterThanOrEqual(11);
 
     const serialized = JSON.stringify(configs);
     expect(serialized).toContain("@talonlabs/mcp@0.2.0");
@@ -61,13 +146,7 @@ describe("MCP client setup snippets", () => {
       for (const server of servers) {
         expect(typeof server.command).toBe("string");
         expect(Array.isArray(server.args)).toBe(true);
-        const args = server.args as unknown[];
-        expect(args.every((item) => typeof item === "string")).toBe(true);
-        const joined = args.join(" ");
-        expect(
-          joined.includes("@talonlabs/mcp") || joined.includes("packages/mcp/dist/cli.js"),
-        ).toBe(true);
-        expect(joined.includes("--demo") || joined.includes("--allow-origin")).toBe(true);
+        assertLaunchArgs(server.args as string[]);
       }
     }
   });
@@ -83,9 +162,54 @@ describe("MCP client setup snippets", () => {
     }
   });
 
+  it("documents Claude Code configs that launch @talonlabs/mcp over stdio", () => {
+    expect(mcpReadme).toContain("## Claude Code");
+    expect(mcpReadme).toContain(".mcp.json");
+    expect(mcpReadme).toContain("claude mcp add");
+    const section = sectionBetween(mcpReadme, "## Claude Code", "## Codex CLI");
+    const configs = asClientConfigs(extractJsonBlocks(section));
+    expect(configs.length).toBeGreaterThanOrEqual(4);
+    for (const config of configs) {
+      const servers = Object.values(config.mcpServers ?? {});
+      expect(servers.length).toBeGreaterThan(0);
+      for (const server of servers) {
+        expect(server.type).toBe("stdio");
+        expect(typeof server.command).toBe("string");
+        expect(Array.isArray(server.args)).toBe(true);
+        assertLaunchArgs(server.args as string[]);
+      }
+    }
+    expect(section).toContain("@talonlabs/mcp@0.2.0");
+    expect(section).toContain("--demo");
+    expect(section).toContain("--allow-origin");
+  });
+
+  it("documents Codex CLI TOML configs that launch @talonlabs/mcp", () => {
+    expect(mcpReadme).toContain("## Codex CLI");
+    expect(mcpReadme).toContain("~/.codex/config.toml");
+    expect(mcpReadme).toContain(".codex/config.toml");
+    expect(mcpReadme).toContain("codex mcp add");
+    const section = sectionBetween(mcpReadme, "## Codex CLI", "## Local and npx usage");
+    const blocks = extractTomlBlocks(section);
+    expect(blocks.length).toBeGreaterThanOrEqual(4);
+    for (const block of blocks) {
+      expect(block).toContain("[mcp_servers.talon-mcp]");
+      const config = parseCodexMcpToml(block);
+      expect(typeof config.command).toBe("string");
+      expect(Array.isArray(config.args)).toBe(true);
+      assertLaunchArgs(config.args ?? []);
+    }
+    expect(section).toContain("@talonlabs/mcp@0.2.0");
+    expect(section).toContain("--demo");
+    expect(section).toContain("--allow-origin");
+    expect(section).toContain("VTB_CHROME_PATH");
+  });
+
   it("links the MCP package docs and quickstart from the root README", () => {
     expect(rootReadme).toContain("./packages/mcp/README.md");
     expect(rootReadme).toContain("./examples/mcp-quickstart/README.md");
     expect(rootReadme).toContain("npx -y @talonlabs/mcp");
+    expect(rootReadme).toContain("Claude Code");
+    expect(rootReadme).toContain("Codex CLI");
   });
 });

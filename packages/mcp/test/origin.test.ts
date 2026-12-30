@@ -156,6 +156,12 @@ describe("MCP origin enforcement and adapter parity", () => {
     });
   });
 
+  it("keeps demo approval unavailable by default and honors explicit local approval", () => {
+    expect(parseCliOptions(["--demo"]).approval).toBe("none");
+    expect(parseCliOptions(["--demo", "--approval", "local"]).approval).toBe("local");
+    expect(parseCliOptions(["--demo", "--approval", "none"]).approval).toBe("none");
+  });
+
   it("loads the selected CLI adapter implementation", async () => {
     const cdp = await loadCliAdapter("cdp");
     const playwright = await loadCliAdapter("playwright");

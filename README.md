@@ -83,7 +83,7 @@ npx -y @talonlabs/mcp --demo
 npx -y @talonlabs/mcp@0.2.0 --demo
 ```
 
-`--demo` starts a bundled mock fixture with no API keys. Real-browser use needs at least one `--allow-origin` plus Chrome/Chromium for the default CDP adapter, or Playwright Chromium with `--adapter playwright`. Copy-paste Cursor (`.cursor/mcp.json`) and Claude Desktop (`claude_desktop_config.json`) configs are in [`@talonlabs/mcp`](./packages/mcp/README.md). See also the [MCP agent example](./examples/mcp-agent/README.md) and the [MCP quickstart](./examples/mcp-quickstart/README.md).
+`--demo` starts a bundled mock fixture with no API keys. Real-browser use needs at least one `--allow-origin` plus Chrome/Chromium for the default CDP adapter, or Playwright Chromium with `--adapter playwright`. Copy-paste Cursor (`.cursor/mcp.json`), Claude Desktop (`claude_desktop_config.json`), Claude Code (`.mcp.json`), and Codex CLI (`~/.codex/config.toml`) configs are in [`@talonlabs/mcp`](./packages/mcp/README.md). See also the [MCP agent example](./examples/mcp-agent/README.md) and the [MCP quickstart](./examples/mcp-quickstart/README.md).
 
 ### Streaming providers
 
@@ -240,6 +240,7 @@ npm run check
 | `npm run check:install-smoke` | Pack public packages, test them in a fresh Node ESM project, and spawn the installed `talon-mcp` binary |
 | `npm run export:schemas` | Export protocol JSON Schema documents |
 | `npm run test:e2e:browser` | Run Chromium end-to-end tests |
+| `npm run bench:mcp` | Run the `@talonlabs/mcp` stdio benchmark harness |
 
 `npm test` runs the import-boundary check, the language check, protocol contract tests, adapter conformance tests, SDK tests, and a negative boundary fixture. Live Chromium coverage for `@talonlabs/sdk` lives in [`tests/e2e/sdk-chromium.test.ts`](./tests/e2e/sdk-chromium.test.ts) and runs in the `browser-e2e` CI job against the `playwright` and `cdp` presets.
 

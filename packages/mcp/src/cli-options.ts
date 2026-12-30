@@ -29,6 +29,7 @@ export function parseCliOptions(argv: string[]): CliOptions {
   let mode: AgentMode = "guarded";
   let headed = false;
   let approval: "local" | "none" = "local";
+  let approvalSpecified = false;
   let demo = false;
   let doctor = false;
   let traceFile: string | undefined;
@@ -81,6 +82,7 @@ export function parseCliOptions(argv: string[]): CliOptions {
         throw new Error("--approval must be local or none.");
       }
       approval = value;
+      approvalSpecified = true;
       continue;
     }
     if (arg === "--trace-file") {
@@ -120,7 +122,7 @@ export function parseCliOptions(argv: string[]): CliOptions {
     adapter: demo ? "mock" : adapter,
     mode,
     headed,
-    approval: demo && approval === "local" ? "none" : approval,
+    approval: demo && !approvalSpecified ? "none" : approval,
     demo,
     doctor,
     ...(traceFile ? { traceFile } : {}),

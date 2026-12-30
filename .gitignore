@@ -10,3 +10,4 @@ packages/*/tsconfig.tsbuildinfo
 .vite/
 .turbo/
 evals/.cache/
+bench-mcp-out/

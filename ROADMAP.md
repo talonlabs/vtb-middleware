@@ -13,7 +13,7 @@ Deliverables:
 - TypeScript strict workspace, boundary check, language check
 - `@talonlabs/protocol` `schemaVersion` `1.0.0`
 - `@talonlabs/adapter-spi` with mock adapter and conformance suite
-- Reserved directories for Bot A-F
+- Reserved package directories for later phases
 
 Acceptance gates:
 
@@ -29,9 +29,9 @@ Dependencies: P0 contracts and SPI.
 
 Parallel work:
 
-- Bot B: DOM extractor and matcher
-- Bot C: Playwright and Agent Browser adapters
-- Bot D: voice I/O ingest and barge-in plumbing
+- DOM extractor and matcher
+- Playwright and Agent Browser adapters
+- Voice I/O ingest and barge-in plumbing
 
 Acceptance gates:
 
@@ -46,8 +46,8 @@ Dependencies: P1 matcher and at least one production adapter.
 
 Parallel work:
 
-- Bot A: `packages/core` orchestration of VoiceInput -> IntentIR -> match -> gated execute
-- Bot D: spoken and textual feedback from `ActionResult`
+- `packages/core` orchestration of VoiceInput -> IntentIR -> match -> gated execute
+- Spoken and textual feedback from `ActionResult`
 
 Acceptance gates:
 
@@ -60,8 +60,6 @@ Acceptance gates:
 
 Dependencies: P1 matcher outputs and P0 protocol fixtures.
 
-Owner: Bot E, with fixture review from Bot B.
-
 Acceptance gates:
 
 - Synthetic generator emits >= 1,000 labeled cases covering `en`, `zh`, and `mixed`
@@ -73,7 +71,7 @@ Acceptance gates:
 
 Dependencies: P2 pipeline contracts and P3 eval baseline.
 
-Owner: Bot F. Imports limited to `@talonlabs/protocol`.
+Imports limited to `@talonlabs/protocol`.
 
 Acceptance gates:
 
@@ -96,8 +94,6 @@ Acceptance gates:
 ## P6 — Local MCP server and v0.2.0 packaging
 
 Dependencies: P2 core pipeline, P5 adapters, and frozen protocol `schemaVersion` `1.0.0`.
-
-Owner: Bot G for `packages/mcp/` and `examples/mcp-agent/`. Packaging, boundary checks, and release docs stay with Bot A.
 
 Deliverables:
 

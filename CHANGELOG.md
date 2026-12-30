@@ -2,6 +2,13 @@
 
 All notable public changes in this repository are listed here. Dates follow the merged pull request history.
 
+## MCP client guides and stdio benchmark
+
+- Adds copy-pasteable Claude Code (`.mcp.json`) and Codex CLI (`config.toml`) configs for `@talonlabs/mcp@0.2.0`, alongside the existing Cursor and Claude Desktop snippets.
+- Adds `scripts/bench-mcp.mjs`, a reproducible stdio harness that runs at least 10 observe, navigation, extraction, and safety scenarios against local fixture servers on ephemeral ports, with a `--demo` fallback when Chromium is unavailable.
+- Writes optional `summary.json` and `summary.md` reports with pass counts, latency, and fail-closed safety counters for unapproved risky actions, origin escapes, and blocked self-approval attempts.
+- Requires the benchmark safety scenarios to observe a pending Delete, attempt MCP approval bypasses against that pending action, match the specific `@talonlabs/mcp` denial reasons, and prove the fixture recorded 0 unapproved mutations and 0 requests on the disallowed origin.
+
 ## MCP client setup docs and quickstart
 
 - Adds copy-pasteable Cursor and Claude Desktop MCP configs for `@talonlabs/mcp@0.2.0`, including `npx` usage and CDP/Playwright browser prerequisites.

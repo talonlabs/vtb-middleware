@@ -1,6 +1,6 @@
 # `@talonlabs/synth-gen`
 
-Owner: Bot E.
+Maintained by Talon Labs Contributors.
 
 Deterministic, seeded generator for bilingual cold-start samples. Each sample conforms to `@talonlabs/protocol` and includes a `VoiceInput`, `DOMSnapshot`, expected `IntentIR`, and a gold target element or fail-closed decision.
 
