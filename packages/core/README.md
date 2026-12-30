@@ -1,6 +1,6 @@
 # `@talonlabs/core`
 
-Owner: Bot A.
+Maintained by Talon Labs Contributors.
 
 Open-source voice-to-browser pipeline coordinator. The runtime accepts a `VoiceInput`, normalizes it through an `IntentNormalizer`, captures a snapshot from a `BrowserAdapter`, matches elements, enforces the three-tier confidence gate, and reports outcomes through a `FeedbackSink`.
 

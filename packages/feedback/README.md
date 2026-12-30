@@ -1,6 +1,6 @@
 # `@talonlabs/feedback`
 
-Owner: Bot D.
+Maintained by Talon Labs Contributors.
 
 Bilingual spoken and structured UI feedback after confidence-gated browser actions.
 

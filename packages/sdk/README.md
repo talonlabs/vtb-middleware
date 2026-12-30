@@ -1,6 +1,6 @@
 # `@talonlabs/sdk`
 
-High-level Voice-to-Browser facade. `createVoiceBrowser()` wires the open-source runtime, matcher, feedback, and a built-in bilingual intent normalizer so applications can speak a command without assembling the pipeline by hand. Milestone M3 adds `createStream()` for partial ASR, final turns, and barge-in.
+High-level Voice-to-Browser facade. `createVoiceBrowser()` wires the open-source runtime, matcher, feedback, and a built-in bilingual intent normalizer so applications can speak a command without assembling the pipeline by hand. The runtime also provides `createStream()` for partial ASR, final turns, and barge-in.
 
 The facade is built on `@talonlabs/protocol`, `@talonlabs/core`, `@talonlabs/adapter-spi`, and the built-in adapters. Closed-source modules are not imported.
 

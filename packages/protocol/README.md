@@ -1,6 +1,6 @@
 # `@talonlabs/protocol`
 
-Frozen T-01 contracts for schema version `1.0.0`.
+Frozen contracts for schema version `1.0.0`.
 
 This package is the only open-source surface that external closed-source services may import. It exports TypeScript types, Zod runtime validators, fail-closed policy invariants, PII rejection rules, and JSON Schema documents.
 

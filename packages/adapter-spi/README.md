@@ -1,6 +1,6 @@
 # `@talonlabs/adapter-spi`
 
-T-07 BrowserAdapter SPI. Playwright and Agent Browser are the first production adapters. Future adapters such as CDP Direct, Chrome Extension, Stagehand, and Browser Use plug in through capability declarations and the shared conformance suite.
+BrowserAdapter SPI. Playwright and Agent Browser are the first production adapters. Future adapters such as CDP Direct, Chrome Extension, Stagehand, and Browser Use plug in through capability declarations and the shared conformance suite.
 
 ## Interface
 

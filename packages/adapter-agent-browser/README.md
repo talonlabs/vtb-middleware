@@ -1,6 +1,6 @@
 # `@talonlabs/adapter-agent-browser`
 
-Owner: Bot C.
+Maintained by Talon Labs Contributors.
 
 Production `BrowserAdapter` that bridges Voice-to-Browser to the `agent-browser` CLI. Tests inject a session client so the conformance suite can run without launching Chrome. Production use shells out to `agent-browser --json` and maps ref-based accessibility snapshots onto `@talonlabs/protocol` `DOMSnapshot` documents.
 

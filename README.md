@@ -256,10 +256,20 @@ npm -w @talonlabs/evals run eval:audio-e2e-model-compare
 
 Browser evaluations need Playwright Chromium. Audio evaluations also need ffmpeg and Python `faster-whisper` and `edge-tts`. See the [evaluation harness](./evals/README.md) for setup.
 
-## Related project
-
-[RIFT](https://github.com/talonlabs/rift) is a sibling project from Talon Labs that turns AI-explored test paths into human-confirmed, deterministic browser regression tests.
-
 ## License
 
 [MIT](./LICENSE). Maintained by Talon Labs Contributors.
+
+## Brand & Trademark Notice
+
+The source code and documentation in this repository are licensed under the MIT License. The **Talon Labs** name, logos, and brand visual assets are reserved. They may not be used to imply official endorsement or for unauthorized commercial promotion. Ordinary linking and attribution are welcome.
+
+---
+
+## Part of Talon Labs
+
+Deterministic QA & Verification Infrastructure for Software and AI Agents.
+
+[RIFT](https://github.com/talonlabs/rift) | [bvakit](https://github.com/talonlabs/bvakit) | [TraceProof](https://github.com/talonlabs/traceproof)
+
+[All Talon Labs projects](https://github.com/talonlabs) | [X](https://x.com/TalonLabsx) | [Juejin](https://juejin.cn/user/3198905484062489)

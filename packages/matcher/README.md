@@ -1,8 +1,8 @@
 # `@talonlabs/matcher`
 
-Owner: Bot B.
+Maintained by Talon Labs Contributors.
 
-Deterministic, LLM-free T-05 matcher. It scores snapshot elements with accessible-name, role, field, positional, and English/Chinese lexicon features, then emits a calibrated `ConfidenceEnvelope`.
+Deterministic, LLM-free matcher. It scores snapshot elements with accessible-name, role, field, positional, and English/Chinese lexicon features, then emits a calibrated `ConfidenceEnvelope`.
 
 Code-switching queries are split on Latin/CJK boundaries (`click` + Chinese submit, Chinese tap + `submit`). Labels are aligned through a bilingual UI lexicon and compositional concept matching, so English queries can resolve Chinese controls and the reverse.
 

@@ -1,6 +1,6 @@
 # `@talonlabs/voice-io`
 
-Owner: Bot D.
+Maintained by Talon Labs Contributors.
 
 Streaming ASR ingest, bilingual locale tagging, VAD turn segmentation, and barge-in cancellation.
 
