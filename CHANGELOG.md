@@ -2,6 +2,25 @@
 
 All notable public changes in this repository are listed here. Dates follow the merged pull request history.
 
+## 0.3.0 — 2026-12-31
+
+### Added
+
+- Unified Talon Labs flagship README layout with the centered brand header, badges, and the refreshed v0.2.0 demo GIF.
+
+## Playwright spec export from VTB traces
+
+- Adds `exportPlaywrightSpec()` and the `talon-playwright-export` CLI to convert recorded MCP JSONL traces and voice or BDD step traces into runnable `@playwright/test` files.
+- Preserves spoken and Given/When/Then step text as comments, maps click, fill, and navigate actions to Playwright locators, skips rejected or canceled actions by default, and keeps redacted typed values out of the generated spec.
+- Hardens Playwright export so password labels from observed or intent targets, modern API tokens, comment text, URL userinfo, sensitive query parameters, non-HTTP schemes, and `executed: false` events cannot leak secrets or emit skipped actions.
+
+## MCP safety policy presets
+
+- Adds `--preset readonly-prod|confirm-destructive|strict-qa` and the matching `preset` option on `createVtbMcpServer`.
+- `readonly-prod` blocks state-mutating browser actions and fails closed on ambiguity. `confirm-destructive` forces out-of-band confirmation for destructive, submit, payment, and account-mutating actions. `strict-qa` confirms every mutating action and requires a writable `--trace-file`.
+- Presets only tighten existing confidence, origin, and mode decisions. Unknown preset names exit non-zero with a stderr error.
+- `readonly-prod` decodes percent-encoded navigation paths, query strings, and hashes before matching mutating URLs.
+
 ## MCP client guides and stdio benchmark
 
 - Adds copy-pasteable Claude Code (`.mcp.json`) and Codex CLI (`config.toml`) configs for `@talonlabs/mcp@0.2.0`, alongside the existing Cursor and Claude Desktop snippets.

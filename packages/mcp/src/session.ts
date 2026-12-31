@@ -26,6 +26,7 @@ import {
 import { redactUrl, TraceRecorder } from "./trace.js";
 import { assertUrlAllowed, normalizeAllowedOrigins, OriginPolicyError } from "./origin.js";
 import { createAgentDecisionPolicy, type AgentMode } from "./policy.js";
+import { assertStrictQaTraceReady, parseSafetyPreset, type SafetyPreset } from "./presets.js";
 import { candidatesFromEnvelope, targetFromEnvelope } from "./result.js";
 import type { ActInput, CancelInput, ObserveInput, StatusInput, VtbMcpResult } from "./schemas.js";
 
@@ -37,6 +38,7 @@ export interface VtbMcpSessionOptions {
   adapter: BrowserAdapter;
   allowedOrigins: string[];
   mode?: AgentMode;
+  preset?: SafetyPreset;
   headless?: boolean;
   approval?: ApprovalProvider;
   sessionId?: string;
@@ -58,6 +60,7 @@ export class VtbMcpSession {
   readonly sessionId: string;
   private readonly allowedOrigins: string[];
   private readonly mode: AgentMode;
+  private readonly preset: SafetyPreset | undefined;
   private readonly approval: ApprovalProvider;
   private readonly ownsApproval: boolean;
   private readonly guarded: GuardedBrowserAdapter;
@@ -81,6 +84,8 @@ export class VtbMcpSession {
     this.sessionId = options.sessionId ?? `sess_mcp_${Math.random().toString(36).slice(2, 10)}`;
     this.allowedOrigins = normalizeAllowedOrigins(options.allowedOrigins);
     this.mode = options.mode ?? "guarded";
+    this.preset = options.preset === undefined ? undefined : parseSafetyPreset(options.preset);
+    assertStrictQaTraceReady(this.preset, options.traceFile);
     this.ownsApproval = options.approval === undefined;
     this.approval = options.approval ?? new LocalApprovalProvider();
     this.confirmTimeoutMs = options.confirmTimeoutMs ?? MCP_CONFIRM_MS;
@@ -114,7 +119,7 @@ export class VtbMcpSession {
       feedbackSink: new NoopFeedbackSink(),
       sessionId: this.sessionId,
       preserveTypedValues: true,
-      finalDecisionPolicy: createAgentDecisionPolicy(this.mode),
+      finalDecisionPolicy: createAgentDecisionPolicy(this.mode, this.preset),
       timeouts: { confirmMs: this.confirmTimeoutMs + 1_000 },
     });
   }
@@ -379,7 +384,7 @@ export class VtbMcpSession {
     const context = typeof intent.parameters.context === "string" ? intent.parameters.context : undefined;
     const raw = matchIntent(intent, snapshot, context ? { context } : {});
     let envelope = applyConfidenceGate(intent, raw, snapshot.snapshotId, snapshot);
-    envelope = applyFinalDecisionPolicy(createAgentDecisionPolicy(this.mode), {
+    envelope = applyFinalDecisionPolicy(createAgentDecisionPolicy(this.mode, this.preset), {
       intent,
       snapshot,
       envelope,
@@ -601,22 +606,29 @@ export class VtbMcpSession {
       return;
     }
     const action = input.action;
+    const observed = result.target;
+    const requestedTarget =
+      action.type !== "navigate" && action.target
+        ? {
+            name: action.target.name,
+            ...(action.target.role ? { role: action.target.role } : {}),
+            ...(action.target.context ? { context: action.target.context } : {}),
+          }
+        : undefined;
+    const target = observed
+      ? {
+          name: observed.name,
+          role: observed.role,
+          ...(observed.context ? { context: observed.context } : {}),
+        }
+      : requestedTarget;
+    const description = target?.name ? `${action.type} ${target.name}` : action.type;
     this.trace.write({
       type: "act",
       requestId: input.requestId,
       action: action.type,
-      ...(action.type !== "navigate" && action.type !== "scroll" && action.target
-        ? {
-            target: {
-              name: action.target.name,
-              ...(action.target.role ? { role: action.target.role } : {}),
-              ...(action.target.context ? { context: action.target.context } : {}),
-            },
-          }
-        : {}),
-      ...(action.type === "scroll" && action.target
-        ? { target: { name: action.target.name, ...(action.target.role ? { role: action.target.role } : {}) } }
-        : {}),
+      description,
+      ...(target ? { target } : {}),
       ...(action.type === "scroll" ? { direction: action.direction } : {}),
       ...(action.type === "navigate" ? { url: redactUrl(action.url) } : {}),
       ...(result.page?.url ? { url: redactUrl(result.page.url) } : {}),

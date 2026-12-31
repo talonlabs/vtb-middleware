@@ -4,6 +4,7 @@ import {
 } from "@talonlabs/core";
 import type { ConfidenceEnvelope, DOMSnapshot, IntentIR, InteractiveElement } from "@talonlabs/protocol";
 import { rejectEnvelope } from "@talonlabs/core";
+import { applySafetyPreset, type SafetyPreset } from "./presets.js";
 
 export type AgentMode = "guarded" | "confirm-all" | "read-only";
 
@@ -159,61 +160,77 @@ function tightenToConfirm(envelope: ConfidenceEnvelope, note: string): Confidenc
   };
 }
 
-export function createAgentDecisionPolicy(mode: AgentMode): FinalDecisionPolicy {
+export function createAgentDecisionPolicy(mode: AgentMode, preset?: SafetyPreset): FinalDecisionPolicy {
   return ({ intent, snapshot, envelope }) => {
-    if (envelope.decision === "reject") {
-      return envelope;
+    const decided = applyModePolicy(mode, { intent, snapshot, envelope });
+    if (!preset) {
+      return decided;
     }
-
-    if (mode === "read-only" && (intent.action === "click" || intent.action === "type" || intent.action === "select")) {
-      return rejectEnvelope({
-        intentId: intent.intentId,
-        snapshotId: snapshot.snapshotId,
-        reason: "SAFETY_POLICY_BLOCK",
-        envelope,
-        note: "Read-only mode rejects click, type, and select.",
-      });
-    }
-
-    if (
-      envelope.failClosedReason === "AMBIGUOUS_DUPLICATE_NAME" ||
-      (envelope.selectedCandidate === null && envelope.candidates.length > 1 && intent.action !== "navigate")
-    ) {
-      return rejectEnvelope({
-        intentId: intent.intentId,
-        snapshotId: snapshot.snapshotId,
-        reason: "AMBIGUOUS_DUPLICATE_NAME",
-        envelope,
-        note: "Agent mode rejects unresolved duplicate targets.",
-      });
-    }
-
-    const selectedId = envelope.selectedCandidate?.elementId;
-    const element = selectedId
-      ? snapshot.elements.find((item) => item.elementId === selectedId) ?? null
-      : null;
-
-    if (intent.action === "type" && isSensitiveField(element)) {
-      return rejectEnvelope({
-        intentId: intent.intentId,
-        snapshotId: snapshot.snapshotId,
-        reason: "SAFETY_POLICY_BLOCK",
-        envelope,
-        note: "Typing into password, one-time-code, or payment-card fields is blocked.",
-      });
-    }
-
-    if (mode === "confirm-all" && (intent.action === "click" || intent.action === "type" || intent.action === "select")) {
-      return tightenToConfirm(envelope, "confirm-all mode requires human approval.");
-    }
-
-    if (agentActionRequiresConfirmation(intent, snapshot, envelope)) {
-      return tightenToConfirm(
-        envelope,
-        "Agent policy requires confirmation for the requested action or resolved element.",
-      );
-    }
-
-    return envelope;
+    return applySafetyPreset(preset, { intent, snapshot, envelope: decided });
   };
+}
+
+function applyModePolicy(
+  mode: AgentMode,
+  input: {
+    intent: IntentIR;
+    snapshot: DOMSnapshot;
+    envelope: ConfidenceEnvelope;
+  },
+): ConfidenceEnvelope {
+  const { intent, snapshot, envelope } = input;
+  if (envelope.decision === "reject") {
+    return envelope;
+  }
+
+  if (mode === "read-only" && (intent.action === "click" || intent.action === "type" || intent.action === "select")) {
+    return rejectEnvelope({
+      intentId: intent.intentId,
+      snapshotId: snapshot.snapshotId,
+      reason: "SAFETY_POLICY_BLOCK",
+      envelope,
+      note: "Read-only mode rejects click, type, and select.",
+    });
+  }
+
+  if (
+    envelope.failClosedReason === "AMBIGUOUS_DUPLICATE_NAME" ||
+    (envelope.selectedCandidate === null && envelope.candidates.length > 1 && intent.action !== "navigate")
+  ) {
+    return rejectEnvelope({
+      intentId: intent.intentId,
+      snapshotId: snapshot.snapshotId,
+      reason: "AMBIGUOUS_DUPLICATE_NAME",
+      envelope,
+      note: "Agent mode rejects unresolved duplicate targets.",
+    });
+  }
+
+  const selectedId = envelope.selectedCandidate?.elementId;
+  const element = selectedId
+    ? snapshot.elements.find((item) => item.elementId === selectedId) ?? null
+    : null;
+
+  if (intent.action === "type" && isSensitiveField(element)) {
+    return rejectEnvelope({
+      intentId: intent.intentId,
+      snapshotId: snapshot.snapshotId,
+      reason: "SAFETY_POLICY_BLOCK",
+      envelope,
+      note: "Typing into password, one-time-code, or payment-card fields is blocked.",
+    });
+  }
+
+  if (mode === "confirm-all" && (intent.action === "click" || intent.action === "type" || intent.action === "select")) {
+    return tightenToConfirm(envelope, "confirm-all mode requires human approval.");
+  }
+
+  if (agentActionRequiresConfirmation(intent, snapshot, envelope)) {
+    return tightenToConfirm(
+      envelope,
+      "Agent policy requires confirmation for the requested action or resolved element.",
+    );
+  }
+
+  return envelope;
 }

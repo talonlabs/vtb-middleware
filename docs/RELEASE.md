@@ -1,8 +1,8 @@
-# Release checklist for v0.2.0
+# Release checklist for v0.3.0
 
 This document is the release checklist for the public `@talonlabs/*` packages. Do not run `npm publish` from CI or from an unattended agent. A human maintainer publishes only after every verification command below is green. Developer-facing narrative notes for the previous public cut live in [RELEASE_NOTES_v0.1.0.md](./RELEASE_NOTES_v0.1.0.md). Public package `repository` / `homepage` / `bugs` URLs and the npm scope use the neutral GitHub organization [`talonlabs`](https://github.com/talonlabs/vtb-middleware).
 
-All 11 public workspace packages are aligned at `version: "0.2.0"`. Keep every public package on the same version so `npm run check:pack` and `npm run check:install-smoke` stay green.
+All 11 public workspace packages are aligned at `version: "0.3.0"`. Keep every public package on the same version so `npm run check:pack` and `npm run check:install-smoke` stay green.
 
 ## Public packages
 

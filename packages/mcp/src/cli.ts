@@ -28,6 +28,7 @@ async function main(): Promise<void> {
     adapter,
     allowedOrigins: options.allowedOrigins.length > 0 ? options.allowedOrigins : [DEMO_ORIGIN],
     mode: options.mode,
+    ...(options.preset ? { preset: options.preset } : {}),
     headless: !options.headed,
     approval:
       options.approval === "none"

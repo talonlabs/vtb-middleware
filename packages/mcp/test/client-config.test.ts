@@ -129,7 +129,7 @@ describe("MCP client setup snippets", () => {
     expect(configs.length).toBeGreaterThanOrEqual(11);
 
     const serialized = JSON.stringify(configs);
-    expect(serialized).toContain("@talonlabs/mcp@0.2.0");
+    expect(serialized).toContain("@talonlabs/mcp@0.3.0");
     expect(serialized).toContain("@talonlabs/mcp");
     expect(serialized).toContain("--demo");
     expect(serialized).toContain("--allow-origin");
@@ -179,7 +179,7 @@ describe("MCP client setup snippets", () => {
         assertLaunchArgs(server.args as string[]);
       }
     }
-    expect(section).toContain("@talonlabs/mcp@0.2.0");
+    expect(section).toContain("@talonlabs/mcp@0.3.0");
     expect(section).toContain("--demo");
     expect(section).toContain("--allow-origin");
   });
@@ -199,7 +199,7 @@ describe("MCP client setup snippets", () => {
       expect(Array.isArray(config.args)).toBe(true);
       assertLaunchArgs(config.args ?? []);
     }
-    expect(section).toContain("@talonlabs/mcp@0.2.0");
+    expect(section).toContain("@talonlabs/mcp@0.3.0");
     expect(section).toContain("--demo");
     expect(section).toContain("--allow-origin");
     expect(section).toContain("VTB_CHROME_PATH");

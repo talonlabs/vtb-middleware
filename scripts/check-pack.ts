@@ -28,7 +28,11 @@ const PUBLIC_PACKAGES: PublicPackage[] = [
   { dir: "adapter-agent-browser", name: "@talonlabs/adapter-agent-browser" },
   { dir: "adapter-cdp", name: "@talonlabs/adapter-cdp" },
   { dir: "sdk", name: "@talonlabs/sdk" },
-  { dir: "mcp", name: "@talonlabs/mcp", extraEntries: ["dist/cli.js", "dist/cli.d.ts"] },
+  {
+    dir: "mcp",
+    name: "@talonlabs/mcp",
+    extraEntries: ["dist/cli.js", "dist/cli.d.ts", "dist/playwright-export-cli.js", "dist/playwright-export-cli.d.ts"],
+  },
 ];
 
 const FORBIDDEN_PATH = /(^|\/)(private|test|tests|coverage|tmp|temp)(\/|$)/i;
@@ -65,8 +69,8 @@ function auditManifest(entry: PublicPackage): void {
   if (pkg.private === true) {
     fail(`${entry.name}: public packages must not set private: true`);
   }
-  if (pkg.version !== "0.2.0") {
-    fail(`${entry.name}: version must be 0.2.0, got ${String(pkg.version)}`);
+  if (pkg.version !== "0.3.0") {
+    fail(`${entry.name}: version must be 0.3.0, got ${String(pkg.version)}`);
   }
   if (pkg.license !== "MIT") {
     fail(`${entry.name}: license must be MIT`);
@@ -93,8 +97,8 @@ function auditManifest(entry: PublicPackage): void {
   const dependencies = pkg.dependencies;
   if (dependencies && typeof dependencies === "object") {
     for (const [dep, range] of Object.entries(dependencies as Record<string, string>)) {
-      if (dep.startsWith("@talonlabs/") && range !== "^0.2.0") {
-        fail(`${entry.name}: dependency ${dep} must use ^0.2.0, got ${range}`);
+      if (dep.startsWith("@talonlabs/") && range !== "^0.3.0") {
+        fail(`${entry.name}: dependency ${dep} must use ^0.3.0, got ${range}`);
       }
     }
   }

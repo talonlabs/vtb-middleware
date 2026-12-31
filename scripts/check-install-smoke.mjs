@@ -253,7 +253,7 @@ try {
 
   const tree = collectInstallTree();
 
-  const expectedPublic = PUBLIC_PACKAGES.map((name) => packFilename(name, "0.2.0"));
+  const expectedPublic = PUBLIC_PACKAGES.map((name) => packFilename(name, "0.3.0"));
   const actualPublic = readdirSync(tarballDir)
     .filter((file) => file.startsWith("talonlabs-") && file.endsWith(".tgz"))
     .sort();
@@ -313,7 +313,7 @@ try {
     }
     assertOutsideMonorepo(installed, name);
     const manifest = readJson(join(installed, "package.json"));
-    if (manifest.version !== "0.2.0") {
+    if (manifest.version !== "0.3.0") {
       fail(`${name} installed version ${manifest.version}`);
     }
   }

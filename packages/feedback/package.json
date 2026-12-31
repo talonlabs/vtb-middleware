@@ -1,6 +1,6 @@
 {
   "name": "@talonlabs/feedback",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Bilingual spoken and structured UI feedback after gated browser actions.",
   "license": "MIT",
   "type": "module",
@@ -25,7 +25,7 @@
     "typecheck": "tsc -p tsconfig.json --pretty false"
   },
   "dependencies": {
-    "@talonlabs/protocol": "^0.2.0"
+    "@talonlabs/protocol": "^0.3.0"
   },
   "publishConfig": {
     "access": "public"

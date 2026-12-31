@@ -27,8 +27,15 @@ describe("talon-mcp CLI entrypoint", () => {
     expect(result.status).toBe(0);
     expect(result.stderr).toContain("talon-mcp --allow-origin <origin>");
     expect(result.stderr).toContain("--adapter cdp|playwright|agent-browser");
+    expect(result.stderr).toContain("--preset readonly-prod|confirm-destructive|strict-qa");
     expect(result.stderr).toContain("--demo");
     expect(result.stderr).toContain("--doctor");
+  });
+
+  it("rejects an unknown --preset with a non-zero exit and stderr message", () => {
+    const result = runCli(["--allow-origin", "https://example.test", "--preset", "not-a-preset"]);
+    expect(result.status).not.toBe(0);
+    expect(result.stderr).toContain("Unknown preset: not-a-preset");
     expect(result.stdout).toBe("");
   });
 

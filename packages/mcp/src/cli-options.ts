@@ -1,10 +1,12 @@
 import type { AdapterName } from "./adapters.js";
 import type { AgentMode } from "./policy.js";
+import { parseSafetyPreset, type SafetyPreset } from "./presets.js";
 
 export interface CliOptions {
   allowedOrigins: string[];
   adapter: AdapterName | "mock";
   mode: AgentMode;
+  preset?: SafetyPreset;
   headed: boolean;
   approval: "local" | "none";
   demo: boolean;
@@ -16,6 +18,7 @@ export function usage(): string {
   return `talon-mcp --allow-origin <origin> [--allow-origin <origin> ...]
           [--adapter cdp|playwright|agent-browser]
           [--mode guarded|confirm-all|read-only]
+          [--preset readonly-prod|confirm-destructive|strict-qa]
           [--headed]
           [--approval local|none]
           [--trace-file <path>]
@@ -27,6 +30,7 @@ export function parseCliOptions(argv: string[]): CliOptions {
   const allowedOrigins: string[] = [];
   let adapter: AdapterName | "mock" = "cdp";
   let mode: AgentMode = "guarded";
+  let preset: SafetyPreset | undefined;
   let headed = false;
   let approval: "local" | "none" = "local";
   let approvalSpecified = false;
@@ -72,6 +76,14 @@ export function parseCliOptions(argv: string[]): CliOptions {
       mode = value;
       continue;
     }
+    if (arg === "--preset") {
+      const value = argv[++index];
+      if (!value) {
+        throw new Error("--preset requires a value.");
+      }
+      preset = parseSafetyPreset(value);
+      continue;
+    }
     if (arg === "--headed") {
       headed = true;
       continue;
@@ -96,11 +108,16 @@ export function parseCliOptions(argv: string[]): CliOptions {
     throw new Error(`Unknown argument: ${arg}`);
   }
 
+  if (preset === "strict-qa" && !traceFile) {
+    throw new Error("--preset strict-qa requires --trace-file.");
+  }
+
   if (doctor) {
     return {
       allowedOrigins,
       adapter,
       mode,
+      ...(preset ? { preset } : {}),
       headed,
       approval,
       demo,
@@ -121,6 +138,7 @@ export function parseCliOptions(argv: string[]): CliOptions {
     allowedOrigins,
     adapter: demo ? "mock" : adapter,
     mode,
+    ...(preset ? { preset } : {}),
     headed,
     approval: demo && !approvalSpecified ? "none" : approval,
     demo,

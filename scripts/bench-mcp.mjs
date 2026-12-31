@@ -144,7 +144,7 @@ function resolveTalonMcpCli() {
   if (existsSync(distCli)) {
     return { command: process.execPath, args: [distCli] };
   }
-  return { command: "npx", args: ["-y", "@talonlabs/mcp@0.2.0"] };
+  return { command: "npx", args: ["-y", "@talonlabs/mcp@0.3.0"] };
 }
 
 async function playwrightChromiumAvailable() {

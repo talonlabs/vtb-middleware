@@ -13,7 +13,7 @@ const EMAIL_PATTERN = /\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/gi;
 const PHONE_PATTERN = /(?:\+?\d{1,3}[\s.-]?)?(?:\(?\d{3}\)?[\s.-]?)\d{3}[\s.-]?\d{4}\b/g;
 const CARD_PATTERN = /\b(?:\d[ -]*?){13,19}\b/g;
 const TOKEN_PATTERN =
-  /\b(?:bearer\s+[A-Za-z0-9\-._~+/]+=*|sk-[A-Za-z0-9]{8,}|pk-[A-Za-z0-9]{8,}|api[_-]?key\s*[:=]\s*\S+|token\s*[:=]\s*\S+)/gi;
+  /\b(?:bearer\s+[A-Za-z0-9\-._~+/]+=*|sk-[A-Za-z0-9_-]{8,}|pk-[A-Za-z0-9_-]{8,}|gh[pousr]_[A-Za-z0-9]{16,}|github_pat_[A-Za-z0-9_]{16,}|AKIA[0-9A-Z]{16}|api[_-]?key\s*[:=]\s*\S+|token\s*[:=]\s*\S+)/gi;
 const PASSWORD_PATTERN = /\b(?:password|passwd|pwd)\s*[:=]\s*\S+/gi;
 
 export interface RedactedUtterance {

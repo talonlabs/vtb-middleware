@@ -2,6 +2,7 @@ import { McpServer, type Transport } from "@modelcontextprotocol/server";
 import type { BrowserAdapter } from "@talonlabs/adapter-spi";
 import type { ApprovalProvider } from "./approval.js";
 import type { AgentMode } from "./policy.js";
+import { assertStrictQaTraceReady, parseSafetyPreset, type SafetyPreset } from "./presets.js";
 import { toolPayload } from "./result.js";
 import {
   ActInputSchema,
@@ -16,6 +17,7 @@ export interface VtbMcpOptions {
   adapter: BrowserAdapter;
   allowedOrigins: string[];
   mode?: AgentMode;
+  preset?: SafetyPreset;
   headless?: boolean;
   approval?: ApprovalProvider;
   traceFile?: string;
@@ -31,10 +33,13 @@ export interface VtbMcpRuntime extends VtbMcpServerHandle {
 }
 
 export async function createVtbMcpRuntime(options: VtbMcpOptions): Promise<VtbMcpRuntime> {
+  const preset = options.preset === undefined ? undefined : parseSafetyPreset(options.preset);
+  assertStrictQaTraceReady(preset, options.traceFile);
   const session = new VtbMcpSession({
     adapter: options.adapter,
     allowedOrigins: options.allowedOrigins,
     mode: options.mode,
+    preset,
     headless: options.headless,
     approval: options.approval,
     traceFile: options.traceFile,
@@ -42,7 +47,7 @@ export async function createVtbMcpRuntime(options: VtbMcpOptions): Promise<VtbMc
 
   const server = new McpServer({
     name: "talon-mcp",
-    version: "0.2.0",
+    version: "0.3.0",
   });
 
   server.registerTool(

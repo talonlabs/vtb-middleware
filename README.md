@@ -41,7 +41,7 @@ Voice-to-Browser (VTB) is an open-source SDK you embed in your own application. 
 Requires Node.js >= 20 and npm >= 10. [`@talonlabs/sdk`](https://www.npmjs.com/package/@talonlabs/sdk) and its companion packages are published on npm:
 
 ```bash
-npm install @talonlabs/sdk@0.2.0 @talonlabs/adapter-playwright@0.2.0
+npm install @talonlabs/sdk@0.3.0 @talonlabs/adapter-playwright@0.3.0
 ```
 
 ### SDK usage
@@ -67,10 +67,10 @@ The escaped string is the Chinese command for clicking Submit.
 
 ### MCP server
 
-[`@talonlabs/mcp`](./packages/mcp/README.md) exposes a local stdio server for coding agents. The `talon-mcp` binary lists four tools: `vtb_observe`, `vtb_act`, `vtb_status`, and `vtb_cancel`. Structured actions still pass through the same confidence gates. High-risk actions wait for out-of-band approval; MCP tools cannot confirm them.
+[`@talonlabs/mcp`](./packages/mcp/README.md) exposes a local stdio server for coding agents. The `talon-mcp` binary lists four tools: `vtb_observe`, `vtb_act`, `vtb_status`, and `vtb_cancel`. Structured actions still pass through the same confidence gates. High-risk actions wait for out-of-band approval; MCP tools cannot confirm them. Opt-in `--trace-file` JSONL traces can be exported to a Playwright `.spec.ts` file with `talon-playwright-export`.
 
 ```bash
-npx -y @talonlabs/mcp@0.2.0 --demo
+npx -y @talonlabs/mcp@0.3.0 --demo
 ```
 
 `--demo` starts a bundled mock fixture with no API keys. Real-browser use needs at least one `--allow-origin` plus Chrome/Chromium for the default CDP adapter, or Playwright Chromium with `--adapter playwright`. Copy-paste Cursor (`.cursor/mcp.json`), Claude Desktop (`claude_desktop_config.json`), Claude Code (`.mcp.json`), and Codex CLI (`~/.codex/config.toml`) configs are in [`@talonlabs/mcp`](./packages/mcp/README.md). See also the [MCP agent example](./examples/mcp-agent/README.md) and the [MCP quickstart](./examples/mcp-quickstart/README.md).

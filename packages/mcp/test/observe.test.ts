@@ -8,7 +8,7 @@ import { ALLOWED_ORIGIN } from "./helpers.ts";
 
 const CAPABILITIES = {
   adapterId: "mock",
-  adapterVersion: "0.2.0",
+  adapterVersion: "0.3.0",
   displayName: "In-memory Mock Browser",
   actions: ["click", "type", "select", "scroll", "navigate", "screenshot"],
   supportsAbort: true,
