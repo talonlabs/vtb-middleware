@@ -1,6 +1,8 @@
 export { PlaywrightBrowserAdapter, type PlaywrightBrowserAdapterOptions } from "./adapter.js";
 export {
   asPlaywrightPage,
+  type PlaywrightBrowserLike,
+  type PlaywrightCdpSessionLike,
   type PlaywrightContextLike,
   type PlaywrightLaunchResult,
   type PlaywrightLauncher,

@@ -47,7 +47,7 @@ export async function createVtbMcpRuntime(options: VtbMcpOptions): Promise<VtbMc
 
   const server = new McpServer({
     name: "talon-mcp",
-    version: "0.3.0",
+    version: "0.3.1",
   });
 
   server.registerTool(

@@ -19,7 +19,7 @@ import type {
 
 const MOCK_CAPABILITIES: AdapterCapabilities = {
   adapterId: "mock",
-  adapterVersion: "0.3.0",
+  adapterVersion: "0.3.1",
   displayName: "In-memory Mock Browser",
   actions: ["click", "type", "select", "scroll", "navigate", "screenshot"],
   supportsAbort: true,

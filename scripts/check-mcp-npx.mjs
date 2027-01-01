@@ -31,22 +31,22 @@ const ARGS_ARRAY = /(?:["']args["']|\bargs)\s*[:=]\s*\[([\s\S]*?)\]/;
 const REQUIRED_SNIPPETS = [
   {
     file: "README.md",
-    snippets: ["npx -y -p @talonlabs/mcp@0.3.0 talon-mcp --demo"],
+    snippets: ["npx -y -p @talonlabs/mcp@0.3.1 talon-mcp --demo"],
   },
   {
     file: "packages/mcp/README.md",
     snippets: [
       "npx -y -p @talonlabs/mcp talon-mcp --demo",
-      "npx -y -p @talonlabs/mcp@0.3.0 talon-mcp --demo",
-      "npx -y -p @talonlabs/mcp@0.3.0 talon-mcp --doctor",
-      "npx -y -p @talonlabs/mcp@0.3.0 talon-playwright-export --trace-file session.jsonl --out recorded.spec.ts",
+      "npx -y -p @talonlabs/mcp@0.3.1 talon-mcp --demo",
+      "npx -y -p @talonlabs/mcp@0.3.1 talon-mcp --doctor",
+      "npx -y -p @talonlabs/mcp@0.3.1 talon-playwright-export --trace-file session.jsonl --out recorded.spec.ts",
     ],
   },
   {
     file: "examples/mcp-quickstart/README.md",
     snippets: [
-      "npx -y -p @talonlabs/mcp@0.3.0 talon-mcp --demo",
-      "npx -y -p @talonlabs/mcp@0.3.0 talon-mcp --doctor",
+      "npx -y -p @talonlabs/mcp@0.3.1 talon-mcp --demo",
+      "npx -y -p @talonlabs/mcp@0.3.1 talon-mcp --doctor",
     ],
   },
 ];

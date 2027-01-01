@@ -11,6 +11,6 @@
     "typecheck": "tsc -p tsconfig.json --pretty false"
   },
   "dependencies": {
-    "@talonlabs/protocol": "^0.3.0"
+    "@talonlabs/protocol": "^0.3.1"
   }
 }

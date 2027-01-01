@@ -22,9 +22,9 @@
     "eval:audio-e2e-model-compare": "tsx src/audio-e2e/build-model-compare.ts"
   },
   "dependencies": {
-    "@talonlabs/protocol": "^0.3.0",
-    "@talonlabs/sdk": "^0.3.0",
-    "@talonlabs/mcp": "^0.3.0",
-    "@talonlabs/adapter-spi": "^0.3.0"
+    "@talonlabs/protocol": "^0.3.1",
+    "@talonlabs/sdk": "^0.3.1",
+    "@talonlabs/mcp": "^0.3.1",
+    "@talonlabs/adapter-spi": "^0.3.1"
   }
 }

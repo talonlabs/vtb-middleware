@@ -26,6 +26,12 @@ import {
   raceAbort,
   throwIfAborted,
 } from "./errors.js";
+import {
+  contextSupportsCdp,
+  installChromiumNavigationGuard,
+  type ChromiumNavigationGuardHandle,
+} from "./cdp-guard.js";
+import { launchOwnedChromium } from "./owned-chromium.js";
 import type {
   PlaywrightContextLike,
   PlaywrightLauncher,
@@ -42,7 +48,7 @@ import {
 
 const PLAYWRIGHT_CAPABILITIES: AdapterCapabilities = {
   adapterId: "playwright",
-  adapterVersion: "0.3.0",
+  adapterVersion: "0.3.1",
   displayName: "Playwright Browser Adapter",
   actions: ["click", "type", "select", "scroll", "navigate", "screenshot"],
   supportsAbort: true,
@@ -68,6 +74,7 @@ export interface PlaywrightBrowserAdapterOptions {
   page?: PlaywrightPageLike;
   context?: PlaywrightContextLike;
   launch?: PlaywrightLauncher;
+  cdpEndpoint?: string;
   actionTimeoutMs?: number;
   detachedRetryCount?: number;
 }
@@ -123,11 +130,17 @@ export class PlaywrightBrowserAdapter implements BrowserAdapter {
   private navigationGuard: NavigationGuard | null = null;
   private popupListener: ((popup: PlaywrightPageLike) => void) | null = null;
   private pageListener: ((page: PlaywrightPageLike) => void) | null = null;
+  private cdpEndpoint: string | undefined;
+  private readonly configuredCdpEndpoint: string | undefined;
+  private chromiumGuard: ChromiumNavigationGuardHandle | null = null;
+  private inFlight: Promise<unknown> | null = null;
+  private closed = false;
 
   constructor(options: PlaywrightBrowserAdapterOptions = {}) {
     this.injectedPage = options.page;
     this.injectedContext = options.context;
     this.launch = options.launch;
+    this.configuredCdpEndpoint = options.cdpEndpoint;
     this.page = options.page ?? null;
     this.actionTimeoutMs = options.actionTimeoutMs ?? 5_000;
     this.detachedRetryCount = options.detachedRetryCount ?? 2;
@@ -146,6 +159,7 @@ export class PlaywrightBrowserAdapter implements BrowserAdapter {
         "Playwright adapter requires an injected Page, BrowserContext, or launch factory.",
       );
     }
+    this.closed = false;
     this.connected = true;
     this.sessionId = options.sessionId;
     await this.applyNavigationGuard();
@@ -175,32 +189,98 @@ export class PlaywrightBrowserAdapter implements BrowserAdapter {
       this.popupListener = null;
     }
     const context = page.context?.() ?? this.injectedContext;
+    if (context?.unroute) {
+      try {
+        await context.unroute("**/*");
+      } catch {
+        // No previous context route handler.
+      }
+    }
     if (this.pageListener && context?.off) {
       context.off("page", this.pageListener);
       this.pageListener = null;
     }
+    if (this.chromiumGuard) {
+      await this.chromiumGuard.close();
+      this.chromiumGuard = null;
+    }
     if (!this.navigationGuard) {
       return;
     }
-    if (page.route) {
-      await page.route("**/*", async (route: PlaywrightRouteLike) => {
+    const chromiumInstalled = await this.installChromiumGuard(page, context);
+    if (!chromiumInstalled) {
+      const chromium = contextSupportsCdp(context);
+      const routeHandler = async (route: PlaywrightRouteLike) => {
+        if (chromium) {
+          await this.failClosedChromiumRoute(route);
+          return;
+        }
         await this.handlePlaywrightRoute(route, page.url());
-      });
+      };
+      // Non-Chromium engines still see redirect hops through Playwright routing.
+      // Never prefetch or replay a request: that duplicates mutating hops and
+      // opens a check-then-replay race.
+      if (context?.route) {
+        await context.route("**/*", routeHandler);
+      } else if (page.route) {
+        await page.route("**/*", routeHandler);
+      }
     }
     if (page.on) {
       this.popupListener = (popup) => {
-        void this.enforcePopup(popup, page.url());
+        void this.enforcePopup(popup, page.url()).catch(() => undefined);
       };
       page.on("popup", this.popupListener);
     }
     if (context?.on) {
       this.pageListener = (opened) => {
         if (opened !== page) {
-          void this.enforcePopup(opened, page.url());
+          void this.enforcePopup(opened, page.url()).catch(() => undefined);
         }
       };
       context.on("page", this.pageListener);
     }
+  }
+
+  private async installChromiumGuard(
+    page: PlaywrightPageLike,
+    context: PlaywrightContextLike | undefined,
+  ): Promise<boolean> {
+    if (!this.navigationGuard) {
+      return false;
+    }
+    const endpoint = this.cdpEndpoint ?? this.configuredCdpEndpoint;
+    if (!endpoint && contextSupportsCdp(context)) {
+      throw new AdapterError(
+        "NAVIGATION_FAILED",
+        "Injected Chromium pages require cdpEndpoint when a navigation guard is installed. Let PlaywrightBrowserAdapter launch Chromium itself, or pass the browser DevTools WebSocket endpoint.",
+      );
+    }
+    if (!endpoint) {
+      return false;
+    }
+    const handle = await installChromiumNavigationGuard({
+      page,
+      context,
+      guard: this.navigationGuard,
+      cdpEndpoint: endpoint,
+    });
+    if (!handle) {
+      return false;
+    }
+    this.chromiumGuard = handle;
+    return true;
+  }
+
+  private async failClosedChromiumRoute(route: PlaywrightRouteLike): Promise<void> {
+    const request = route.request();
+    const isNavigation =
+      request.isNavigationRequest?.() === true || request.resourceType?.() === "document";
+    if (!isNavigation) {
+      await route.continue();
+      return;
+    }
+    await route.abort("blockedbyclient");
   }
 
   private async handlePlaywrightRoute(route: PlaywrightRouteLike, currentUrl: string): Promise<void> {
@@ -240,6 +320,21 @@ export class PlaywrightBrowserAdapter implements BrowserAdapter {
     }
   }
 
+  private async closeDisallowedPages(): Promise<void> {
+    const page = this.page;
+    if (!page || !this.navigationGuard) {
+      return;
+    }
+    const context = page.context?.() ?? this.injectedContext;
+    const pages = context?.pages() ?? [];
+    for (const opened of pages) {
+      if (opened === page) {
+        continue;
+      }
+      await this.enforcePopup(opened, page.url());
+    }
+  }
+
   private assertNavigationAllowed(
     url: string,
     kind: "navigate" | "redirect" | "popup" | "link",
@@ -249,14 +344,33 @@ export class PlaywrightBrowserAdapter implements BrowserAdapter {
   }
 
   async disconnect(): Promise<void> {
+    this.closed = true;
     this.connected = false;
     this.sessionId = null;
     this.targets.clear();
+    const pending = this.inFlight;
+    void pending?.catch(() => undefined);
+    if (this.chromiumGuard) {
+      await this.chromiumGuard.close();
+      this.chromiumGuard = null;
+    }
     if (this.closeHook) {
       await this.closeHook();
       this.closeHook = undefined;
       this.page = this.injectedPage ?? null;
+    } else if (this.page?.close && !this.injectedPage) {
+      try {
+        await this.page.close();
+      } catch {
+        // The page may already be closed.
+      }
     }
+    if (pending) {
+      await pending.catch(() => undefined);
+    }
+    this.inFlight = null;
+    this.cdpEndpoint = undefined;
+    this.closed = false;
   }
 
   getCapabilities(): AdapterCapabilities {
@@ -292,8 +406,11 @@ export class PlaywrightBrowserAdapter implements BrowserAdapter {
     const started = Date.now();
     throwIfAborted(options.signal);
 
+    const running = this.apply(action, options);
+    void running.catch(() => undefined);
+    this.inFlight = running;
     try {
-      const screenshot = await this.apply(action, options);
+      const screenshot = await running;
       return this.result({
         options,
         success: true,
@@ -316,6 +433,10 @@ export class PlaywrightBrowserAdapter implements BrowserAdapter {
         aborted: false,
         executeMs: Date.now() - started,
       });
+    } finally {
+      if (this.inFlight === running) {
+        this.inFlight = null;
+      }
     }
   }
 
@@ -330,8 +451,9 @@ export class PlaywrightBrowserAdapter implements BrowserAdapter {
         await this.withTarget(action.fingerprint, signal, async (target) => {
           const ready = await this.expandIfCollapsed(target);
           // Playwright's click scrolls the target into view before activating.
-          await page.locator(ready.selector).click({ timeout: this.actionTimeoutMs });
+          await clickLocator(page.locator(ready.selector), this.actionTimeoutMs);
         });
+        await this.closeDisallowedPages();
         return undefined;
       }
       case "type": {
@@ -339,24 +461,24 @@ export class PlaywrightBrowserAdapter implements BrowserAdapter {
           const locator = page.locator(target.selector);
           if (action.clear === false) {
             if (locator.type) {
-              await locator.type(action.text, { timeout: this.actionTimeoutMs });
+              await settle(locator.type(action.text, { timeout: this.actionTimeoutMs }));
             } else if (locator.pressSequentially) {
-              await locator.pressSequentially(action.text, { timeout: this.actionTimeoutMs });
+              await settle(locator.pressSequentially(action.text, { timeout: this.actionTimeoutMs }));
             } else {
-              await locator.fill(action.text, { timeout: this.actionTimeoutMs });
+              await settle(locator.fill(action.text, { timeout: this.actionTimeoutMs }));
             }
           } else {
             try {
-              await locator.click({ timeout: this.actionTimeoutMs });
-              await locator.fill(action.text, { timeout: this.actionTimeoutMs });
+              await clickLocator(locator, this.actionTimeoutMs);
+              await settle(locator.fill(action.text, { timeout: this.actionTimeoutMs }));
               await this.ensureTypedValue(page, locator, target.selector, action.text);
             } catch (error) {
-              await locator.click({ timeout: this.actionTimeoutMs });
+              await clickLocator(locator, this.actionTimeoutMs);
               await locator.fill("", { timeout: this.actionTimeoutMs }).catch(() => undefined);
               if (locator.pressSequentially) {
-                await locator.pressSequentially(action.text, { timeout: this.actionTimeoutMs });
+                await settle(locator.pressSequentially(action.text, { timeout: this.actionTimeoutMs }));
               } else if (locator.type) {
-                await locator.type(action.text, { timeout: this.actionTimeoutMs });
+                await settle(locator.type(action.text, { timeout: this.actionTimeoutMs }));
               } else {
                 await locator.fill(action.text, { timeout: this.actionTimeoutMs }).catch(async () => {
                   throw error;
@@ -416,6 +538,7 @@ export class PlaywrightBrowserAdapter implements BrowserAdapter {
           throw new AdapterError("NAVIGATION_FAILED", errorMessage(error) || "Navigation failed.");
         }
         this.targets.clear();
+        await this.closeDisallowedPages();
         return undefined;
       }
       case "screenshot": {
@@ -505,7 +628,7 @@ export class PlaywrightBrowserAdapter implements BrowserAdapter {
     value: string,
     options: ExecuteOptions,
   ): Promise<void> {
-    await page.locator(target.selector).click({ timeout: this.actionTimeoutMs });
+    await clickLocator(page.locator(target.selector), this.actionTimeoutMs);
     let matches: InteractiveElement[] = [];
     for (let attempt = 0; attempt < 8; attempt += 1) {
       const snapshot = await raceAbort(
@@ -540,7 +663,7 @@ export class PlaywrightBrowserAdapter implements BrowserAdapter {
         `Matched ARIA option "${value}" could not be resolved to a clickable target.`,
       );
     }
-    await page.locator(optionTarget.selector).click({ timeout: this.actionTimeoutMs });
+    await clickLocator(page.locator(optionTarget.selector), this.actionTimeoutMs);
   }
 
   private async withTarget(
@@ -646,7 +769,7 @@ export class PlaywrightBrowserAdapter implements BrowserAdapter {
     }
     const page = this.requirePage();
     if (target.disclosureSelector) {
-      await page.locator(target.disclosureSelector).click({ timeout: this.actionTimeoutMs });
+      await clickLocator(page.locator(target.disclosureSelector), this.actionTimeoutMs);
     }
     for (let attempt = 0; attempt < 8; attempt += 1) {
       const visible = await page.locator(target.selector).isVisible().catch(() => false);
@@ -727,15 +850,10 @@ export class PlaywrightBrowserAdapter implements BrowserAdapter {
       const playwrightSpecifier = "playwright";
       const playwright = (await import(playwrightSpecifier)) as {
         chromium: {
-          launch: (opts: { headless?: boolean }) => Promise<{
-            newContext: () => Promise<{
-              newPage: () => Promise<PlaywrightPageLike>;
-              close: () => Promise<void>;
-            }>;
-            close: () => Promise<void>;
-          }>;
+          executablePath?: () => string;
           connectOverCDP?: (endpoint: string) => Promise<{
-            contexts: () => Array<{ pages: () => PlaywrightPageLike[]; newPage: () => Promise<PlaywrightPageLike> }>;
+            contexts: () => Array<PlaywrightContextLike>;
+            newContext?: () => Promise<PlaywrightContextLike>;
             close: () => Promise<void>;
           }>;
         };
@@ -743,19 +861,40 @@ export class PlaywrightBrowserAdapter implements BrowserAdapter {
       if (options.endpoint && playwright.chromium.connectOverCDP) {
         const browser = await playwright.chromium.connectOverCDP(options.endpoint);
         const context = browser.contexts()[0];
-        this.page = context?.pages()[0] ?? (await context?.newPage()) ?? null;
+        this.page = context?.pages()[0] ?? (context ? await context.newPage() : null);
+        this.cdpEndpoint = options.endpoint;
         this.closeHook = async () => {
           await browser.close();
         };
         return;
       }
-      const browser = await playwright.chromium.launch({ headless: options.headless ?? true });
-      const context = await browser.newContext();
-      this.page = await context.newPage();
-      this.closeHook = async () => {
-        await context.close();
-        await browser.close();
-      };
+      if (!playwright.chromium.executablePath || !playwright.chromium.connectOverCDP) {
+        throw new AdapterError(
+          "NOT_CONNECTED",
+          "Playwright Chromium launch requires executablePath and connectOverCDP.",
+        );
+      }
+      const owned = await launchOwnedChromium({
+        executablePath: playwright.chromium.executablePath(),
+        headless: options.headless ?? true,
+      });
+      try {
+        const browser = await playwright.chromium.connectOverCDP(owned.wsEndpoint);
+        const context = browser.contexts()[0] ?? (browser.newContext ? await browser.newContext() : undefined);
+        this.page = context?.pages()[0] ?? (context ? await context.newPage() : null);
+        this.cdpEndpoint = owned.wsEndpoint;
+        this.closeHook = async () => {
+          try {
+            await browser.close();
+          } catch {
+            // Disconnecting from the owned browser is best-effort.
+          }
+          await owned.close();
+        };
+      } catch (error) {
+        await owned.close();
+        throw error;
+      }
     } catch (error) {
       throw new AdapterError(
         "NOT_CONNECTED",
@@ -826,3 +965,16 @@ export class PlaywrightBrowserAdapter implements BrowserAdapter {
     return this.page;
   }
 }
+
+async function clickLocator(
+  locator: { click(options?: { timeout?: number }): Promise<void> },
+  timeout: number,
+): Promise<void> {
+  await settle(locator.click({ timeout }));
+}
+
+async function settle<T>(promise: Promise<T>): Promise<T> {
+  void promise.catch(() => undefined);
+  return await promise;
+}
+

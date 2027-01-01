@@ -1,6 +1,6 @@
 {
   "name": "@talonlabs/sdk",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "High-level Voice-to-Browser facade: createVoiceBrowser, streaming partial ASR, bilingual turns, confirmation, and barge-in.",
   "license": "MIT",
   "type": "module",
@@ -25,15 +25,15 @@
     "typecheck": "tsc -p tsconfig.json --pretty false"
   },
   "dependencies": {
-    "@talonlabs/protocol": "^0.3.0",
-    "@talonlabs/core": "^0.3.0",
-    "@talonlabs/adapter-spi": "^0.3.0",
-    "@talonlabs/adapter-playwright": "^0.3.0",
-    "@talonlabs/adapter-agent-browser": "^0.3.0",
-    "@talonlabs/adapter-cdp": "^0.3.0",
-    "@talonlabs/matcher": "^0.3.0",
-    "@talonlabs/voice-io": "^0.3.0",
-    "@talonlabs/feedback": "^0.3.0"
+    "@talonlabs/protocol": "^0.3.1",
+    "@talonlabs/core": "^0.3.1",
+    "@talonlabs/adapter-spi": "^0.3.1",
+    "@talonlabs/adapter-playwright": "^0.3.1",
+    "@talonlabs/adapter-agent-browser": "^0.3.1",
+    "@talonlabs/adapter-cdp": "^0.3.1",
+    "@talonlabs/matcher": "^0.3.1",
+    "@talonlabs/voice-io": "^0.3.1",
+    "@talonlabs/feedback": "^0.3.1"
   },
   "publishConfig": {
     "access": "public"

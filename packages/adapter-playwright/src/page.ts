@@ -26,14 +26,31 @@ export interface PlaywrightMouseLike {
 
 export interface PlaywrightRequestLike {
   url(): string;
+  method?(): string;
+  postData?(): string | null;
+  headers?(): Record<string, string>;
   isNavigationRequest?(): boolean;
   resourceType?(): string;
+}
+
+export interface PlaywrightResponseLike {
+  status(): number;
+  headers(): Record<string, string>;
+  url(): string;
 }
 
 export interface PlaywrightRouteLike {
   request(): PlaywrightRequestLike;
   continue(): Promise<void>;
   abort(errorCode?: string): Promise<void>;
+  fetch?(options?: {
+    maxRedirects?: number;
+    url?: string;
+    method?: string;
+    postData?: string;
+    headers?: Record<string, string>;
+  }): Promise<PlaywrightResponseLike>;
+  fulfill?(options: { response: PlaywrightResponseLike }): Promise<void>;
 }
 
 export interface PlaywrightPageLike {
@@ -56,6 +73,17 @@ export interface PlaywrightPageLike {
   context?(): PlaywrightContextLike;
 }
 
+export interface PlaywrightCdpSessionLike {
+  send(method: string, params?: Record<string, unknown>): Promise<Record<string, unknown>>;
+  on(event: string, listener: (payload: Record<string, unknown>) => void): void;
+  detach(): Promise<void>;
+}
+
+export interface PlaywrightBrowserLike {
+  newBrowserCDPSession?(): Promise<PlaywrightCdpSessionLike>;
+  close?(): Promise<void>;
+}
+
 export interface PlaywrightContextLike {
   pages(): PlaywrightPageLike[];
   newPage(): Promise<PlaywrightPageLike>;
@@ -66,6 +94,9 @@ export interface PlaywrightContextLike {
     url: string,
     handler: (route: PlaywrightRouteLike) => Promise<void> | void,
   ): Promise<void>;
+  unroute?(url: string): Promise<void>;
+  newCDPSession?(page: PlaywrightPageLike): Promise<PlaywrightCdpSessionLike>;
+  browser?(): PlaywrightBrowserLike | null;
 }
 
 export interface PlaywrightLaunchResult {

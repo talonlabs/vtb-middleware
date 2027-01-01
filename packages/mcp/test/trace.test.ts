@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import { MockBrowserAdapter } from "@talonlabs/adapter-spi";
 import { ImmediateDeclineApprovalProvider } from "../src/approval.ts";
 import { VtbMcpSession } from "../src/session.ts";
-import { convertTraceToRiftDraft, readTraceFile } from "../src/trace.ts";
+import { convertTraceToRiftDraft, readTraceFile, sanitizeTraceEvent } from "../src/trace.ts";
 import { ALLOWED_ORIGIN, MCP_TEST_PAGE, RecordingApprovalProvider } from "./helpers.ts";
 
 const SECRET_TEXT = "sk-testsecret99";
@@ -65,6 +65,38 @@ describe("opt-in redacted trace export", () => {
         expect(event.url.includes("?")).toBe(false);
       }
     }
+  });
+
+  it("redacts Chinese and quoted password phrases from trace fields", () => {
+    const ZH_PASSWORD = "\u5bc6\u7801";
+    const FULLWIDTH_COLON = "\uFF1A";
+    const ZH_SECRET = "\u4e2d\u6587 \u7a7a\u683c \u53e3\u4ee4";
+    const sanitized = sanitizeTraceEvent({
+      type: "act",
+      action: "click",
+      reason: `${ZH_PASSWORD}${FULLWIDTH_COLON}mySecret123`,
+      description: 'password: "correct horse battery staple"',
+      title: `${ZH_PASSWORD}${FULLWIDTH_COLON}"${ZH_SECRET}"`,
+    });
+    const serialized = JSON.stringify(sanitized);
+    expect(serialized).not.toContain("mySecret123");
+    expect(serialized).not.toContain("correct horse");
+    expect(serialized).not.toContain("battery staple");
+    expect(serialized).not.toContain(ZH_SECRET);
+    expect(sanitized.reason).toBe("[redacted]");
+  });
+
+  it("redacts JSON and passphrase secrets from trace fields", () => {
+    const sanitized = sanitizeTraceEvent({
+      type: "act",
+      action: "click",
+      reason: '{"password": "json secret value"}',
+      description: 'passphrase: "correct horse battery staple"',
+    });
+    const serialized = JSON.stringify(sanitized);
+    expect(serialized).not.toContain("json secret value");
+    expect(serialized).not.toContain("correct horse");
+    expect(serialized).not.toContain("battery staple");
   });
 
   it("does not write a trace file unless tracing is opted in", async () => {

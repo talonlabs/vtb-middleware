@@ -1,6 +1,6 @@
 {
   "name": "@talonlabs/core",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Open-source voice-to-browser pipeline coordinator: intent handoff, confidence gating, adapter dispatch, and result assembly.",
   "license": "MIT",
   "type": "module",
@@ -25,8 +25,8 @@
     "typecheck": "tsc -p tsconfig.json --pretty false"
   },
   "dependencies": {
-    "@talonlabs/protocol": "^0.3.0",
-    "@talonlabs/adapter-spi": "^0.3.0"
+    "@talonlabs/protocol": "^0.3.1",
+    "@talonlabs/adapter-spi": "^0.3.1"
   },
   "publishConfig": {
     "access": "public"

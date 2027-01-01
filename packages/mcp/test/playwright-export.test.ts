@@ -478,6 +478,130 @@ describe("Playwright spec exporter", () => {
     expect(spec).toContain("// Open the password field");
   });
 
+  it("redacts Chinese fullwidth colons, spoken password phrases, and quoted multi-word passphrases", () => {
+    const ZH_PASSWORD = "\u5bc6\u7801";
+    const FULLWIDTH_COLON = "\uFF1A";
+    const ZH_IS = "\u662f";
+    const ZH_AS = "\u4e3a";
+    const ZH_SECRET = "\u4e2d\u6587 \u7a7a\u683c \u53e3\u4ee4";
+    const spec = exportPlaywrightSpec(
+      [
+        {
+          type: "act",
+          action: "click",
+          target: { role: "button", name: "Continue" },
+          utterance: `${ZH_PASSWORD}${FULLWIDTH_COLON}mySecret123`,
+          status: "executed",
+        },
+        {
+          type: "act",
+          action: "click",
+          target: { role: "button", name: "Continue" },
+          utterance: `${ZH_PASSWORD} ${FULLWIDTH_COLON} mySecret123`,
+          status: "executed",
+        },
+        {
+          type: "act",
+          action: "click",
+          target: { role: "button", name: "Continue" },
+          description: `${ZH_PASSWORD}${ZH_IS} mySecret123`,
+          status: "executed",
+        },
+        {
+          type: "act",
+          action: "click",
+          target: { role: "button", name: "Continue" },
+          description: `${ZH_PASSWORD}${ZH_IS}mySecret123`,
+          status: "executed",
+        },
+        {
+          type: "act",
+          action: "click",
+          target: { role: "button", name: "Continue" },
+          description: `${ZH_PASSWORD}${ZH_AS} mySecret123`,
+          status: "executed",
+        },
+        {
+          type: "step",
+          step: 'password: "correct horse battery staple"',
+          action: "click",
+          target: { role: "button", name: "Continue" },
+          status: "executed",
+        },
+        {
+          type: "act",
+          action: "click",
+          target: { role: "button", name: "Continue" },
+          utterance: 'password="my secret phrase"',
+          status: "executed",
+        },
+        {
+          type: "act",
+          action: "click",
+          target: { role: "button", name: "Delete" },
+          status: "rejected",
+          reason: `${ZH_PASSWORD}${FULLWIDTH_COLON}"${ZH_SECRET}"`,
+          utterance: "click Delete",
+        },
+      ],
+      { includeSkipped: true },
+    );
+
+    expect(spec).not.toContain("mySecret123");
+    expect(spec).not.toContain("correct horse");
+    expect(spec).not.toContain("battery staple");
+    expect(spec).not.toContain("my secret phrase");
+    expect(spec).not.toContain(ZH_SECRET);
+    expect(spec).toContain("[redacted]");
+  });
+
+  it("redacts passphrase, JSON, escaped-quote, and fullwidth-equals secrets from comments", () => {
+    const spec = exportPlaywrightSpec([
+      {
+        type: "act",
+        action: "click",
+        target: { role: "button", name: "Continue" },
+        utterance: 'passphrase: "correct horse battery staple"',
+        status: "executed",
+      },
+      {
+        type: "act",
+        action: "click",
+        target: { role: "button", name: "Continue" },
+        utterance: "\u53e3\u4ee4\uFF1AmySecret123",
+        status: "executed",
+      },
+      {
+        type: "act",
+        action: "click",
+        target: { role: "button", name: "Continue" },
+        utterance: '{"password": "json secret value"}',
+        status: "executed",
+      },
+      {
+        type: "act",
+        action: "click",
+        target: { role: "button", name: "Continue" },
+        utterance: 'password="has \\"escaped\\" quotes"',
+        status: "executed",
+      },
+      {
+        type: "act",
+        action: "click",
+        target: { role: "button", name: "Continue" },
+        utterance: "password\uFF1DmySecret123",
+        status: "executed",
+      },
+    ]);
+
+    expect(spec).not.toContain("correct horse");
+    expect(spec).not.toContain("battery staple");
+    expect(spec).not.toContain("mySecret123");
+    expect(spec).not.toContain("json secret value");
+    expect(spec).not.toContain("escaped");
+    expect(spec).toContain("[redacted]");
+  });
+
   it("redacts secrets and PII from BDD comments, spoken text, and skip reasons", () => {
     const spec = exportPlaywrightSpec(
       [

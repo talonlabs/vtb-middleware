@@ -1,6 +1,6 @@
 {
   "name": "@talonlabs/mcp",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Local MCP server that routes structured browser actions through the VTB confidence-gated runtime.",
   "license": "MIT",
   "type": "module",
@@ -30,14 +30,14 @@
   },
   "dependencies": {
     "@modelcontextprotocol/server": "2.6.0",
-    "@talonlabs/adapter-agent-browser": "^0.3.0",
-    "@talonlabs/adapter-cdp": "^0.3.0",
-    "@talonlabs/adapter-playwright": "^0.3.0",
-    "@talonlabs/adapter-spi": "^0.3.0",
-    "@talonlabs/core": "^0.3.0",
-    "@talonlabs/matcher": "^0.3.0",
-    "@talonlabs/protocol": "^0.3.0",
-    "@talonlabs/voice-io": "^0.3.0",
+    "@talonlabs/adapter-agent-browser": "^0.3.1",
+    "@talonlabs/adapter-cdp": "^0.3.1",
+    "@talonlabs/adapter-playwright": "^0.3.1",
+    "@talonlabs/adapter-spi": "^0.3.1",
+    "@talonlabs/core": "^0.3.1",
+    "@talonlabs/matcher": "^0.3.1",
+    "@talonlabs/protocol": "^0.3.1",
+    "@talonlabs/voice-io": "^0.3.1",
     "zod": "^4.6.7"
   },
   "publishConfig": {

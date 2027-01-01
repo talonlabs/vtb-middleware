@@ -320,6 +320,7 @@ export class CdpPage implements CdpPageLike {
   private navigationGuard: NavigationGuard | null = null;
   private navigationUnsubscribe: (() => void) | null = null;
   private lastKnownUrl = "about:blank";
+  private readonly attachedTargets = new Map<string, string>();
 
   constructor(options: CdpPageOptions) {
     this.transport = options.transport;
@@ -337,6 +338,25 @@ export class CdpPage implements CdpPageLike {
       } catch {
         // Fetch may not have been enabled.
       }
+      try {
+        await this.send("Target.setAutoAttach", {
+          autoAttach: false,
+          waitForDebuggerOnStart: false,
+          flatten: true,
+        });
+      } catch {
+        // Auto-attach is unavailable on some page-level sockets.
+      }
+      try {
+        await this.transport.send("Target.setAutoAttach", {
+          autoAttach: false,
+          waitForDebuggerOnStart: false,
+          flatten: true,
+        });
+      } catch {
+        // Page-level sockets cannot configure browser auto-attach.
+      }
+      this.attachedTargets.clear();
       return;
     }
     await this.ensurePageEnabled();
@@ -344,6 +364,25 @@ export class CdpPage implements CdpPageLike {
       await this.send("Target.setDiscoverTargets", { discover: true });
     } catch {
       // Target discovery is unavailable on some page-level sockets.
+    }
+    try {
+      await this.send("Target.setAutoAttach", {
+        autoAttach: true,
+        waitForDebuggerOnStart: true,
+        flatten: true,
+      });
+    } catch {
+      // Auto-attach is unavailable on some page-level sockets.
+    }
+    try {
+      // Browser-level auto-attach pauses popup targets before their first request.
+      await this.transport.send("Target.setAutoAttach", {
+        autoAttach: true,
+        waitForDebuggerOnStart: true,
+        flatten: true,
+      });
+    } catch {
+      // Page-level sockets cannot configure browser auto-attach.
     }
     await this.send("Fetch.enable", {
       patterns: [{ urlPattern: "*", requestStage: "Request" }],
@@ -354,6 +393,38 @@ export class CdpPage implements CdpPageLike {
   }
 
   private async handleNavigationEvent(event: CdpEvent): Promise<void> {
+    if (event.method === "Target.attachedToTarget") {
+      await this.handleAttachedTarget(event);
+      return;
+    }
+    if (event.method === "Target.targetInfoChanged") {
+      const info =
+        event.params.targetInfo && typeof event.params.targetInfo === "object"
+          ? (event.params.targetInfo as { url?: unknown; targetId?: unknown; type?: unknown; openerId?: unknown })
+          : {};
+      const url = typeof info.url === "string" ? info.url : "";
+      const targetId = typeof info.targetId === "string" ? info.targetId : "";
+      const type = typeof info.type === "string" ? info.type : "page";
+      const openerId = typeof info.openerId === "string" ? info.openerId : "";
+      if (url && type === "page" && openerId) {
+        try {
+          evaluateNavigation(this.navigationGuard, {
+            url,
+            kind: "popup",
+            currentUrl: this.lastKnownUrl,
+          });
+        } catch {
+          if (targetId) {
+            try {
+              await this.send("Target.closeTarget", { targetId });
+            } catch {
+              // Closing a blocked popup is best-effort.
+            }
+          }
+        }
+      }
+      return;
+    }
     if (event.method === "Fetch.requestPaused") {
       const requestId = typeof event.params.requestId === "string" ? event.params.requestId : "";
       const request = event.params.request;
@@ -363,24 +434,38 @@ export class CdpPage implements CdpPageLike {
           : "";
       const resourceType = typeof event.params.resourceType === "string" ? event.params.resourceType : "";
       const isDocument = resourceType === "Document";
+      const sessionId = event.sessionId ?? this.sessionId;
       if (!requestId) {
         return;
       }
       try {
         if (isDocument && url) {
           const redirected = typeof event.params.redirectedRequestId === "string";
+          const popup = Boolean(sessionId && this.sessionId && sessionId !== this.sessionId);
           evaluateNavigation(this.navigationGuard, {
             url,
-            kind: redirected ? "redirect" : "navigate",
+            kind: popup ? "popup" : redirected ? "redirect" : "navigate",
             currentUrl: this.lastKnownUrl,
           });
         }
-        await this.send("Fetch.continueRequest", { requestId });
+        await this.sendToSession("Fetch.continueRequest", { requestId }, sessionId);
       } catch {
         try {
-          await this.send("Fetch.failRequest", { requestId, errorReason: "BlockedByClient" });
+          await this.sendToSession(
+            "Fetch.failRequest",
+            { requestId, errorReason: "BlockedByClient" },
+            sessionId,
+          );
         } catch {
           // The paused request may already have been resolved.
+        }
+        const targetId = sessionId ? this.attachedTargets.get(sessionId) : undefined;
+        if (targetId) {
+          try {
+            await this.send("Target.closeTarget", { targetId });
+          } catch {
+            // Closing a blocked popup is best-effort.
+          }
         }
       }
       return;
@@ -388,27 +473,99 @@ export class CdpPage implements CdpPageLike {
     if (event.method === "Target.targetCreated" || event.method === "Page.windowOpen") {
       const info =
         event.params.targetInfo && typeof event.params.targetInfo === "object"
-          ? (event.params.targetInfo as { url?: unknown; targetId?: unknown; type?: unknown })
+          ? (event.params.targetInfo as {
+              url?: unknown;
+              targetId?: unknown;
+              type?: unknown;
+              openerId?: unknown;
+            })
           : event.params;
       const url = typeof info.url === "string" ? info.url : "";
       const targetId = typeof info.targetId === "string" ? info.targetId : "";
       const type = typeof info.type === "string" ? info.type : "page";
-      if (!url || type !== "page") {
+      const openerId =
+        info && typeof info === "object" && typeof (info as { openerId?: unknown }).openerId === "string"
+          ? (info as { openerId: string }).openerId
+          : "";
+      if (type !== "page") {
         return;
       }
-      try {
-        evaluateNavigation(this.navigationGuard, {
-          url,
-          kind: "popup",
-          currentUrl: this.lastKnownUrl,
-        });
-      } catch {
-        if (targetId) {
-          try {
-            await this.send("Target.closeTarget", { targetId });
-          } catch {
-            // Closing a blocked popup is best-effort.
+      if (url && (openerId || event.method === "Page.windowOpen")) {
+        try {
+          evaluateNavigation(this.navigationGuard, {
+            url,
+            kind: "popup",
+            currentUrl: this.lastKnownUrl,
+          });
+        } catch {
+          if (targetId) {
+            try {
+              await this.send("Target.closeTarget", { targetId });
+            } catch {
+              // Closing a blocked popup is best-effort.
+            }
           }
+          return;
+        }
+      }
+      if (targetId && openerId && event.method === "Target.targetCreated") {
+        try {
+          await this.transport.send("Target.attachToTarget", { targetId, flatten: true });
+        } catch {
+          // Auto-attach may already have attached this popup.
+        }
+      }
+    }
+  }
+
+  private async handleAttachedTarget(event: CdpEvent): Promise<void> {
+    const sessionId = typeof event.params.sessionId === "string" ? event.params.sessionId : "";
+    const waiting = event.params.waitingForDebugger === true;
+    const info =
+      event.params.targetInfo && typeof event.params.targetInfo === "object"
+        ? (event.params.targetInfo as { url?: unknown; targetId?: unknown; type?: unknown })
+        : {};
+    const targetId = typeof info.targetId === "string" ? info.targetId : "";
+    const type = typeof info.type === "string" ? info.type : "page";
+    const url = typeof info.url === "string" ? info.url : "";
+    try {
+      if (sessionId && sessionId !== this.sessionId && (type === "page" || type === "iframe")) {
+        if (targetId) {
+          this.attachedTargets.set(sessionId, targetId);
+        }
+        await this.sendToSession(
+          "Fetch.enable",
+          { patterns: [{ urlPattern: "*", requestStage: "Request" }] },
+          sessionId,
+        );
+        if (url && url !== "about:blank") {
+          try {
+            evaluateNavigation(this.navigationGuard, {
+              url,
+              kind: "popup",
+              currentUrl: this.lastKnownUrl,
+            });
+          } catch {
+            if (targetId) {
+              await this.send("Target.closeTarget", { targetId });
+            }
+          }
+        }
+      }
+    } catch {
+      if (targetId) {
+        try {
+          await this.send("Target.closeTarget", { targetId });
+        } catch {
+          // Closing a blocked popup is best-effort.
+        }
+      }
+    } finally {
+      if (waiting && sessionId) {
+        try {
+          await this.sendToSession("Runtime.runIfWaitingForDebugger", {}, sessionId);
+        } catch {
+          // The target may already have been closed.
         }
       }
     }
@@ -634,7 +791,16 @@ export class CdpPage implements CdpPageLike {
     params?: Record<string, unknown>,
     signal?: AbortSignal,
   ): Promise<T> {
-    return raceAbort(this.transport.send(method, params, this.sessionId), signal) as Promise<T>;
+    return this.sendToSession(method, params, this.sessionId, signal);
+  }
+
+  private sendToSession<T = Record<string, unknown>>(
+    method: string,
+    params?: Record<string, unknown>,
+    sessionId?: string,
+    signal?: AbortSignal,
+  ): Promise<T> {
+    return raceAbort(this.transport.send(method, params, sessionId), signal) as Promise<T>;
   }
 
   private async evaluateValue<T>(expression: string, signal?: AbortSignal): Promise<T> {

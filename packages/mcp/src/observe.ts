@@ -1,6 +1,7 @@
 import { detectForbiddenPii } from "@talonlabs/protocol";
 import type { DOMSnapshot, InteractiveElement } from "@talonlabs/protocol";
 import type { AdapterCapabilities } from "@talonlabs/adapter-spi";
+import { redactPasswordSecrets } from "./password-redact.js";
 import type { ObserveInput } from "./schemas.js";
 
 export const MAX_OBSERVE_BYTES = 12_000;
@@ -47,10 +48,10 @@ interface CursorPayload {
 }
 
 function redact(value: string): string {
-  if (detectForbiddenPii(value).length === 0) {
-    return value;
+  if (redactPasswordSecrets(value) !== value || detectForbiddenPii(value).length > 0) {
+    return "[redacted]";
   }
-  return "[redacted]";
+  return value;
 }
 
 function contextOf(element: InteractiveElement): string | undefined {

@@ -4,9 +4,20 @@ All notable public changes in this repository are listed here. Dates follow the 
 
 ## Unreleased
 
+## 0.3.1 — 2027-01-01
+
 ### Fixed
 
-- Documents `@talonlabs/mcp` launches as `npx -y -p @talonlabs/mcp talon-mcp` and `npx -y -p @talonlabs/mcp@0.3.0 talon-mcp`, including Cursor, Claude Desktop, Claude Code, and Codex CLI configs. The published package exposes two binaries, so an `npx` launch that names only the package cannot choose an executable. Passing a bare binary name to `npx` without `-p` is also unsafe in a fresh directory.
+- Redacts Chinese password labels with fullwidth colons, spoken password phrasing, and quoted multi-word passphrases from telemetry, traces, observation fields, and Playwright spec export.
+- Blocks Playwright and CDP cross-origin popup navigations before the browser sends a request to a disallowed origin, including `target="_blank"` link clicks.
+- Blocks Playwright Chromium 302/307 redirect hops from an allowed URL to a disallowed origin in same-tab and popup navigations before the disallowed server is requested.
+- Intercepts Playwright Chromium navigation and redirect hops in flight through CDP `Fetch`, so each hop is requested once and a later disallowed `Location` cannot be reached by prefetch-then-replay.
+- Pauses Playwright Chromium popup targets at the browser CDP session until `Fetch.enable` succeeds, including synchronous multi-popup bursts.
+- Launches an owned Chromium process and reads that process's DevTools endpoint instead of scanning other local browsers.
+- Fails closed when an injected Chromium page has a navigation guard but no explicit `cdpEndpoint`.
+- Swallows late Playwright click rejections when a session is closed mid-action.
+- Redacts `passphrase`, additional Chinese secret labels, JSON password fields, escaped quotes inside quoted secrets, and fullwidth equals assignments.
+- Documents `@talonlabs/mcp` launches as `npx -y -p @talonlabs/mcp talon-mcp` and `npx -y -p @talonlabs/mcp@0.3.1 talon-mcp`, including Cursor, Claude Desktop, Claude Code, and Codex CLI configs. The published package exposes two binaries, so an `npx` launch that names only the package cannot choose an executable. Passing a bare binary name to `npx` without `-p` is also unsafe in a fresh directory.
 - Adds `npm run check:mcp-npx` to reject those broken commands and to run the documented `talon-mcp --doctor` and `talon-playwright-export` flows from a clean directory against the packed tarball.
 - Quarantines an MCP session after a blocked cross-origin redirect so a later observe cannot snapshot a torn-down document.
 

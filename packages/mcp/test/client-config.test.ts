@@ -138,7 +138,7 @@ describe("MCP client setup snippets", () => {
     expect(configs.length).toBeGreaterThanOrEqual(11);
 
     const serialized = JSON.stringify(configs);
-    expect(serialized).toContain("@talonlabs/mcp@0.3.0");
+    expect(serialized).toContain("@talonlabs/mcp@0.3.1");
     expect(serialized).toContain("@talonlabs/mcp");
     expect(serialized).toContain("--demo");
     expect(serialized).toContain("--allow-origin");
@@ -146,7 +146,7 @@ describe("MCP client setup snippets", () => {
     expect(mcpReadme).toContain(".cursor/mcp.json");
     expect(mcpReadme).toContain("claude_desktop_config.json");
     expect(mcpReadme).toContain("npx -y -p @talonlabs/mcp talon-mcp");
-    expect(mcpReadme).toContain("npx -y -p @talonlabs/mcp@0.3.0 talon-mcp");
+    expect(mcpReadme).toContain("npx -y -p @talonlabs/mcp@0.3.1 talon-mcp");
     expect(mcpReadme).not.toContain(["npx", "-y", "@talonlabs/mcp"].join(" "));
     expect(mcpReadme).not.toMatch(/\bnpx(?:\s+-[^\s]+)*\s+talon-mcp\b/);
     expect(mcpReadme).not.toMatch(/\bnpx(?:\s+-[^\s]+)*\s+talon-playwright-export\b/);
@@ -192,7 +192,7 @@ describe("MCP client setup snippets", () => {
         assertLaunchArgs(server.args as string[]);
       }
     }
-    expect(section).toContain("@talonlabs/mcp@0.3.0");
+    expect(section).toContain("@talonlabs/mcp@0.3.1");
     expect(section).toContain("--demo");
     expect(section).toContain("--allow-origin");
   });
@@ -212,7 +212,7 @@ describe("MCP client setup snippets", () => {
       expect(Array.isArray(config.args)).toBe(true);
       assertLaunchArgs(config.args ?? []);
     }
-    expect(section).toContain("@talonlabs/mcp@0.3.0");
+    expect(section).toContain("@talonlabs/mcp@0.3.1");
     expect(section).toContain("--demo");
     expect(section).toContain("--allow-origin");
     expect(section).toContain("VTB_CHROME_PATH");
@@ -221,7 +221,7 @@ describe("MCP client setup snippets", () => {
   it("links the MCP package docs and quickstart from the root README", () => {
     expect(rootReadme).toContain("./packages/mcp/README.md");
     expect(rootReadme).toContain("./examples/mcp-quickstart/README.md");
-    expect(rootReadme).toContain("npx -y -p @talonlabs/mcp@0.3.0 talon-mcp --demo");
+    expect(rootReadme).toContain("npx -y -p @talonlabs/mcp@0.3.1 talon-mcp --demo");
     expect(rootReadme).not.toContain(["npx", "-y", "@talonlabs/mcp"].join(" "));
     expect(rootReadme).toContain("Claude Code");
     expect(rootReadme).toContain("Codex CLI");

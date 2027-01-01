@@ -1,6 +1,7 @@
 import { appendFileSync, mkdirSync, readFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { detectForbiddenPii } from "@talonlabs/protocol";
+import { redactPasswordSecrets } from "./password-redact.js";
 
 export interface TraceEvent {
   ts?: string;
@@ -55,10 +56,10 @@ export function redactUrl(url: string): string {
 }
 
 function redactText(value: string): string {
-  if (detectForbiddenPii(value).length === 0) {
-    return value;
+  if (redactPasswordSecrets(value) !== value || detectForbiddenPii(value).length > 0) {
+    return "[redacted]";
   }
-  return "[redacted]";
+  return value;
 }
 
 function sanitizeValue(key: string, value: unknown): unknown {

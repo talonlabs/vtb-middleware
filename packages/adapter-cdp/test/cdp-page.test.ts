@@ -1,5 +1,5 @@
 import { createServer, type Server } from "node:http";
-import { AdapterError } from "@talonlabs/adapter-spi";
+import { AdapterError, createOriginNavigationGuard } from "@talonlabs/adapter-spi";
 import { afterEach, describe, expect, it } from "vitest";
 import {
   CdpPage,
@@ -367,6 +367,16 @@ describe("CDP connection and endpoint resolution", () => {
     }
   });
 
+  async function waitFor(predicate: () => boolean, timeoutMs = 500): Promise<void> {
+    const started = Date.now();
+    while (!predicate()) {
+      if (Date.now() - started > timeoutMs) {
+        throw new Error("Timed out waiting for CDP navigation guard commands.");
+      }
+      await new Promise((resolve) => setTimeout(resolve, 10));
+    }
+  }
+
   function startJsonServer(routes: Record<string, unknown>): Promise<string> {
     const server = createServer((request, response) => {
       const body = routes[request.url ?? ""];
@@ -473,5 +483,74 @@ describe("CDP connection and endpoint resolution", () => {
 
   it("exposes a WebSocket transport constructor for real CDP endpoints", () => {
     expect(typeof WebSocketCdpTransport.connect).toBe("function");
+  });
+
+  it("intercepts popup document requests on auto-attached sessions before they continue", async () => {
+    const transport = new FakeCdpTransport();
+    const page = new CdpPage({ transport, sessionId: "session_1" });
+    await page.installNavigationGuard(createOriginNavigationGuard(["https://example.test"]));
+
+    expect(transport.sent.some((command) => command.method === "Target.setAutoAttach")).toBe(true);
+
+    transport.emit({
+      method: "Target.attachedToTarget",
+      params: {
+        sessionId: "session_popup",
+        waitingForDebugger: true,
+        targetInfo: { targetId: "target_popup", type: "page", url: "about:blank" },
+      },
+    });
+    await waitFor(() =>
+      transport.sent.some(
+        (command) =>
+          command.method === "Runtime.runIfWaitingForDebugger" && command.sessionId === "session_popup",
+      ),
+    );
+
+    expect(
+      transport.sent.some(
+        (command) => command.method === "Fetch.enable" && command.sessionId === "session_popup",
+      ),
+    ).toBe(true);
+
+    transport.emit({
+      method: "Fetch.requestPaused",
+      sessionId: "session_popup",
+      params: {
+        requestId: "req_popup",
+        resourceType: "Document",
+        request: { url: "https://evil.test/stolen" },
+      },
+    });
+    await waitFor(() =>
+      transport.sent.some(
+        (command) =>
+          command.method === "Fetch.failRequest" &&
+          command.sessionId === "session_popup" &&
+          command.params.requestId === "req_popup",
+      ),
+    );
+
+    expect(
+      transport.sent.some(
+        (command) =>
+          command.method === "Fetch.failRequest" &&
+          command.sessionId === "session_popup" &&
+          command.params.requestId === "req_popup",
+      ),
+    ).toBe(true);
+    expect(
+      transport.sent.some(
+        (command) =>
+          command.method === "Fetch.continueRequest" &&
+          command.sessionId === "session_popup" &&
+          command.params.requestId === "req_popup",
+      ),
+    ).toBe(false);
+    await waitFor(() =>
+      transport.sent.some(
+        (command) => command.method === "Target.closeTarget" && command.params.targetId === "target_popup",
+      ),
+    );
   });
 });

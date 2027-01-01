@@ -4,6 +4,8 @@ export {
   FORBIDDEN_PII_CATEGORIES,
   detectForbiddenPii,
   findForbiddenPiiInPayload,
+  passwordSecretPattern,
+  redactPasswordSecrets,
   type ForbiddenPiiCategory,
 } from "./pii.js";
 export {

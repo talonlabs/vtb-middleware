@@ -10,6 +10,7 @@ export function throwIfAborted(signal?: AbortSignal): void {
 export async function raceAbort<T>(promise: Promise<T>, signal?: AbortSignal): Promise<T> {
   throwIfAborted(signal);
   if (!signal) {
+    void promise.catch(() => undefined);
     return promise;
   }
   return await new Promise<T>((resolve, reject) => {
@@ -27,6 +28,9 @@ export async function raceAbort<T>(promise: Promise<T>, signal?: AbortSignal): P
         reject(error);
       },
     );
+    // A later teardown rejection must not surface as an unhandled rejection
+    // after abort has already settled this race.
+    void promise.catch(() => undefined);
   });
 }
 

@@ -37,7 +37,7 @@ function installedManifest(name) {
     `${name} resolved outside the isolated consumer: ${resolvedDir}`,
   );
   const manifest = JSON.parse(readFileSync(join(resolvedDir, "package.json"), "utf8"));
-  assert(manifest.version === "0.3.0", `${name} version is ${manifest.version}`);
+  assert(manifest.version === "0.3.1", `${name} version is ${manifest.version}`);
   require.resolve(name);
   return manifest;
 }

@@ -1,6 +1,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { detectForbiddenPii } from "@talonlabs/protocol";
+import { redactPasswordSecrets } from "./password-redact.js";
 import { readTraceFile } from "./trace.js";
 
 export interface PlaywrightExportTarget {
@@ -74,11 +75,6 @@ const EMAIL_PATTERN = /\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/gi;
 const PHONE_PATTERN = /(?:\+?\d{1,3}[\s.-]?)?(?:\(?\d{3}\)?[\s.-]?)\d{3}[\s.-]?\d{4}\b/g;
 const TOKEN_REDACT_PATTERN =
   /\b(?:bearer\s+[A-Za-z0-9\-._~+/]+=*|sk-[A-Za-z0-9_-]{8,}|pk-[A-Za-z0-9_-]{8,}|gh[pousr]_[A-Za-z0-9]{16,}|github_pat_[A-Za-z0-9_]{16,}|AKIA[0-9A-Z]{16}|api[_-]?key\s*[:=]\s*\S+|token\s*[:=]\s*\S+)/gi;
-const PASSWORD_LABEL = String.raw`(?:\b(?:password|passwd|pwd)\b|\u5bc6\u7801)`;
-const PASSWORD_REDACT_PATTERN = new RegExp(
-  `${PASSWORD_LABEL}(?:\\s*[:=]\\s*|\\s+is\\s+|\\s+(?=\\S*(?:\\d|[^\\w\\s])))\\S+`,
-  "gi",
-);
 const URL_IN_TEXT_PATTERN = /\b[a-zA-Z][a-zA-Z0-9+.-]*:[^\s]+/g;
 
 export function playwrightExportUsage(): string {
@@ -500,8 +496,8 @@ function commentText(value: string): string {
 
 function redactSensitiveText(value: string): string {
   let next = value.replace(URL_IN_TEXT_PATTERN, (candidate) => safeUrl(candidate) ?? "[redacted]");
+  next = redactPasswordSecrets(next, "[redacted]");
   next = next
-    .replace(PASSWORD_REDACT_PATTERN, "[redacted]")
     .replace(TOKEN_REDACT_PATTERN, "[redacted]")
     .replace(EMAIL_PATTERN, "[redacted]")
     .replace(PHONE_PATTERN, "[redacted]");
