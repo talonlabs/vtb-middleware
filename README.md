@@ -70,7 +70,7 @@ The escaped string is the Chinese command for clicking Submit.
 [`@talonlabs/mcp`](./packages/mcp/README.md) exposes a local stdio server for coding agents. The `talon-mcp` binary lists four tools: `vtb_observe`, `vtb_act`, `vtb_status`, and `vtb_cancel`. Structured actions still pass through the same confidence gates. High-risk actions wait for out-of-band approval; MCP tools cannot confirm them. Opt-in `--trace-file` JSONL traces can be exported to a Playwright `.spec.ts` file with `talon-playwright-export`.
 
 ```bash
-npx -y @talonlabs/mcp@0.3.0 --demo
+npx -y -p @talonlabs/mcp@0.3.0 talon-mcp --demo
 ```
 
 `--demo` starts a bundled mock fixture with no API keys. Real-browser use needs at least one `--allow-origin` plus Chrome/Chromium for the default CDP adapter, or Playwright Chromium with `--adapter playwright`. Copy-paste Cursor (`.cursor/mcp.json`), Claude Desktop (`claude_desktop_config.json`), Claude Code (`.mcp.json`), and Codex CLI (`~/.codex/config.toml`) configs are in [`@talonlabs/mcp`](./packages/mcp/README.md). See also the [MCP agent example](./examples/mcp-agent/README.md) and the [MCP quickstart](./examples/mcp-quickstart/README.md).
@@ -242,6 +242,7 @@ npm run check
 | `npm run check:language` | Check the repository's English-only source policy |
 | `npm run check:pack` | Build public packages and inspect their npm tarball contents |
 | `npm run check:install-smoke` | Pack public packages, test them in a fresh Node ESM project, and spawn the installed `talon-mcp` binary |
+| `npm run check:mcp-npx` | Scan docs for broken MCP `npx` commands and run the documented `talon-mcp --doctor` and `talon-playwright-export` commands from a clean directory against the packed tarball |
 | `npm run export:schemas` | Export protocol JSON Schema documents |
 | `npm run test:e2e:browser` | Run Chromium end-to-end tests |
 | `npm run bench:mcp` | Run the `@talonlabs/mcp` stdio benchmark harness |

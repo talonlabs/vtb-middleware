@@ -34,6 +34,9 @@ jobs:
       - name: Check isolated tarball consumer install
         run: npm run check:install-smoke
 
+      - name: Check documented MCP npx commands
+        run: npm run check:mcp-npx
+
       - name: Run unit tests
         run: npm test
 

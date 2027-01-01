@@ -1113,9 +1113,9 @@ export const EXTRACT_INTERACTIVE_ELEMENTS_CDP = ({
     url: location.href,
     title: document.title,
     viewport: { width: window.innerWidth || 1280, height: window.innerHeight || 720 },
-    pageLanguage: document.documentElement.lang?.startsWith("zh")
+    pageLanguage: document.documentElement?.lang?.startsWith("zh")
       ? "zh"
-      : document.documentElement.lang?.startsWith("en")
+      : document.documentElement?.lang?.startsWith("en")
         ? "en"
         : "unknown",
     elements,

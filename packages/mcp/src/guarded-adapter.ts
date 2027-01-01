@@ -80,6 +80,9 @@ export class GuardedBrowserAdapter implements BrowserAdapter {
       this.quarantined = true;
       throw new SessionQuarantineError();
     }
+    if (!result.success && isBlockedNavigationFailure(result.errorMessage)) {
+      this.quarantined = true;
+    }
     return result;
   }
 
@@ -106,4 +109,13 @@ export class GuardedBrowserAdapter implements BrowserAdapter {
       throw new SessionQuarantineError();
     }
   }
+}
+
+function isBlockedNavigationFailure(message: string | null): boolean {
+  const text = message ?? "";
+  return (
+    text.includes("ERR_BLOCKED_BY_CLIENT") ||
+    text.includes("outside the origin allowlist") ||
+    text.includes("quarantined because the page left the origin allowlist")
+  );
 }

@@ -2,6 +2,14 @@
 
 All notable public changes in this repository are listed here. Dates follow the merged pull request history.
 
+## Unreleased
+
+### Fixed
+
+- Documents `@talonlabs/mcp` launches as `npx -y -p @talonlabs/mcp talon-mcp` and `npx -y -p @talonlabs/mcp@0.3.0 talon-mcp`, including Cursor, Claude Desktop, Claude Code, and Codex CLI configs. The published package exposes two binaries, so an `npx` launch that names only the package cannot choose an executable. Passing a bare binary name to `npx` without `-p` is also unsafe in a fresh directory.
+- Adds `npm run check:mcp-npx` to reject those broken commands and to run the documented `talon-mcp --doctor` and `talon-playwright-export` flows from a clean directory against the packed tarball.
+- Quarantines an MCP session after a blocked cross-origin redirect so a later observe cannot snapshot a torn-down document.
+
 ## 0.3.0 — 2026-12-31
 
 ### Added

@@ -68,6 +68,46 @@ describe("MCP origin enforcement and adapter parity", () => {
     await guarded.disconnect();
   });
 
+  it("quarantines after a blocked cross-origin redirect even if the next snapshot cannot read the document", async () => {
+    class BlockedRedirectAdapter extends FiveMethodAdapter {
+      override async executeAction(
+        action: AdapterAction,
+        options: ExecuteOptions,
+      ): Promise<AdapterActionResult> {
+        const result = await this.inner.executeAction(action, options);
+        if (action.type === "navigate" && action.url.endsWith("/redirect")) {
+          return {
+            ...result,
+            success: false,
+            errorCode: "NAVIGATION_FAILED",
+            errorMessage: "Navigation failed: net::ERR_BLOCKED_BY_CLIENT",
+          };
+        }
+        return result;
+      }
+
+      override async captureSnapshot(options: SnapshotOptions): Promise<DOMSnapshot> {
+        if (this.inner) {
+          throw new TypeError("Cannot read properties of null (reading 'lang')");
+        }
+        return super.captureSnapshot(options);
+      }
+    }
+
+    const adapter = new BlockedRedirectAdapter();
+    const guarded = new GuardedBrowserAdapter(adapter, [ALLOWED_ORIGIN], true);
+    await guarded.connect({ sessionId: "sess_redirect" });
+    const blocked = await guarded.executeAction(
+      { type: "navigate", url: "https://example.test/redirect" },
+      { sessionId: "sess_redirect", intentId: "intent_redirect", actionId: "act_redirect" },
+    );
+    expect(blocked.success).toBe(false);
+    await expect(guarded.captureSnapshot({ sessionId: "sess_redirect" })).rejects.toThrow(
+      /quarantined because the page left the origin allowlist/,
+    );
+    await guarded.disconnect();
+  });
+
   it("quarantines a session that lands on a disallowed page and returns no content", async () => {
     const adapter = new MockBrowserAdapter({ page: MCP_TEST_PAGE });
     const session = new VtbMcpSession({

@@ -53,6 +53,7 @@ npm run check:boundary
 npm run check:language
 npm run check:pack
 npm run check:install-smoke
+npm run check:mcp-npx
 npm test
 npm run quickstart
 npm -w @talonlabs/evals run eval:cold-start -- --check-gates
@@ -64,6 +65,8 @@ npm -w @talonlabs/evals run eval:e2e-runtime -- --check-gates
 `npm run check:pack` inspects `npm pack --dry-run` output for compiled entrypoints and forbidden clutter. It also requires the `talon-mcp` binary on `@talonlabs/mcp`.
 
 `npm run check:install-smoke` packs the public tarballs, installs them into a fresh Node ESM project outside the monorepo, runs a plain `node` consumer against `@talonlabs/sdk` and `@talonlabs/voice-io`, then spawns the installed `talon-mcp --demo` binary through a real MCP stdio client. That consumer lists `vtb_observe`, `vtb_act`, `vtb_status`, and `vtb_cancel`, runs observe plus a safe act, and verifies stdout contains only MCP JSON-RPC traffic.
+
+`npm run check:mcp-npx` scans user-facing docs and launch fallbacks for broken `npx` commands, then runs `npx -y -p <packed-tarball> talon-mcp --doctor` and `talon-playwright-export` from a clean directory.
 
 ## Publish commands
 

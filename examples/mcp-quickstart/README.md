@@ -37,8 +37,8 @@ npx playwright install chromium
 The published CLI is equivalent:
 
 ```bash
-npx -y @talonlabs/mcp@0.3.0 --demo
-npx -y @talonlabs/mcp@0.3.0 --doctor
+npx -y -p @talonlabs/mcp@0.3.0 talon-mcp --demo
+npx -y -p @talonlabs/mcp@0.3.0 talon-mcp --doctor
 ```
 
 Copy-paste Cursor, Claude Desktop, Claude Code, and Codex CLI configs live in [`packages/mcp/README.md`](../../packages/mcp/README.md).

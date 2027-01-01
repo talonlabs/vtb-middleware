@@ -26,6 +26,7 @@
     "check:language": "tsx scripts/check-language.ts",
     "check:pack": "tsx scripts/check-pack.ts",
     "check:install-smoke": "node scripts/check-install-smoke.mjs",
+    "check:mcp-npx": "node scripts/check-mcp-npx.mjs",
     "eval:spa-stress": "npm -w @talonlabs/evals run eval:spa-stress",
     "eval:benchmark-compare": "npm -w @talonlabs/evals run eval:benchmark-compare",
     "eval:live-web": "npm -w @talonlabs/evals run eval:live-web --",

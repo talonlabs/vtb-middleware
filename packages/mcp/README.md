@@ -44,7 +44,7 @@ Presets may only tighten decisions. They never auto-approve an action or loosen 
 
 ## CLI
 
-The published package exposes `talon-mcp` for the stdio server and `talon-playwright-export` for converting recorded traces into Playwright tests. `npx -y @talonlabs/mcp` and `npx -y @talonlabs/mcp@0.3.0` both run `talon-mcp`.
+The published package exposes `talon-mcp` for the stdio server and `talon-playwright-export` for converting recorded traces into Playwright tests. `npx -y -p @talonlabs/mcp talon-mcp` and `npx -y -p @talonlabs/mcp@0.3.0 talon-mcp` both run `talon-mcp`.
 
 ```text
 talon-mcp --allow-origin <origin> [--allow-origin <origin> ...]
@@ -93,8 +93,8 @@ Typed values that were redacted from the trace, or that look like secrets or PII
 From a source checkout or an installed package:
 
 ```bash
-npx talon-playwright-export --trace-file session.jsonl --out recorded.spec.ts
-npx talon-playwright-export --trace-file session.jsonl --out recorded.spec.ts --include-skipped
+npx -y -p @talonlabs/mcp@0.3.0 talon-playwright-export --trace-file session.jsonl --out recorded.spec.ts
+npx -y -p @talonlabs/mcp@0.3.0 talon-playwright-export --trace-file session.jsonl --out recorded.spec.ts --include-skipped
 ```
 
 `vtb_observe` returns compact pages of at most 50 elements and 12,000 bytes. Role, text, and viewport filters are supported. Pagination cursors stay stable for one snapshot and become invalid after a page, snapshot, or filter change.
@@ -117,7 +117,7 @@ Requires Node.js >= 20.
 `--doctor` reports whether Node, the adapters, and a Chrome or Chromium executable are ready:
 
 ```bash
-npx -y @talonlabs/mcp@0.3.0 --doctor
+npx -y -p @talonlabs/mcp@0.3.0 talon-mcp --doctor
 ```
 
 ## Cursor
@@ -132,7 +132,7 @@ Demo server, no browser required:
     "talon-mcp": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "@talonlabs/mcp@0.3.0", "--demo"]
+      "args": ["-y", "-p", "@talonlabs/mcp@0.3.0", "talon-mcp", "--demo"]
     }
   }
 }
@@ -148,7 +148,9 @@ Real browser with the default CDP adapter. Replace the origin with the site the 
       "command": "npx",
       "args": [
         "-y",
+        "-p",
         "@talonlabs/mcp@0.3.0",
+        "talon-mcp",
         "--adapter",
         "cdp",
         "--allow-origin",
@@ -172,7 +174,9 @@ Playwright adapter:
       "command": "npx",
       "args": [
         "-y",
+        "-p",
         "@talonlabs/mcp@0.3.0",
+        "talon-mcp",
         "--adapter",
         "playwright",
         "--allow-origin",
@@ -191,7 +195,7 @@ Unpinned latest published package:
     "talon-mcp": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "@talonlabs/mcp", "--demo"]
+      "args": ["-y", "-p", "@talonlabs/mcp", "talon-mcp", "--demo"]
     }
   }
 }
@@ -231,7 +235,7 @@ Demo server:
   "mcpServers": {
     "talon-mcp": {
       "command": "npx",
-      "args": ["-y", "@talonlabs/mcp@0.3.0", "--demo"]
+      "args": ["-y", "-p", "@talonlabs/mcp@0.3.0", "talon-mcp", "--demo"]
     }
   }
 }
@@ -246,7 +250,9 @@ Real browser with CDP:
       "command": "npx",
       "args": [
         "-y",
+        "-p",
         "@talonlabs/mcp@0.3.0",
+        "talon-mcp",
         "--adapter",
         "cdp",
         "--allow-origin",
@@ -269,7 +275,9 @@ Playwright adapter:
       "command": "npx",
       "args": [
         "-y",
+        "-p",
         "@talonlabs/mcp@0.3.0",
+        "talon-mcp",
         "--adapter",
         "playwright",
         "--allow-origin",
@@ -287,7 +295,7 @@ Claude Code reads project servers from `.mcp.json` in the repository root. Local
 Register the demo server from the CLI:
 
 ```bash
-claude mcp add --transport stdio --scope project talon-mcp -- npx -y @talonlabs/mcp@0.3.0 --demo
+claude mcp add --transport stdio --scope project talon-mcp -- npx -y -p @talonlabs/mcp@0.3.0 talon-mcp --demo
 ```
 
 The `--` separator keeps Claude Code from parsing the server flags. `--scope project` writes `.mcp.json`. Omit it to keep the server private to the current project.
@@ -300,7 +308,7 @@ Demo server, no browser required:
     "talon-mcp": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "@talonlabs/mcp@0.3.0", "--demo"]
+      "args": ["-y", "-p", "@talonlabs/mcp@0.3.0", "talon-mcp", "--demo"]
     }
   }
 }
@@ -316,7 +324,9 @@ Real browser with the default CDP adapter. Replace the origin with the site the 
       "command": "npx",
       "args": [
         "-y",
+        "-p",
         "@talonlabs/mcp@0.3.0",
+        "talon-mcp",
         "--adapter",
         "cdp",
         "--allow-origin",
@@ -340,7 +350,9 @@ Playwright adapter:
       "command": "npx",
       "args": [
         "-y",
+        "-p",
         "@talonlabs/mcp@0.3.0",
+        "talon-mcp",
         "--adapter",
         "playwright",
         "--allow-origin",
@@ -375,7 +387,7 @@ Codex CLI stores MCP servers in `~/.codex/config.toml`. A trusted project can al
 Register the demo server from the CLI:
 
 ```bash
-codex mcp add talon-mcp -- npx -y @talonlabs/mcp@0.3.0 --demo
+codex mcp add talon-mcp -- npx -y -p @talonlabs/mcp@0.3.0 talon-mcp --demo
 ```
 
 Demo server, no browser required:
@@ -383,7 +395,7 @@ Demo server, no browser required:
 ```toml
 [mcp_servers.talon-mcp]
 command = "npx"
-args = ["-y", "@talonlabs/mcp@0.3.0", "--demo"]
+args = ["-y", "-p", "@talonlabs/mcp@0.3.0", "talon-mcp", "--demo"]
 ```
 
 Real browser with the default CDP adapter. Replace the origin with the site the agent may open:
@@ -391,7 +403,7 @@ Real browser with the default CDP adapter. Replace the origin with the site the 
 ```toml
 [mcp_servers.talon-mcp]
 command = "npx"
-args = ["-y", "@talonlabs/mcp@0.3.0", "--adapter", "cdp", "--allow-origin", "https://example.com"]
+args = ["-y", "-p", "@talonlabs/mcp@0.3.0", "talon-mcp", "--adapter", "cdp", "--allow-origin", "https://example.com"]
 
 [mcp_servers.talon-mcp.env]
 VTB_CHROME_PATH = "/usr/bin/google-chrome"
@@ -402,7 +414,7 @@ Playwright adapter:
 ```toml
 [mcp_servers.talon-mcp]
 command = "npx"
-args = ["-y", "@talonlabs/mcp@0.3.0", "--adapter", "playwright", "--allow-origin", "https://example.com"]
+args = ["-y", "-p", "@talonlabs/mcp@0.3.0", "talon-mcp", "--adapter", "playwright", "--allow-origin", "https://example.com"]
 ```
 
 From a source checkout of `talonlabs/vtb-middleware`, build first (`npm ci && npm run build`), then point Codex at the compiled CLI:
@@ -416,11 +428,11 @@ args = ["packages/mcp/dist/cli.js", "--demo"]
 ## Local and npx usage
 
 ```bash
-npx -y @talonlabs/mcp --demo
-npx -y @talonlabs/mcp@0.3.0 --demo
-npx -y @talonlabs/mcp@0.3.0 --doctor
-npx -y @talonlabs/mcp@0.3.0 --adapter cdp --allow-origin https://example.com
-npx -y @talonlabs/mcp@0.3.0 --adapter playwright --allow-origin http://127.0.0.1:4173
+npx -y -p @talonlabs/mcp talon-mcp --demo
+npx -y -p @talonlabs/mcp@0.3.0 talon-mcp --demo
+npx -y -p @talonlabs/mcp@0.3.0 talon-mcp --doctor
+npx -y -p @talonlabs/mcp@0.3.0 talon-mcp --adapter cdp --allow-origin https://example.com
+npx -y -p @talonlabs/mcp@0.3.0 talon-mcp --adapter playwright --allow-origin http://127.0.0.1:4173
 ```
 
 After a global or local install, the same flags work with `talon-mcp`:
